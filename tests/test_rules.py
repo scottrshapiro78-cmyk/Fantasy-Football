@@ -25,3 +25,15 @@ def test_lineup_check_counts_byes_and_kicker():
     assert any("WR" in x for x in c.plan_lineup_check([], ["Jakobi Meyers"], 11))
     assert any("K" in x for x in c.plan_lineup_check([], ["Tyler Bass"], 11))
     assert c.plan_lineup_check(["Mike Gesicki"], ["Dak Prescott"], 11) == []
+
+
+def test_preflight_slate_match(tmp_path):
+    import preflight
+    games = {"JAX": {"opp": "TEN"}, "TEN": {"opp": "JAX"}, "CIN": {"opp": "NO"}, "NO": {"opp": "CIN"}}
+    f = tmp_path / "x.csv"
+    f.write_text('Rank,Player,Team,Matchup,Points\n1,"A",JAX,"v TEN",20\n2,"B",CIN,"v NO",19\n')
+    assert preflight.slate_match(f, games) == 1.0
+    f.write_text('Rank,Player,Team,Matchup,Points\n1,"A",JAX,"@ KC",20\n2,"B",CIN,"v NO",19\n')
+    assert preflight.slate_match(f, games) == 0.5
+    f.write_text("player,pos,nfl,fp_pts\nA,QB,JAX,20\n")
+    assert preflight.slate_match(f, games) is None
