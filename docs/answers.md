@@ -46,6 +46,10 @@ Model-wide study results (schedule strength, tough defenses, refits, techniques 
 - Nov 21 (after final injury report): playoffs 93%, title 23%; week 11 vs Broken Ankles 128.2-130.6 (46%).
   Win: playoffs 98%, title 26%, bye 30%. Loss: 88%, 20%, 6%. CBS: playoffs 46%; win 48%, loss 17%.
   -> scripts/playoff_sim.py (prints title/bye by this week's result)
+- CBS Nov 29 (standings thru wk11, 6-5; Thanksgiving/Friday games at actual, rest projected; other teams' lineups unknown so best lineup assumed):
+  week 12 vs Nick Viz: win -> playoffs 66%, title 6.4%, bye 4%; loss -> 26%, 2.2%, 0%. Root for: Kline L (win 76% / loss 39%),
+  Herb L (71/35), SkatteBrain L (70/28), Hello Friends over Daejon (69/29; Daejon W 59/19). All four go right: 76/42; all wrong: 58/19.
+  -> BEST_LINEUP=1 FORCE="Gin and Jews:W,..." scripts/playoff_sim.py cbs 12 data/input/cbs_rosters_2026wk12.csv data/input/cbs_standings_2026wk11.csv
 
 ## Lineup / roster mechanics
 - Yahoo locks each player at his own kickoff; a bench player whose game started cannot replace a late scratch.

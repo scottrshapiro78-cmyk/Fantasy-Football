@@ -221,6 +221,9 @@ for t in teams:
     g = roster_wk[(roster_wk.Team == t) & (roster_wk.Slot != "IR")].merge(wk[["Player", "Pos", "pts", "actual"]], on="Player")
     lock = g[(g.Slot != "BN") & g.actual.notna()]
     pool = g[g.actual.isna()].sort_values("pts", ascending=False)
+    if not g.Slot.isin(["QB", "RB", "WR", "TE", "FLEX"]).any() or os.environ.get("BEST_LINEUP"):
+        # starters unknown (paste had every player on BN): best lineup from all players, actual points where played
+        lock, pool = g.iloc[0:0], g.sort_values("pts", ascending=False)
     left = dict(slots)
     for s in lock.Slot:
         left[s] -= 1
