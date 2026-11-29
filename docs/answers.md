@@ -50,6 +50,9 @@ Model-wide study results (schedule strength, tough defenses, refits, techniques 
   week 12 vs Nick Viz: win -> playoffs 66%, title 6.4%, bye 4%; loss -> 26%, 2.2%, 0%. Root for: Kline L (win 76% / loss 39%),
   Herb L (71/35), SkatteBrain L (70/28), Hello Friends over Daejon (69/29; Daejon W 59/19). All four go right: 76/42; all wrong: 58/19.
   -> BEST_LINEUP=1 FORCE="Gin and Jews:W,..." scripts/playoff_sim.py cbs 12 data/input/cbs_rosters_2026wk12.csv data/input/cbs_standings_2026wk11.csv
+- Burbs Nov 29 (standings thru wk11, 6-5; wk12 vs Gaza Vybz; Thanksgiving/Friday at actual; Nov 25 lineups vs best-lineup gave the range):
+  win -> playoffs 96-98%, title 17%, bye 3-5%; loss -> 69-72%, 12%, 0%. Root for Bring the Ruckus over BKs Ballers
+  (BKs W: win 91-92% / loss 59-60%; BKs L: 98-99 / 73-74). DFS vs McConkeys within noise. WAYP's wk12 opponent not on file.
 
 ## Lineup / roster mechanics
 - Yahoo locks each player at his own kickoff; a bench player whose game started cannot replace a late scratch.
