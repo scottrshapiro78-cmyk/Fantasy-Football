@@ -213,3 +213,8 @@ Baseline = production split blend. Leave-one-season-out.
 - TE cut: the blended TE number was LOW in 2020-2025 (pred - actual -0.5 to -1.7 a game) and HIGH only in 2026 (+0.9; consensus
   +1.4 too), median error +0.1. Fixed shift +0.14%, scale 0.00%, in-season running bias +0.2% to +2.9%. 2026's TE dip is
   league-wide and hits the experts as well; it is not a stable model bias.
+
+## Dec 1 2026: expert review weeks 11-12 and history tests (docs/expert_vs_model_2026wk11_12.md)
+Rejected (2020-26 LOSO vs the live blend, RB/WR/TE): few-games consensus weight -0.07%, FantasyPros expert spread (sd) -0.03%,
+up/down weight refit -0.19%, Vegas on top of blend -0.08%, last-3 form -0.03%. All signals combined (median regression) -0.85%,
+better in 7/7 seasons: re-test in the January rerun. Per-source weights (FBG/RotoBaller/Yahoo) need 6+ weeks of saved files.
