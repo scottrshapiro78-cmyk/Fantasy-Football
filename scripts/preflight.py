@@ -1,0 +1,239 @@
+"""Rule 15: pre-decision preflight. Run BEFORE any start/sit, waiver, stash, trade or streaming answer.
+Exit 1 = a blocker: say it in the reply (or ask Scott) instead of answering as if the data were current.
+
+  PYTHONPATH=src python3 scripts/check_rules.py preflight <league> "Player A,Player B" [--week N] [--today YYYY-MM-DD]
+  league: cbs | burbs.  Players: everyone the answer will name (candidates, the starters they would replace).
+
+What it prints (docs/decision_workflow.md, step 0):
+  1. This week's slate from the nflverse schedule (the week label in a file or paste is NOT trusted).
+  2. Every source: newest file, its date, age (flag > 2 days), and whether its opponents match this week's games.
+     Also flags uploads in /mnt/project-files/uploads/hearth newer than the newest saved expert file (unfiled uploads),
+     and whether the model's weekly file has the FantasyPros consensus blended in (Consensus column filled).
+  3. Roster file date for the league (a paste from Scott today always overrides it).
+  4. Per player: team, opponent, kickoff, already played?, bye week, model status, teammates on Scott's roster
+     (stacking), and who is ahead of him on his team at his position (injury contingency).
+It cannot read the web: the live injury / game-status check (step 0.4) is still done by hand, every time.
+"""
+import datetime as dt
+import re
+import sys
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import pandas as pd
+
+from ffmodel import data
+from ffmodel.config import DATA
+from ffmodel.schedule_check import current_week, week_games
+
+SEASON = 2026
+PF = Path("/mnt/project-files/ff-model")
+UPLOADS = Path("/mnt/project-files/uploads/hearth")
+EXPERT_DIRS = [DATA / "input" / "expert", PF / "inputs" / "expert"]
+OUT_DIRS = [DATA / "output", PF]
+INPUT_DIRS = [DATA / "input", PF, PF / "inputs"]
+SOURCES = {  # source -> filename prefix of its weekly file
+    "FantasyPros": "fantasypros_weekly_", "Yahoo": "yahoo_weekly_", "Footballguys": "fbg_weekly_",
+    "RotoBaller": "rotoballer_weekly_",
+}
+MAX_AGE = 2  # days (project instruction 4)
+ET = ZoneInfo("America/New_York")
+TEAM_FIX = {"JAC": "JAX", "LA": "LA", "LAR": "LA", "WSH": "WAS", "ARZ": "ARI"}
+
+
+def _wk(f):
+    m = re.search(r"wk(\d+)", f.name)
+    return int(m.group(1)) if m else -1
+
+
+def _mtime(f):
+    """When the file was last saved. Repo files use their last commit time (a fresh clone resets the file clock)."""
+    import subprocess
+    root = Path(__file__).resolve().parents[1]
+    if root in Path(f).resolve().parents:
+        r = subprocess.run(["git", "log", "-1", "--format=%ct", "--", str(f)], cwd=root, capture_output=True, text=True)
+        if r.stdout.strip():
+            return dt.datetime.fromtimestamp(int(r.stdout.strip()), ET)
+    return dt.datetime.fromtimestamp(f.stat().st_mtime, ET)
+
+
+def newest(dirs, pattern):
+    fs = [f for d in dirs if d.exists() for f in d.glob(pattern) if "superseded" not in str(f)]
+    return max(fs, key=lambda f: (_wk(f), _mtime(f))) if fs else None
+
+
+def _team(t):
+    t = str(t).strip().upper()
+    return TEAM_FIX.get(t, t)
+
+
+def slate_match(f, games):
+    """Share of rows whose (team, opponent) is a game this week. None = the file has no opponent column."""
+    try:
+        d = pd.read_csv(f)
+    except Exception:
+        return None
+    tcol = next((c for c in d.columns if c.lower() in ("team", "nfl")), None)
+    ocol = next((c for c in d.columns if c.lower() in ("matchup", "opp", "opponent")), None)
+    if tcol is None or ocol is None:
+        return None
+    ok = n = 0
+    for t, o in zip(d[tcol], d[ocol]):
+        o = re.sub(r"^(@|v|vs\.?)\s*", "", str(o).strip(), flags=re.I)
+        if not o or o in ("nan", "-", "BYE"):
+            continue
+        n += 1
+        ok += games.get(_team(t), {}).get("opp") == _team(o)
+    return ok / n if n else None
+
+
+def byes(sched):
+    reg = sched[sched.game_type == "REG"]
+    weeks = sorted(reg.week.unique())
+    out = {}
+    for t in set(reg.home_team) | set(reg.away_team):
+        played = set(reg[(reg.home_team == t) | (reg.away_team == t)].week)
+        miss = [w for w in weeks if w not in played]
+        out[t] = miss[0] if miss else None
+    return out
+
+
+def kickoff(sched, team, week):
+    r = sched[(sched.week == week) & (sched.game_type == "REG") & ((sched.home_team == team) | (sched.away_team == team))]
+    if r.empty:
+        return None
+    r = r.iloc[0]
+    t = str(r.gametime) if str(r.gametime) not in ("nan", "None") else "13:00"
+    return dt.datetime.fromisoformat(f"{r.gameday} {t}").replace(tzinfo=ET)
+
+
+def run(league, names, week=None, today=None):
+    now = dt.datetime.now(ET) if today is None else dt.datetime.combine(today, dt.time(12), ET)
+    sched = data.schedules([SEASON]).to_pandas()
+    week = week or current_week(sched, now.date())
+    games = week_games(sched, week)
+    bye = byes(sched)
+    block, warn, say = [], [], []
+
+    print(f"== Week {week} slate (nflverse schedule; ignore week labels in files and pastes) ==")
+    print("  " + ", ".join(sorted(f"{t}-{g['opp']}" for t, g in games.items() if g["home"])))
+    on_bye = sorted(t for t in bye if t not in games)
+    print(f"  on bye: {', '.join(on_bye) or 'none'}")
+
+    print("\n== Sources ==")
+    newest_saved = None
+    for src, pre in SOURCES.items():
+        f = newest(EXPERT_DIRS, f"{pre}*.csv")
+        if f is None:
+            warn.append(f"{src}: no weekly file on file")
+            print(f"  {src:12s} none on file -> ask Scott or say it is missing")
+            continue
+        age = (now.date() - _mtime(f).date()).days
+        m = slate_match(f, games)
+        cover = "slate not checkable (no opponent column)" if m is None else (
+            f"covers this week ({m:.0%} of opponents match)" if m >= 0.8 else f"DOES NOT cover week {week} ({m:.0%} match)")
+        flag = f"  STALE ({age} days)" if age > MAX_AGE else ""
+        print(f"  {src:12s} {f.name}  saved {_mtime(f):%a %b %d %H:%M} ET{flag}; {cover}")
+        newest_saved = max(newest_saved or _mtime(f), _mtime(f))
+        if m is not None and m < 0.8:
+            say.append(f"{src}'s newest file ({f.name}) is for another slate, so it is not used for this week")
+        if age > MAX_AGE:
+            say.append(f"{src} is {age} days old ({_mtime(f):%b %d})")
+        if m is None:
+            say.append(f"{src} file has no opponents, so its week can't be verified (saved {_mtime(f):%b %d})")
+    ros = newest(EXPERT_DIRS, "*_ros_*.csv")
+    if ros is not None:
+        print(f"  {'ROS experts':12s} newest {ros.name}  saved {_mtime(ros):%b %d} (rest of season, not this week)")
+
+    if UPLOADS.exists() and newest_saved is not None:
+        late = [u for u in UPLOADS.iterdir() if u.is_file() and _mtime(u) > newest_saved]
+        for u in late:
+            head = u.open("rb").read(80).split(b"\n")[0].decode("utf-8", "replace")
+            warn.append(f"unfiled upload {u.name[:8]} ({_mtime(u):%b %d %H:%M}): {head[:60]}")
+        if late:
+            print(f"  {len(late)} upload(s) newer than any saved expert file: open them, they may be this week's rankings")
+
+    wf = newest(OUT_DIRS, f"weekly_{SEASON}_wk*_{league}.xlsx")
+    model = None
+    if wf is None or _wk(wf) != week:
+        block.append(f"model weekly file for week {week} ({league}) not found (newest: {wf.name if wf else 'none'})")
+    else:
+        model = pd.read_excel(wf, sheet_name="Overall")
+        age = (now.date() - _mtime(wf).date()).days
+        cons = model["Consensus"].notna().mean() if "Consensus" in model else 0
+        print(f"  {'Model':12s} {wf.name}  built {_mtime(wf):%a %b %d %H:%M} ET{'  STALE (%d days)' % age if age > MAX_AGE else ''}; "
+              f"FantasyPros consensus blended: {'yes' if cons > 0.3 else 'NO'}")
+        if age > MAX_AGE:
+            say.append(f"the model's week {week} file was built {_mtime(wf):%b %d}; injury statuses in it are from then")
+        if cons <= 0.3:
+            say.append("the model file has no FantasyPros consensus blend yet (Friday snapshot loads on the Saturday run)")
+
+    rf = newest(INPUT_DIRS, f"{league}_rosters_{SEASON}wk*.csv")
+    print(f"\n== Rosters ({league}) ==")
+    if rf is None:
+        block.append(f"no {league} roster file")
+    else:
+        print(f"  {rf.name} saved {_mtime(rf):%a %b %d} ET. A roster or free-agent list Scott pasted today overrides it.")
+        if (now.date() - _mtime(rf).date()).days > MAX_AGE:
+            say.append(f"{league} roster file is from {_mtime(rf):%b %d}; use Scott's paste, or ask for his current roster")
+
+    print("\n== Players ==")
+    mine = model[model["My Team"].notna()] if model is not None and "My Team" in model else pd.DataFrame(columns=["Player", "Team", "Pos"])
+    for n in [x.strip() for x in names.split(",") if x.strip()]:
+        row = model[model.Player.str.lower() == n.lower()] if model is not None else pd.DataFrame()
+        if row.empty:
+            row = model[model.Player.str.lower().str.contains(n.lower(), regex=False)] if model is not None else row
+        if row.empty:
+            block.append(f"{n}: not in the model's week {week} file (check spelling, team, or whether he is on a roster)")
+            continue
+        r = row.iloc[0]
+        t = r.Team
+        k = kickoff(sched, t, week)
+        played = k is not None and k <= now
+        g = games.get(t)
+        stack = [p for p in mine[mine.Team == t].Player if p != r.Player]
+        rate = "Base PPG" if "Base PPG" in model else "Wk Proj"  # healthy scoring rate, so an injured starter still shows as ahead
+        ahead = model[(model.Team == t) & (model.Pos == r.Pos) & (model[rate] > r[rate])]
+        qb = model[(model.Team == t) & (model.Pos == "QB")].sort_values("Wk Proj", ascending=False).head(1)
+        print(f"  {r.Player} ({r.Pos}, {t}) {'vs ' + g['opp'] if g and g['home'] else ('@ ' + g['opp'] if g else 'BYE')}"
+              f", kickoff {k:%a %H:%M} ET{' ALREADY PLAYED/LOCKED' if played else ''}" if k else f"  {r.Player} ({r.Pos}, {t}) BYE")
+        print(f"     model {r['Wk Proj']} (status in file: {r.Status if pd.notna(r.Status) else 'none'}); bye week {bye.get(t)}"
+              f"; on Scott's roster: {'yes' if r.Player in set(mine.Player) else 'no'}")
+        if stack:
+            print(f"     STACK: Scott also has {len(stack)} {t} player(s): {', '.join(stack)}")
+        if not ahead.empty:
+            print("     ahead of him at " + r.Pos + ": " + ", ".join(f"{a.Player} {a[rate]} PPG ({a.Status if pd.notna(a.Status) else 'healthy'})"
+                                                      for _, a in ahead.head(3).iterrows()))
+        if not qb.empty and r.Pos != "QB":
+            q = qb.iloc[0]
+            print(f"     QB: {q.Player} ({q.Status if pd.notna(q.Status) else 'no tag in file'})")
+        if played:
+            warn.append(f"{r.Player}'s game has kicked off: he can't be started, benched or added for this week")
+
+    print("\n== Still to do by hand (decision_workflow.md step 0) ==")
+    print("  - Web check NOW: official game status (Out / Doubtful / Questionable) and news for every player above, their QB "
+          "and the starter ahead of them. Quote the source and its time.")
+    print("  - Use Scott's pasted roster / free-agent list as the truth for his league; pick only from his free-agent list.")
+    print("  - Compare numbers only on the same scale (see the source table rule); show the per-source table.")
+    for w in warn:
+        print("WARNING:", w)
+    for s in say:
+        print("SAY IN REPLY:", s)
+    for b in block:
+        print("BLOCKER:", b)
+    print("preflight ok" if not block else f"{len(block)} blocker(s): fix or tell Scott before answering")
+    return 1 if block else 0
+
+
+def main(argv):
+    def opt(name):
+        if name in argv:
+            i = argv.index(name); v = argv[i + 1]; del argv[i:i + 2]; return v
+        return None
+    wk = opt("--week"); td = opt("--today")
+    league, names = argv[0], argv[1] if len(argv) > 1 else ""
+    return run(league, names, int(wk) if wk else None, dt.date.fromisoformat(td) if td else None)
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

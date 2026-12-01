@@ -176,6 +176,11 @@ def facts(name, season=2026):
           "fpts_burbs", "fpts_cbs").sort("player_display_name", "week").to_pandas().to_string(index=False))
 
 
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "preflight":
+    # Rule 15: python scripts/check_rules.py preflight <cbs|burbs> "Player A,Player B"  (see scripts/preflight.py)
+    import preflight
+    sys.exit(preflight.main(sys.argv[2:]))
+
 if __name__ == "__main__" and len(sys.argv) > 2 and sys.argv[1] == "facts":
     facts(sys.argv[2]); sys.exit(0)
 
