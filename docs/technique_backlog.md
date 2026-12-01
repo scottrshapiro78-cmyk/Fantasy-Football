@@ -178,3 +178,16 @@ trends, red-zone (inside 10) and goal-line (inside 5) share from play-by-play, c
   starts, beat-writer reports on the split). The free role data mostly restates what xFP and the teammate terms already have.
   Next candidates: scrape-free news tags from news_2026.tsv ("lead back", "workhorse", "timeshare") as a feature, once there
   are enough tagged weeks to backtest (needs history before 2026), and FTN/participation route data (2022+) for receiving backs.
+
+### Dec 1 2026: heavier consensus weight on big gaps, and a TE cut (scripts/study_gap_blend_te.py) - NOT ADOPTED
+Asked after week 12 (model lost 10 of 11 calls 3+ points off FantasyPros; TEs ran high weeks 9-12). Test set: the
+consensus-miss study rebuilt from 2020 (FantasyPros weekly history starts 2020) through 2026 week 12, weeks 5-17, Burbs,
+RB/WR/TE in the fantasy-relevant pool with a weekly ECR: 10,078 player-weeks (2020 1,453; 2021 1,542; 2022 1,543;
+2023 1,524; 2024 1,532; 2025 1,534; 2026 950). Consensus = FantasyPros order on the model's point scale, as in production.
+Baseline = production split blend. Leave-one-season-out.
+- Heavier weight when the model is 2-4+ points BELOW consensus (above is already 100% consensus): RB -0.13%, WR +0.01%,
+  TE -0.02%, all -0.07%. Fixed rule (3+ points, 100% consensus): -0.09%. On the 475 big "model low" calls the model was
+  closer 48% of the time (season range 38-60%): a coin flip, so deferring gains nothing. Weeks 11-12 (11 of 27) was a small sample.
+- TE cut: the blended TE number was LOW in 2020-2025 (pred - actual -0.5 to -1.7 a game) and HIGH only in 2026 (+0.9; consensus
+  +1.4 too), median error +0.1. Fixed shift +0.14%, scale 0.00%, in-season running bias +0.2% to +2.9%. 2026's TE dip is
+  league-wide and hits the experts as well; it is not a stable model bias.
