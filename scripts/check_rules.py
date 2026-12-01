@@ -66,7 +66,10 @@ def check_stale(week):
     import nflreadpy as nfl, polars as pl
     first = min(nfl.load_schedules([2026]).filter(pl.col("week") == week)["gameday"].to_list())
     first = dt.date.fromisoformat(first)
-    owned = set(pd.read_csv(DATA / "input" / f"burbs_rosters_2026wk{week}.csv").Player)  # only players someone owns matter
+    # only players someone owns matter; before this week's roster paste arrives, use the newest earlier one
+    rfiles = sorted((DATA / "input").glob("burbs_rosters_2026wk*.csv"), key=lambda p: int(p.stem.split("wk")[1]))
+    rfiles = [p for p in rfiles if int(p.stem.split("wk")[1]) <= week]
+    owned = set(pd.read_csv(rfiles[-1]).Player)
     for r in news[news.Player.isin(owned)].itertuples():
         m = str(r.Return).split()
         if len(m) == 2 and m[0] in mons and r.Status in ("Out", "Questionable", "Doubtful"):
