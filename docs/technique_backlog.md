@@ -11,7 +11,8 @@ the biggest misses each week are the main source of new ideas.
 - Next man up, player-specific and shrunk to league average (2018-25, all four positions better than flat)
 - QB change effect on RB / WR / TE (2019-25)
 - Vacated work after a fresh long-term injury, RB 0.3 / TE 0.4
-- Questionable play chances by last practice (2018-25, 2,933 cases)
+- Questionable play chances by last practice (2018-25, 2,933 cases) (kept for kickers and as a fallback)
+- Questionable play chance by injury type, position, recent missed games and team record (ffmodel/playchance.py; ADOPTED Dec 1 2026, Scott): fitted on 2009-2025, 7,628 cases, leave-one-season-out Brier 0.0645 -> 0.0599. 2026 weeks 1-12 out of sample (59 Questionable starters-level players): Brier 0.2066 -> 0.2054, about even. Watch: the model says 80% for Questionable + limited practice; 2026 so far 63% (38 cases) and 2022-25 71%, so recent years run a bit below it. If it stays low through week 17, add a recent-seasons term.
 - IR with no timeline: 0.3 of value after the 4-game minimum (2021-25, n=63)
 - Injury return dates from ESPN's injury page on every run (Nov 15 2026); fill-in QBs valued only until the regular starter is due back
 - RB depth-chart moves and short fill-ins (Nov 15 2026): RBs who lost the lead job while healthy x0.85 (n=21, miss 2.24 -> 1.88); new lead backs get a note only (n=52, model already unbiased: 10.1 vs 10.0); the next RB / TE on the depth chart gets his own fill-in bump for the 1-2 games a lead is out, spread into ROS PPG
@@ -37,8 +38,7 @@ the biggest misses each week are the main source of new ideas.
 ## To test (rough order of expected value)
 0. Expert comparison (Scott's paid rest-of-season rankings, first snapshot Nov 15 2026, scripts/compare_expert.py; the paid list itself is kept out of the repo). Rank agreement 0.83-0.91 by position. Three patterns where the model sits apart, each to test: (a) WRs stepping in for long-term injured starters: the model gives WRs no vacated work; (b) temporary starters valued as if they keep the job (a QB filling in while the starter is week to week); (c) "Out" on the report defaults to a one-week absence when news says longer. Score the expert This Week column against the model's weekly snapshot each week Scott pastes it; a blend is adopted only if it beats the model alone over 4+ weeks.
 0b. Preseason Vegas team totals for QBs (August 2027). Best case using the season's own game lines (not knowable in August): QB miss 2.68 -> 2.36 (-12%), RB 2.92 -> 2.87, WR and TE nothing, all positions 2.76 -> 2.69. Preseason win totals / team point totals would capture part of that. Needs the August sportsbook team totals (Scott to paste, or a source the network allows); apply to QBs only, about +0.3 to 0.5 PPG per implied point above average.
-1. Play chance by injury type and position (hamstring vs ankle; QBs play 51% when Questionable vs WR 66%)
-   TESTED Dec 1 2026 (monthly backtest, scripts/study_play_given_status.py, 2009-2025, 7,628 player-weeks on the report, leave-one-season-out): Brier 0.0645 for the current status x practice table -> 0.0599 with injury type, position, recent missed games and team record (-7%), calibration holds in every bin. Biggest movers: QB -0.63, hamstring -0.63, concussion -0.56, back +0.91, WR +0.57. PASSES; waiting for Scott's OK before it goes into the weekly play chance.
+1. (Play chance by injury type: ADOPTED Dec 1 2026, see above)
 2. Weekly projection range (floor / ceiling) per player from his own volatility, for start/sit in must-win weeks
 3. Role change for WRs traded mid-season (targets share on the new team after 1-2 games)
 4. Backup QB play rate fitted from history instead of the flat 10%
