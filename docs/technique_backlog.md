@@ -179,6 +179,28 @@ trends, red-zone (inside 10) and goal-line (inside 5) share from play-by-play, c
   Next candidates: scrape-free news tags from news_2026.tsv ("lead back", "workhorse", "timeshare") as a feature, once there
   are enough tagged weeks to backtest (needs history before 2026), and FTN/participation route data (2022+) for receiving backs.
 
+## Kicker ROS: offense opportunity, opponent defense, venue (tested 18 Nov 2026, not adopted)
+Team-game kicker points 2021-2025 (Burbs scoring), weeks 4+, predicted from same-season to-date rates (shrunk 4 games
+to the league mean), linear fit, leave-one-season-out MAE (2026 wk 4-10 as a holdout check):
+- M0 team kicker pts to date 3.662 (2026: 3.716)
+- M1 + offense opportunity (drives to opp 30, red-zone FG rate, PATs) 3.653 (-0.25%; 2026: 3.747, worse)
+- M2 M1 + opponent defense allowed (K pts, range drives, RZ stalls, PATs) 3.657 (+0.1% vs M1); defense K pts only 3.649 (-0.1%)
+- M3 M1 + venue (indoor +1.0 pt/g, home +0.4, December outdoors ~0) 3.632 (-0.6% vs M1; 2026: 3.759, worse)
+None clears the 2% bar. Opponent defense: kickers facing the softest third of defenses averaged 8.4 pts vs 7.7 against the
+toughest third, but the to-date defense rate adds no out-of-sample accuracy. Scripts: scripts/kicker_study/
+(output: /mnt/project-files/ff-model/kickers/kicker_ros_2026_wk11.csv).
+
+## Studied Nov 19 2026: late-season shutdowns on teams out of the race (scripts/study_shutdowns.py)
+Stars (PPR PPG weeks 1-13: QB12/RB24/WR30/TE10), 2013-25, who played in one of their team's last two games before week 14.
+"Nagged" = Q/D/Out on the report in 2+ weeks of weeks 1-13. Contention by standings entering each week (no tiebreakers):
+out/longshot = 2+ games behind the last playoff seed. Weeks 14-17 (fantasy playoffs), missed-game rate:
+alive healthy 6.2% (1,263 games) / alive nagged 12.4% (548); out/longshot healthy 11.4% (590) / nagged 17.7% (282).
+Being out of the race adds about 5 points for healthy and nagged stars alike (nagged +5.3, 90% CI -1 to +12; healthy +5.2,
+CI +2 to +8; extra for nagged +0.1, CI -7 to +7). Snap share when they play barely moves (-1 to -3 pts).
+Final week is different (out/longshot nagged 34% missed) but it is outside the fantasy playoffs.
+NOT ADOPTED, NOT RUN THROUGH THE RULE-5 TEST: the effect is about 0.05 games a week for a third of teams in 3 weeks, roughly
+1 PPG per week for an 18-PPG star, far too small to move the season-wide miss 2%. Use as a tiebreaker note only.
+
 ### Dec 1 2026: heavier consensus weight on big gaps, and a TE cut (scripts/study_gap_blend_te.py) - NOT ADOPTED
 Asked after week 12 (model lost 10 of 11 calls 3+ points off FantasyPros; TEs ran high weeks 9-12). Test set: the
 consensus-miss study rebuilt from 2020 (FantasyPros weekly history starts 2020) through 2026 week 12, weeks 5-17, Burbs,
