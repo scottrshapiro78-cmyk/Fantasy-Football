@@ -13,6 +13,7 @@ PYTHONPATH=src python3 scripts/study_consensus_misses.py build
 PYTHONPATH=src python3 scripts/study_consensus_misses.py grade
 """
 import json
+import os
 import sys
 
 import numpy as np
@@ -72,7 +73,7 @@ def build() -> None:
     ecr = ecr_weekly()
     parts = []
     for s in range(2021, 2027):
-        last_wk = 11 if s == 2026 else 17
+        last_wk = int(os.environ.get("LAST_2026", 11)) if s == 2026 else 17
         pri = {lg: projections(s, lg).select("player_id", pl.col(f"pred_ppg_{lg}").alias(f"prior_{lg}"), "rookie") for lg in LG}
         ws = pw.filter(pl.col("season") == s)
         for t in range(5, last_wk + 1):
