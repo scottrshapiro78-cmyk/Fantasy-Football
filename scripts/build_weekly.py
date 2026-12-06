@@ -16,7 +16,7 @@ import polars as pl
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill
 
-from ffmodel import data, expert, fillin, freshness, ros
+from ffmodel import data, expert, fillin, freshness, playchance, ros
 from ffmodel.board import _tiers
 from ffmodel.config import DATA, load_leagues
 from ffmodel.guide import GUIDE, add_guide
@@ -32,6 +32,8 @@ FUTURE = week > _last + 1
 POS = ["QB", "RB", "WR", "TE", "K", "DEF"]
 MATCH = {"QB": 1.0, "RB": 0.45, "WR": 0.35, "TE": 0.55, "K": 0.0, "DEF": 0.5}
 VEGAS = {"QB": 0.0, "RB": 0.075, "WR": 0.0, "TE": 0.075, "K": 0.13, "DEF": -0.25}  # DEF uses the opponent's implied pts
+# Questionable QB/RB/WR/TE: fitted chance he plays from ffmodel.playchance (status, practice, body part, position,
+# recent missed games, team record; 2009-2025). The flat rates below are kept for kickers and as a fallback.
 # Share of Questionable QB/RB/WR/TE (6+ games that season) who played, final injury reports 2018-2025
 # (2,933 cases, 64% overall; steady 60-69% every season). Split by last practice of the week.
 QUESTIONABLE_PLAY = 0.75  # full practice or no practice note (556 cases)
@@ -91,7 +93,7 @@ GUIDE.update({
     "Matchup Adj": "Points added (+) or taken away (-) by this opponent: how that defense has done this season against his position (run D for RBs, pass D for QB/WR/TE). For a team defense: how many points that offense gives up to defenses.",
     "Team Implied Pts": "Points Vegas expects his team to score this week (from the over/under and spread). For a team defense: points the opponent is expected to score.",
     "Vegas Adj": "Points added or taken away because his team's implied total is higher or lower than its usual this season (RB, TE, K, defenses). QBs: 0.45 per point above his team's usual plus 0.21 per point above the league average (Nov 26 2026 refit; the old fit gave QBs none).",
-    "Play Chance": "Chance he plays this week: 0% if Out / Doubtful / IR, 85% if Questionable (65% if he missed Wednesday practice), 55% if in the concussion protocol, low for practice-squad or players with no games yet.",
+    "Play Chance": "Chance he plays this week: 0% if Out / Doubtful / IR. If Questionable, a fitted chance from what happened to 7,628 listed players 2009-2025: his last practice (full / limited / none), body part (hamstrings and concussions sit more, backs less), position (QBs sit more, WRs less), games he missed in the last 8 weeks and his team's record. Low for practice-squad or players with no games yet.",
     "Teammate Out Adj": "Points added because a teammate may sit this week (weighted by the chance he sits). Backup QB / RB / TE when the starter at his position may sit, and the other WRs when the top WR may sit: his own record in games the starter missed (this season and past seasons), shrunk toward the league average (QB +8.9, RB +5.6, TE +2.0, WR +1.8). The top TE also gets +0.9 when the top WR may sit. If the starting QB may sit, his RBs / WRs / TEs lose a little for the backup (about 0.7% of their PPG per point of QB quality, 2019-2025).",
     "Last 3 PPG": "Average points in his last 3 games.",
     "Expert Adj": "Change from blending in the FantasyPros consensus for this week (their order on the model's point scale). When the model is above consensus it mostly defers (models buys were right only 25-44% of the time in 2021-25); when below, it keeps most of its own number (fades held up 50-76%). Cut the weekly miss 3-5%.",
@@ -125,9 +127,14 @@ for lg in ("burbs", "cbs"):
     v = pl.col("position").replace_strict(VEGAS, return_dtype=pl.Float64)
     impd = pl.when(pl.col("position") == "DEF").then(pl.col("opp_imp") - pl.col("avg_oimp")).otherwise(pl.col("imp") - pl.col("avg_imp"))
     news = pl.col("news").fill_null("")
+    q = d.filter(pl.col("news").fill_null("").str.starts_with("Questionable"), pl.col("status") == "active")
+    pc = (playchance.predict(season, week, q) if not FUTURE
+          else pl.DataFrame(schema={"player_id": pl.Utf8, "p_play": pl.Float64}))
+    d = d.join(pc, on="player_id", how="left")
     play = (pl.when(pl.col("status").is_in(["out_week", "out_long", "season", "dated", "gone"])).then(0.0)
               .when(pl.col("status") == "practice").then(0.05)
               .when(pl.col("status") == "no_games").then(0.15)
+              .when(~pl.lit(FUTURE) & news.str.starts_with("Questionable") & pl.col("p_play").is_not_null()).then(pl.col("p_play"))
               .when(~pl.lit(FUTURE) & news.str.starts_with("Questionable") & news.str.to_lowercase().str.contains("concussion")
                     & news.str.contains("DNP|limited")).then(CONCUSSION_PLAY)
               .when(~pl.lit(FUTURE) & news.str.starts_with("Questionable") & news.str.contains("DNP")).then(DNP_PLAY)
@@ -332,8 +339,9 @@ for lg in ("burbs", "cbs"):
         "  they mattered most for defenses. Use them as tiebreakers between similar players, not to bench a stud.",
         "Teammate out: if a team's top WR may sit, other WRs get up to +2.0 and the top TE +0.9 (history 2016-2025), scaled by the chance he sits.",
         "Next man up: when a starting QB / RB / TE or the top WR may sit, his backups get their own historical fill-in bump (see Teammate Out Adj).",
-        "Injuries: the NFL's official report plus news notes. Out / Doubtful / IR = 0. Questionable = 75% chance to play after a full practice,",
-        "  65% after a limited one, 45% if he did not practice, 50% for a concussion without a full practice (what happened to 2,933 Questionable players, 2018-2025).",
+        "Injuries: the NFL's official report plus news notes. Out / Doubtful / IR = 0. Questionable = fitted chance to play from 7,628 listed players",
+        "  2009-2025: last practice, body part, position, games missed in the last 8 weeks and team record (tested Dec 1 2026: 7% more accurate than",
+        "  the flat 75% full / 65% limited / 45% no practice rates, which kickers still use).",
         "Overall tab is ranked by points over the last starter at the position in a 12-team league (for trades of value across positions,",
         "  use the ROS file instead). FLEX tab ranks RB/WR/TE together by Wk Proj.",
         f"Rerun: PYTHONPATH=src python3 scripts/build_weekly.py {season} {week}",
