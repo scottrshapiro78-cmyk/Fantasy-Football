@@ -13,7 +13,7 @@ def _state(tmp_path, monkeypatch):
 def test_log_fresh_and_render(tmp_path, monkeypatch):
     st, pf = _state(tmp_path, monkeypatch)
     (pf / "STATE.md").write_text("# STATE\nhand-written header\n")
-    out = pf / "weekly_2026_wk13_burbs.xlsx"
+    out = pf / "test_state_only_output.xlsx"  # unique: fresh() also looks in data/output, which may hold real builds
     out.write_text("x")
     fp = st.fingerprint({"week": 12, "news": "a"})
     assert fp == st.fingerprint({"news": "a", "week": 12})
