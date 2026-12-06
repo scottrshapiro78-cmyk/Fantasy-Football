@@ -16,7 +16,7 @@ import polars as pl
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill
 
-from ffmodel import data, expert, fillin, freshness, playchance, ros, weather
+from ffmodel import data, expert, fillin, freshness, playchance, ros, state, weather
 from ffmodel.board import _tiers
 from ffmodel.config import DATA, load_leagues
 from ffmodel.guide import GUIDE, add_guide
@@ -125,6 +125,7 @@ cfg = load_leagues()
 _sun = max(_dt.date.fromisoformat(g) for g in games["gameday"].unique().to_list())
 ecr_wk, ecr_note = expert.latest("weekly", week_sunday=_sun)
 print("EXPERT:", ecr_note)
+print("EXPERT FILE:", expert.save_week_snapshot(week, _sun, season))
 for lg in ("burbs", "cbs"):
     col = f"pred_ppg_{lg}"
     d = ros.project(season, thru, lg)
@@ -393,3 +394,5 @@ for lg in ("burbs", "cbs"):
                    "Expert Adj": "expert_adj", "Consensus": "consensus", "nflverse ID": "player_id"}.items()]).write_csv(snap)
     print(path, df.height, "byes:", byes)
     print("DATA CHECK:", freshness.summary(fr))
+state.log("build_weekly", week, outputs=[out_dir / f"weekly_{season}_wk{week}_{lg}.xlsx" for lg in ("burbs", "cbs")],
+          note=f"{ecr_note}; weather {'in' if weather.WEATHER_IN_PROJ else 'not in'} Wk Proj")

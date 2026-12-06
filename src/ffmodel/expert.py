@@ -113,3 +113,32 @@ def edge_cols(model: str, consensus: str = "expert_pts") -> list[pl.Expr]:
     gap = pl.col(model) - pl.col(consensus)
     return [pl.col(consensus).round(1).alias("Consensus"), gap.round(1).alias("Model - Consensus"),
             pl.when(gap <= -EDGE).then(pl.lit("Fade")).when(gap >= EDGE).then(pl.lit("Model high")).otherwise(pl.lit("")).alias("Edge")]
+
+
+def save_week_snapshot(week: int, week_sunday: dt.date, season: int = 2026) -> str:
+    """Save this week's FantasyPros weekly consensus (all positions, PPR pages) to the project folder's
+    inputs/expert/fantasypros_ecr_ppr_<season>wk<week>.csv, so sessions find it there (Dec 6 2026: a session called
+    FantasyPros missing because the consensus only lived inside the model build). Same columns as the files saved by hand.
+    Returns a one-line note; never raises."""
+    from . import state
+    try:
+        raw = _fetch()
+        if raw is None or not state.mounted():
+            return "FantasyPros snapshot not saved (feed or project folder unavailable)"
+        raw = raw.with_columns(pl.col("scrape_date").str.to_date())
+        e = raw.filter(pl.col("page_type").str.starts_with("weekly-"), pl.col("ecr_type") == "wp",
+                       pl.col("scrape_date") <= week_sunday)
+        if e.is_empty():
+            return "no FantasyPros weekly snapshot to save"
+        d = e["scrape_date"].max()
+        if not 0 <= (week_sunday - d).days <= 6:
+            return f"FantasyPros weekly snapshot for week {week} not out yet (newest {d})"
+        out = state.PF / "inputs" / "expert" / f"fantasypros_ecr_ppr_{season}wk{week}.csv"
+        if out.exists() and str(d) in out.read_text()[:4000]:
+            return f"FantasyPros week {week} snapshot ({d}) already saved: {out.name}"
+        cols = [c for c in ("player", "pos", "team", "ecr", "sd", "best", "worst", "fp_page", "scrape_date") if c in e.columns]
+        e.filter(pl.col("scrape_date") == d).sort("pos", "ecr").select(cols).write_csv(out)
+        state.log("fantasypros_snapshot", week, outputs=[out], note=f"dynastyprocess db_fpecr scrape {d}")
+        return f"FantasyPros week {week} snapshot ({d}) saved: {out.name}"
+    except Exception as ex:  # noqa: BLE001
+        return f"FantasyPros snapshot not saved: {ex}"

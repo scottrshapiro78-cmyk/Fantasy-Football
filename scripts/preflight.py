@@ -25,7 +25,7 @@ from zoneinfo import ZoneInfo
 
 import pandas as pd
 
-from ffmodel import data, weather
+from ffmodel import data, state, weather
 from ffmodel.config import DATA
 from ffmodel.schedule_check import current_week, week_games
 
@@ -35,9 +35,10 @@ UPLOADS = Path("/mnt/project-files/uploads/hearth")
 EXPERT_DIRS = [DATA / "input" / "expert", PF / "inputs" / "expert"]
 OUT_DIRS = [DATA / "output", PF]
 INPUT_DIRS = [DATA / "input", PF, PF / "inputs"]
-SOURCES = {  # source -> filename prefix of its weekly file
-    "FantasyPros": "fantasypros_weekly_", "Yahoo": "yahoo_weekly_", "Footballguys": "fbg_weekly_",
-    "RotoBaller": "rotoballer_weekly_",
+SOURCES = {  # source -> filename prefixes of its weekly files
+    # fantasypros_ecr_ppr_: the Friday consensus saved from the dynastyprocess copy (build_weekly writes it, Dec 6 2026)
+    "FantasyPros": ("fantasypros_weekly_", "fantasypros_ecr_ppr_"), "Yahoo": ("yahoo_weekly_",),
+    "Footballguys": ("fbg_weekly_",), "RotoBaller": ("rotoballer_weekly_",),
 }
 MAX_AGE = 2  # days (project instruction 4)
 ET = ZoneInfo("America/New_York")
@@ -118,6 +119,10 @@ def run(league, names, week=None, today=None):
     bye = byes(sched)
     block, warn, say = [], [], []
 
+    print("== Already done (STATE.md / run_log.csv: reuse these, don't rerun) ==")
+    for line in state.brief(week):
+        print("  " + line)
+    print()
     print(f"== Week {week} slate (nflverse schedule; ignore week labels in files and pastes) ==")
     print("  " + ", ".join(sorted(f"{t}-{g['opp']}" for t, g in games.items() if g["home"])))
     on_bye = sorted(t for t in bye if t not in games)
@@ -125,11 +130,14 @@ def run(league, names, week=None, today=None):
 
     print("\n== Sources ==")
     newest_saved = None
-    for src, pre in SOURCES.items():
-        f = newest(EXPERT_DIRS, f"{pre}*.csv")
+    for src, pres in SOURCES.items():
+        cands = [f for pre in pres if (f := newest(EXPERT_DIRS, f"{pre}*.csv")) is not None]
+        f = max(cands, key=lambda f: (_wk(f), _mtime(f))) if cands else None
         if f is None:
             warn.append(f"{src}: no weekly file on file")
-            print(f"  {src:12s} none on file -> ask Scott or say it is missing")
+            hint = (" (FantasyPros: check the model file's Consensus column below; it is pulled from the dynastyprocess copy)"
+                    if src == "FantasyPros" else "")
+            print(f"  {src:12s} none on file -> ask Scott or say it is missing{hint}")
             continue
         age = (now.date() - _mtime(f).date()).days
         m = slate_match(f, games)
@@ -149,7 +157,8 @@ def run(league, names, week=None, today=None):
         print(f"  {'ROS experts':12s} newest {ros.name}  saved {_mtime(ros):%b %d} (rest of season, not this week)")
 
     if UPLOADS.exists() and newest_saved is not None:
-        late = [u for u in UPLOADS.iterdir() if u.is_file() and _mtime(u) > newest_saved]
+        # an upload recorded in inputs/uploads_index.csv (scripts/state.py file-upload) is already filed
+        late = [u for u in state.unfiled_uploads() if _mtime(u) > newest_saved]
         for u in late:
             head = u.open("rb").read(80).split(b"\n")[0].decode("utf-8", "replace")
             warn.append(f"unfiled upload {u.name[:8]} ({_mtime(u):%b %d %H:%M}): {head[:60]}")

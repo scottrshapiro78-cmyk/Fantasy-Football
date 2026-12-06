@@ -17,7 +17,7 @@ Add a rule here AND in check_rules.py when Scott gives a new one.
 12. Facts before claims (Nov 21, after a reply said Brissett had "started most of the season"; he had started 1 game). Any statement about a player's situation (who his QB is, how many games, recent stats, injuries, team record) is checked against the data in the same turn before it is written: `PYTHONPATH=src python3 scripts/check_rules.py facts "<player>"` prints his game log with the starting QB of each game. If the data is not on file, say so plainly and ask Scott for it ("I don't have that data, can you provide it?") instead of guessing (Scott, Nov 21). The weekly file's QB Context column (games and PPG with the current QB vs others, flagged "new QB, small sample" at 2 games or fewer) is the standing version of this check; check_rules fails if it is missing.
 13. Save answers, don't re-run (Nov 21, Scott: "I need the model to learn to save tokens"). Before answering a question, check `docs/answers.md` (and `docs/technique_backlog.md`) for the same or a close question and reuse that answer, saying which date it is from. Rerun a study only if Scott asks for fresh numbers or the data changed enough to matter. After answering any new question with data, add one entry to `docs/answers.md` (question -> answer with n -> script) in the same turn, and copy it to /mnt/project-files/ff-model/answers.md. When a later answer corrects or sharpens an earlier one, edit that entry in place (note what it was) so the bank holds the best answer, not a stack of versions.
 14. Study protocol (Nov 21, after a test plan defaulted to 2018 without checking). Every study or model test, before it runs:
-   a. Window: start at the first season ALL of its inputs exist, from `docs/data_coverage.md` (stats 2006, injury reports 2009, snaps 2012, ECR 2020), using FF_DATA=data_2006 FF_FIRST_SEASON=2006. A shorter window needs a stated reason in the script docstring and the reply (e.g. "2012+ also run because the passing era changed"); when in doubt run both and report both.
+   a. Window: start at the first season ALL of its inputs exist, from the data-coverage table at the end of this file (stats 2006, injury reports 2009, snaps 2012, ECR 2020), using FF_DATA=data_2006 FF_FIRST_SEASON=2006. A shorter window needs a stated reason in the script docstring and the reply (e.g. "2012+ also run because the passing era changed"); when in doubt run both and report both.
    b. Pre-register: write the hypothesis, the few variants to try and the metric in the docstring before looking at results. No fishing through permutations.
    c. Validation: leave-one-season-out; for anything that would change the model, also keep the latest full season (2025) as a final untouched check. Adoption only via rule 5.
    d. Report: the window, sample size n, and the result vs the baseline; then log it in answers.md / technique_backlog.md (rule 13).
@@ -28,3 +28,28 @@ Add a rule here AND in check_rules.py when Scott gives a new one.
    d. Compare numbers only within one scale; show a small per-source table with each source's date.
    e. Give one recommendation, brief reasons, and the conditions that would flip it. Never make up a number; if data is missing or unclear, say so and ask Scott.
 16. Corrections log (Nov 28, Scott: "the steps should all be done rather than me walking through it"). Each time Scott corrects an answer, add a row to the corrections log in `docs/decision_workflow.md` in the same turn (what went wrong, what he said, the step that covers it, the fix), and add or sharpen that step. These rules and the project instructions must say the same thing; if one changes, change the other.
+17. Reuse saved work (Dec 6 2026, Scott: "the new session shouldn't replicate work... use less tokens by not rerunning
+   processes that were run and saved"). Every session reads `/mnt/project-files/ff-model/STATE.md` first. It lists, per
+   NFL week, the expert files saved, the model outputs built (with times and whether FantasyPros and weather are in them),
+   unfiled uploads, the last runs, the code branch to use and the active workarounds. Reuse a listed output unless one of
+   its inputs changed; `weekly_refresh.py` skips itself when its inputs fingerprint is unchanged (`--force` to override).
+   Every run that saves something is logged (`ffmodel.state.log`, automatic in weekly_refresh, build_weekly, build_ros,
+   playoff_sim, trade_finder; `scripts/state.py log` for anything else), and each upload is recorded with
+   `scripts/state.py file-upload` once saved. A new workaround goes in STATE.md's Workarounds list and in
+   decision_workflow.md.
+
+## Data coverage (check before choosing a study window, rule 14)
+
+Long set: FF_DATA=data_2006 FF_FIRST_SEASON=2006 (default data/ starts 2012). Verified Nov 21 2026 from the cached files.
+
+| Data | First season | Used for |
+|---|---|---|
+| Player game stats (player_stats / player_weeks) | 2006 | points, targets, carries, attempts, QB of each game |
+| Team weekly stats, schedules, scores, Vegas lines | 2006 | team record, implied points, QB quality |
+| Weekly rosters (ACT / RES / INA) | 2006 | IR stints, active status |
+| Depth charts | 2006 | starter / backup role |
+| ff_opportunity (expected points) | 2006 | xFP role trend |
+| Injury reports (game status + practice) | 2009 | play chance, injury history |
+| Snap counts | 2012 | snap share |
+| FantasyPros consensus (ECR) | 2020 | expert blend |
+| Paid weekly expert files (FBG, RotoBaller, Yahoo) | 2026 wk 11 | scorecard only |
