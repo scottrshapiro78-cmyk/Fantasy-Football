@@ -219,3 +219,27 @@ Baseline = production split blend. Leave-one-season-out.
 Rejected (2020-26 LOSO vs the live blend, RB/WR/TE): few-games consensus weight -0.07%, FantasyPros expert spread (sd) -0.03%,
 up/down weight refit -0.19%, Vegas on top of blend -0.08%, last-3 form -0.03%. All signals combined (median regression) -0.85%,
 better in 7/7 seasons: re-test in the January rerun. Per-source weights (FBG/RotoBaller/Yahoo) need 6+ weeks of saved files.
+
+## Dec 6 2026: game-day weather (scripts/study_weather.py) - SHOWN AS A COLUMN, NOT IN Wk Proj (under rule 5)
+Asked by Scott ("Lawrence has real bad weather, pls add weather checks to your rankings"). 2006-2025, weeks 5-17, Burbs
+scoring, 50,815 player-weeks (QB/RB/WR/TE with 3+ games and 6+ PPG so far, kickers with 3+ games); 37,323 outdoors.
+Weather per game: nflverse schedule wind / temp, else parsed from the play-by-play weather text; rain / snow from that text.
+Observed game weather, not forecasts (a forecast is noisier, so live effects are if anything smaller).
+Baseline = the model's weekly projection rebuilt the study_weekly_long.py way (PPG so far + matchup + Vegas; QBs the
+calibrated QB_CAL formula) with a fitted constant, so weather is measured against calm / indoor games beyond the line.
+Leave-one-season-out, production rule (variant C: wind 10-14, wind 15+, rain or snow, 25F or colder; terms kept only at |t| >= 2):
+| Pos | Kept effects (share of projection) | Miss, all games | Miss, weather games | Seasons better |
+|---|---|---|---|---|
+| QB | wind 15+ -8.1%, rain/snow -5.9% | -0.15% | -0.97% (n=1,160) | 15/20 |
+| RB | none | 0.00% | 0.00% | - |
+| WR | wind 10-14 -3.6%, wind 15+ -6.7%, rain/snow -4.3% | -0.02% | -0.85% (n=2,980) | 11/20 |
+| TE | wind 15+ -6.8%, rain/snow -11.8% | -0.11% | -2.38% (n=956) | 15/20 |
+| K | wind 15+ -8.9%, rain/snow -8.1% | -0.15% | -1.77% (n=1,215) | 14/20 |
+2018-2025 test seasons: same picture (QB 7/8 seasons better, K 7/8, TE 6/8, WR 3/8). 2025 held out: QB -0.13%, WR +0.03%,
+TE -0.15%, K -0.19% overall. Raw wind 15+ vs calm before any model: QB 0.88 vs 0.98 of projection, WR 0.88 vs 0.95, K 0.89 vs 0.98.
+Cold alone (<=25F) did not hold up once wind and precipitation were in. Defenses not studied.
+Verdict: real, consistent effects, but each touches few games and weekly noise is large, so the miss drops well under 2%.
+NOT folded into Wk Proj (rule 5); shown as Weather Adj + Weather (forecast, source, fetch time) in the weekly file and
+the preflight WEATHER line, used as a tie-breaker. weather.WEATHER_IN_PROJ = True would fold it in (Scott's call).
+Live sources: ESPN game summary (AccuWeather: temp, gusts, chance of precipitation, conditions; no sustained wind),
+Open-Meteo (sustained wind; blocked in the current cloud environment), manual entries data/input/weather_manual_2026.csv.

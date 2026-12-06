@@ -12,7 +12,10 @@ What it prints (docs/decision_workflow.md, step 0):
   3. Roster file date for the league (a paste from Scott today always overrides it).
   4. Per player: team, opponent, kickoff, already played?, bye week, model status, teammates on Scott's roster
      (stacking), and who is ahead of him on his team at his position (injury contingency).
-It cannot read the web: the live injury / game-status check (step 0.4) is still done by hand, every time.
+  5. Game-day weather for each player's game (ffmodel.weather, fetched live: conditions, temperature, wind / gusts,
+     chance of precipitation, with source and fetch time) and the tested Weather Adj in points. Bad weather goes in the
+     reply with its source; gusts 15+ with no sustained-wind figure is a warning to check a forecast by hand.
+It cannot read the web beyond those feeds: the live injury / game-status check (step 0.4) is still done by hand.
 """
 import datetime as dt
 import re
@@ -22,7 +25,7 @@ from zoneinfo import ZoneInfo
 
 import pandas as pd
 
-from ffmodel import data
+from ffmodel import data, weather
 from ffmodel.config import DATA
 from ffmodel.schedule_check import current_week, week_games
 
@@ -177,6 +180,13 @@ def run(league, names, week=None, today=None):
         if (now.date() - _mtime(rf).date()).days > MAX_AGE:
             say.append(f"{league} roster file is from {_mtime(rf):%b %d}; use Scott's paste, or ask for his current roster")
 
+    try:
+        wx = weather.fetch_week(SEASON, week, data.schedules([SEASON]), now=dt.datetime.now(ET))
+    except Exception as e:  # noqa: BLE001
+        wx = weather.load_snapshot(SEASON, week)
+        warn.append(f"weather: live fetch failed ({str(e)[:60]}); {'using the saved snapshot' if wx else 'no forecast on file'}")
+    wxt = weather.by_team(wx or [])
+
     print("\n== Players ==")
     mine = model[model["My Team"].notna()] if model is not None and "My Team" in model else pd.DataFrame(columns=["Player", "Team", "Pos"])
     for n in [x.strip() for x in names.split(",") if x.strip()]:
@@ -207,12 +217,26 @@ def run(league, names, week=None, today=None):
         if not qb.empty and r.Pos != "QB":
             q = qb.iloc[0]
             print(f"     QB: {q.Player} ({q.Status if pd.notna(q.Status) else 'no tag in file'})")
+        if g and not played:
+            w = wxt.get(t)
+            sh = weather.share(r.Pos, w)
+            adj = "" if sh is None else f"; Weather Adj {sh * r['Wk Proj']:+.1f} pts ({100 * sh:+.0f}%)"
+            print(f"     WEATHER: {weather.label(w)}{adj}")
+            if w is None:
+                warn.append(f"{r.Player}: no weather forecast for his game; check one by hand before answering")
+            elif weather.is_bad(w):
+                say.append(f"{r.Player}: {weather.label(w)}{adj} (not in the model's Wk Proj; tie-breaker only)")
+            if w is not None and not w["indoor"] and w["wind_mph"] is None and (w["gust_mph"] or 0) >= weather.WIND_FLAG:
+                warn.append(f"{r.Player}: gusts {w['gust_mph']:.0f} mph but no sustained-wind forecast; check one "
+                            "(web) and add it to data/input/weather_manual_2026.csv with source and time")
         if played:
             warn.append(f"{r.Player}'s game has kicked off: he can't be started, benched or added for this week")
 
     print("\n== Still to do by hand (decision_workflow.md step 0) ==")
     print("  - Web check NOW: official game status (Out / Doubtful / Questionable) and news for every player above, their QB "
           "and the starter ahead of them. Quote the source and its time.")
+    print("  - Weather: quote the WEATHER line (source + fetch time) for any outdoor game in the answer; if the wind is "
+          "unknown or the forecast is more than 12 hours old, check a current forecast on the web.")
     print("  - Use Scott's pasted roster / free-agent list as the truth for his league; pick only from his free-agent list.")
     print("  - Compare numbers only on the same scale (see the source table rule); show the per-source table.")
     for w in warn:

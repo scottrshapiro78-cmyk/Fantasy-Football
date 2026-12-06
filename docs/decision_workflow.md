@@ -29,7 +29,7 @@ Do these in order. Each one is a correction Scott has had to make.
 | 0.1 | **Identify the league and treat Scott's paste as the truth.** A pasted roster, lineup or free-agent list is his league's current data. Both leagues are hosted on Yahoo: a Yahoo footer does not mean "another league". | Paste beats every file. Pick pickups only from the pasted free-agent list. If the league is unclear, ask, but keep working. |
 | 0.2 | **Rebuild his roster as of now.** Paste first, then `<league>_rosters_2026wk<N>.csv` + `burbs_my_moves.csv`. A player is "available" only if the paste or a same-day roster says so. | Preflight prints the roster file date. Over 2 days old and no paste: say so and ask for the roster. |
 | 0.3 | **Load the newest expert files and check that each covers this week's games.** FantasyPros, Yahoo, Footballguys, RotoBaller (`inputs/expert/`, plus any unfiled upload in `uploads/hearth/`), and the model's weekly and ROS files. | Preflight shows each file, its date, its age (flag > 2 days) and whether its opponents match this week's schedule. Match on opponents, never on the week label (Scott's league calls a week by its own number). |
-| 0.4 | **Web check of injuries and game statuses, now.** For every player in the answer, his QB, and the starter ahead of him: official status (Out / Doubtful / Questionable), practice report, and news since the model was built. | Quote the source and its time. Friday's final report beats Wednesday's. A file status is never enough on its own. |
+| 0.4 | **Web check of injuries and game statuses, and game-day weather, now.** For every player in the answer, his QB, and the starter ahead of him: official status (Out / Doubtful / Questionable), practice report, and news since the model was built. For every outdoor game in the answer: the weather forecast (wind, rain/snow, cold). | Quote the source and its time. Friday's final report beats Wednesday's. A file status is never enough on its own. Weather: preflight prints a WEATHER line per player (ESPN/AccuWeather or Open-Meteo, fetch time, Weather Adj in points) and puts BAD WEATHER in SAY IN REPLY. Put it in the per-source table. If it says the sustained wind is unknown with gusts 15+, or the forecast is over 12 hours old, check a current forecast on the web and add it to `data/input/weather_manual_2026.csv` (source, time). Weather Adj is a tested tie-breaker, not in Wk Proj (below the rule 5 bar). |
 | 0.5 | **Check what has already played or locked.** Thursday/Friday/Saturday games, a player's kickoff vs now, bye weeks this week and next. | Preflight marks "ALREADY PLAYED/LOCKED" and bye weeks. |
 | 0.6 | **Compare like with like.** Scoring differs (Burbs and CBS settings, standard vs PPR vs half-PPR, Yahoo vs Rotowire projections on the league page). Show a small table, one column per source, and compare players within a source, never a model number against an expert number. | If a source is on another scale, say which, and use its rank or its gap between the two players instead. |
 | 0.7 | **Count roster concentration and contingency.** Same-team stacking (preflight lists it), shared bye weeks, and who gains if a starter ahead of a player gets hurt. | Preflight lists "STACK" and "ahead of him". |
@@ -98,7 +98,7 @@ Do these in order. Each one is a correction Scott has had to make.
 | Factor | Where | Use |
 |---|---|---|
 | Vegas implied total and spread | weekly file (Team Implied Pts, Vegas Adj), live lines if changed | game script: trailing teams pass more, leading teams run |
-| Weather (wind 15+ mph, heavy rain/snow) | web, outdoor stadiums only | fade passing and kickers |
+| Weather (wind 15+ mph, rain/snow, cold) | preflight WEATHER line, weekly file Weather / Weather Adj, web if wind unknown | 2006-2025 effect beyond the betting line: wind 15+ QB -8%, WR -7%, TE -7%, K -9%; rain/snow QB -6%, WR -4%, TE -12%, K -8%; RBs none; cold alone none. A tie-breaker in close calls (src/ffmodel/weather.py) |
 | QB status / QB change | weekly file QB Context, web | a backup QB drags his receivers (Andrews 11.0 vs 4.0 PPG) |
 | Injured teammates | Teammate Out Adj, web | breakouts during teammates' absences fade when they return (Lemon, Nov 19) |
 | Snap share and work share trends | Role column, weekly file | small effect (TE snaps ~2%); say it is a weak signal |
@@ -129,7 +129,7 @@ Score each step for the answer: Done, Missed or Not needed. Any Missed step in 0
 | 0.1 | Did it use Scott's paste as the truth and only his free-agent list? |
 | 0.2 | Is every player it calls "available" or "yours" right as of today? |
 | 0.3 | Does it name each source with its date, and did each source cover this week's games? |
-| 0.4 | Did it check injuries and statuses on the web today and quote the source? |
+| 0.4 | Did it check injuries and statuses on the web today and quote the source? Did it give the weather (with source and time) for every outdoor game in the answer? |
 | 0.5 | Did it skip players already played/locked or on bye? |
 | 0.6 | Does every comparison stay within one scale? |
 | 0.7 | Did it count stacking and contingency? |
@@ -146,6 +146,9 @@ Newest first. One row per correction Scott had to make. "Step" is the workflow s
 
 | Date | What went wrong | What Scott had to tell us | Step | Fix |
 |---|---|---|---|---|
+| Dec 6 | Lawrence vs Dak call made without a weather check (rain at Soldier Field); weather APIs were blocked and the miss wasn't flagged | "pls add weather checks to your rankings" | 0.4, start/sit 4 | Every start/sit answer pulls weather for each outdoor game from the ESPN scoreboard (competitions weather, venue indoor flag; works in this env) and says it in the table; if wind is unavailable, say so. Built in (Dec 6): src/ffmodel/weather.py feeds the weekly file (Weather, Weather Adj) and the preflight WEATHER line |
+| Dec 6 | Said there was no week 13 FantasyPros file and that fantasypros.com was blocked; the Friday consensus had been pulled through the dynastyprocess db_fpecr.parquet workaround (src/ffmodel/expert.py) and blended into the Saturday model build (Consensus column), but no CSV was written to inputs/expert | "we built a workaround" | 0.3 | Before calling FantasyPros missing, check the weekly file's Consensus column and the db_fpecr.parquet scrape_date; save the week's ppr-qb/rb/wr/te snapshot as inputs/expert/fantasypros_ecr_ppr_2026wk<N>.csv |
+| Dec 3 | Waiver answer said "I have no budgets" and treated waivers as priority order; standings with Waiver Bdgt and Waiver priority were already in inputs/burbs_standings_2026wk*.csv | "it's auction", "this was pasted in yesterday" | waivers 6 | Before any waiver answer, read the newest burbs_standings file for budgets and tiebreak priority; Burbs waivers are FAAB |
 | Nov 28 | CBS pickup: his pasted free-agent list was treated as another league because the page footer said Yahoo | "I showed you the top pickups available" | 0.1 | Paste is truth; both leagues are on Yahoo |
 | Nov 28 | Goedert recommended, but he is owned (used the Nov 25 roster file, not the paste) | "Goedert is owned" | 0.1, 0.2 | Only pick from the paste; preflight prints roster file age |
 | Nov 28 | Answer didn't use his roster (Meyers, Tuten, Lawrence) or his open spot | "I have Meyers, Tuten and Lawrence" | 0.2 | Rebuild roster first |

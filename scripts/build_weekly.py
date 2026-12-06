@@ -16,7 +16,7 @@ import polars as pl
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill
 
-from ffmodel import data, expert, fillin, freshness, playchance, ros
+from ffmodel import data, expert, fillin, freshness, playchance, ros, weather
 from ffmodel.board import _tiers
 from ffmodel.config import DATA, load_leagues
 from ffmodel.guide import GUIDE, add_guide
@@ -100,10 +100,25 @@ GUIDE.update({
     "Consensus": "FantasyPros consensus for this week, as points on the model's scale (their order, the model's numbers).",
     "Model - Consensus": "Model projection (before the blend) minus consensus.",
     "Edge": "Fade = model 2+ points below consensus (historically the model was right 50-76% of the time: an edge). Model high = 2+ above (right only 25-44%: treat with suspicion).",
+    "Weather Adj": "Expected change from this game's weather forecast, in points (Dec 6 2026 study, 2006-2025): sustained wind 15+ mph QB -8%, WR -7%, TE -7%, K -9%; wind 10-14 WR -4%; rain or snow (x the chance of it) QB -6%, WR -4%, TE -12%, K -8%; RBs and defenses no change; indoor 0. Blank = no forecast. NOT included in Wk Proj (it cut the weekly miss under 2%, rule 5); use it to break close start/sit calls.",
+    "Weather": "Forecast for his game: conditions, temperature, sustained wind (if a source gives it), gusts, chance of precipitation, then [source, fetch time] and notes (e.g. sustained wind unknown). BAD WEATHER = wind 15+ mph (or gusts 15+ with sustained wind unknown), precipitation 50%+ or 25F or colder.",
     "Calibration Adj": "QBs only. The weekly QB formula fitted on 2021-2026 games: Base PPG counts at 0.66 (real weekly spread is narrower than season averages suggest) plus a constant, -0.8 if Questionable, -6 if he missed his team's last game and is returning. Matchup counts at 0.09 and Vegas at 0.45 per point above his team's usual implied total + 0.21 per point above the league average (shown in those columns). No expert input.",
     "Pts Over Repl": "Week projection minus a replacement-level starter at his position (the last starter in a 12-team league). Ranks the Overall tab across positions.",
     "Status": "Injury report status (from the latest report you pasted) or roster status.",
 })
+
+# Game-day weather (ffmodel.weather, Dec 6 2026): forecast per outdoor game with its source and fetch time.
+# Weather Adj = tested effect (2006-2025) x Wk Proj; added to Wk Proj only if weather.WEATHER_IN_PROJ (rule 5: under 2%).
+try:
+    WX = weather.fetch_week(season, week, sch)
+    print(f"WEATHER: fetched {len(WX)} games; sources: {sorted({r['source'] for r in WX})}")
+except Exception as e:  # noqa: BLE001 - fall back to the last snapshot, never guess
+    WX = weather.load_snapshot(season, week)
+    print(f"WEATHER: live fetch failed ({str(e)[:80]}); {'using snapshot' if WX else 'no forecast'}")
+WXT = weather.by_team(WX or [])
+wx_tbl = pl.DataFrame({"team": list(WXT), "wx_label": [weather.label(r) for r in WXT.values()],
+                       **{f"wx_{p}": [weather.share(p, r) for r in WXT.values()] for p in weather.EFFECT}},
+                      schema_overrides={f"wx_{p}": pl.Float64 for p in weather.EFFECT}) if WXT else None
 
 out_dir = DATA / "output"
 cfg = load_leagues()
@@ -232,6 +247,16 @@ for lg in ("burbs", "cbs"):
                      eligible=(pl.col("play") >= 0.85) & (pl.col("status") != "backup"))
     # Consensus / Edge are per game before play chance; shown for every QB/RB/WR/TE with a consensus rank
     d = d.with_columns((pl.col("raw") - pl.col("pre_expert")).alias("expert_adj"), (pl.col("raw") * pl.col("play")).alias("wk"))
+    if wx_tbl is not None:
+        wshare = pl.lit(None, dtype=pl.Float64)
+        for p_ in weather.EFFECT:
+            wshare = pl.when(pl.col("position") == p_).then(pl.col(f"wx_{p_}")).otherwise(wshare)
+        d = (d.join(wx_tbl, on="team", how="left")
+               .with_columns(pl.when(pl.col("position") == "DEF").then(0.0).otherwise(wshare * pl.col("wk")).alias("wx_adj")))
+    else:
+        d = d.with_columns(pl.lit("no forecast").alias("wx_label"), pl.lit(None, dtype=pl.Float64).alias("wx_adj"))
+    if weather.WEATHER_IN_PROJ:
+        d = d.with_columns((pl.col("wk") + pl.col("wx_adj").fill_null(0)).alias("wk"))
     # replacement = last starter in the league (flex filled by the best leftover RB/WR/TE)
     L = cfg[lg]
     n, ros_ = L["teams"], L["roster"]
@@ -268,6 +293,7 @@ for lg in ("burbs", "cbs"):
           .when(pl.col("status") == "out_week").then(pl.lit("Out"))
           .otherwise(pl.lit("")).alias("Status"),
         (pl.col("play") * 100).round(0).cast(pl.Int32).alias("Play Chance"),
+        pl.col("wx_adj").round(2).alias("Weather Adj"), pl.col("wx_label").fill_null("no forecast").alias("Weather"),
         r1("base").alias("Base PPG"), pl.col("match_adj").round(2).alias("Matchup Adj"),
         pl.when(pl.col("position") == "DEF").then(pl.col("opp_imp")).otherwise(pl.col("imp")).round(1).alias("Team Implied Pts"),
         pl.col("vegas_adj").round(2).alias("Vegas Adj"),
