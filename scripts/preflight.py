@@ -220,12 +220,13 @@ def run(league, names, week=None, today=None):
         if g and not played:
             w = wxt.get(t)
             sh = weather.share(r.Pos, w)
-            adj = "" if sh is None else f"; Weather Adj {sh * r['Wk Proj']:+.1f} pts ({100 * sh:+.0f}%)"
+            pts = r["Weather Adj"] if "Weather Adj" in r and pd.notna(r["Weather Adj"]) else (sh * r["Wk Proj"] if sh is not None else None)
+            adj = "" if sh is None or pts is None else f"; Weather Adj {pts:+.1f} pts ({100 * sh:+.0f}%)"
             print(f"     WEATHER: {weather.label(w)}{adj}")
             if w is None:
                 warn.append(f"{r.Player}: no weather forecast for his game; check one by hand before answering")
             elif weather.is_bad(w):
-                say.append(f"{r.Player}: {weather.label(w)}{adj} (not in the model's Wk Proj; tie-breaker only)")
+                say.append(f"{r.Player}: {weather.label(w)}{adj} ({'already in' if weather.WEATHER_IN_PROJ else 'not in'} the model's Wk Proj; file weather fetched at build time)")
             if w is not None and not w["indoor"] and w["wind_mph"] is None and (w["gust_mph"] or 0) >= weather.WIND_FLAG:
                 warn.append(f"{r.Player}: gusts {w['gust_mph']:.0f} mph but no sustained-wind forecast; check one "
                             "(web) and add it to data/input/weather_manual_2026.csv with source and time")

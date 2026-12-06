@@ -239,7 +239,8 @@ Leave-one-season-out, production rule (variant C: wind 10-14, wind 15+, rain or 
 TE -0.15%, K -0.19% overall. Raw wind 15+ vs calm before any model: QB 0.88 vs 0.98 of projection, WR 0.88 vs 0.95, K 0.89 vs 0.98.
 Cold alone (<=25F) did not hold up once wind and precipitation were in. Defenses not studied.
 Verdict: real, consistent effects, but each touches few games and weekly noise is large, so the miss drops well under 2%.
-NOT folded into Wk Proj (rule 5); shown as Weather Adj + Weather (forecast, source, fetch time) in the weekly file and
-the preflight WEATHER line, used as a tie-breaker. weather.WEATHER_IN_PROJ = True would fold it in (Scott's call).
+Under rule 5, but Scott chose on Dec 6 2026 to fold it into Wk Proj anyway (weather.WEATHER_IN_PROJ = True, approved
+exception). Weather Adj (the weather part of Wk Proj) + Weather (forecast, source, fetch time) in the weekly file and the
+preflight WEATHER line. Re-test in the January rerun with forecasts saved during the season.
 Live sources: ESPN game summary (AccuWeather: temp, gusts, chance of precipitation, conditions; no sustained wind),
 Open-Meteo (sustained wind; blocked in the current cloud environment), manual entries data/input/weather_manual_2026.csv.

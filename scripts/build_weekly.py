@@ -100,7 +100,7 @@ GUIDE.update({
     "Consensus": "FantasyPros consensus for this week, as points on the model's scale (their order, the model's numbers).",
     "Model - Consensus": "Model projection (before the blend) minus consensus.",
     "Edge": "Fade = model 2+ points below consensus (historically the model was right 50-76% of the time: an edge). Model high = 2+ above (right only 25-44%: treat with suspicion).",
-    "Weather Adj": "Expected change from this game's weather forecast, in points (Dec 6 2026 study, 2006-2025): sustained wind 15+ mph QB -8%, WR -7%, TE -7%, K -9%; wind 10-14 WR -4%; rain or snow (x the chance of it) QB -6%, WR -4%, TE -12%, K -8%; RBs and defenses no change; indoor 0. Blank = no forecast. NOT included in Wk Proj (it cut the weekly miss under 2%, rule 5); use it to break close start/sit calls.",
+    "Weather Adj": "Expected change from this game's weather forecast, in points (Dec 6 2026 study, 2006-2025): sustained wind 15+ mph QB -8%, WR -7%, TE -7%, K -9%; wind 10-14 WR -4%; rain or snow (x the chance of it) QB -6%, WR -4%, TE -12%, K -8%; RBs and defenses no change; indoor 0. Blank = no forecast. Included in Wk Proj (Scott's Dec 6 2026 call; it cut the weekly miss under the rule 5 2% bar, so it is an approved exception).",
     "Weather": "Forecast for his game: conditions, temperature, sustained wind (if a source gives it), gusts, chance of precipitation, then [source, fetch time] and notes (e.g. sustained wind unknown). BAD WEATHER = wind 15+ mph (or gusts 15+ with sustained wind unknown), precipitation 50%+ or 25F or colder.",
     "Calibration Adj": "QBs only. The weekly QB formula fitted on 2021-2026 games: Base PPG counts at 0.66 (real weekly spread is narrower than season averages suggest) plus a constant, -0.8 if Questionable, -6 if he missed his team's last game and is returning. Matchup counts at 0.09 and Vegas at 0.45 per point above his team's usual implied total + 0.21 per point above the league average (shown in those columns). No expert input.",
     "Pts Over Repl": "Week projection minus a replacement-level starter at his position (the last starter in a 12-team league). Ranks the Overall tab across positions.",
@@ -108,7 +108,7 @@ GUIDE.update({
 })
 
 # Game-day weather (ffmodel.weather, Dec 6 2026): forecast per outdoor game with its source and fetch time.
-# Weather Adj = tested effect (2006-2025) x Wk Proj; added to Wk Proj only if weather.WEATHER_IN_PROJ (rule 5: under 2%).
+# Weather Adj = tested effect (2006-2025) x Wk Proj; added to Wk Proj when weather.WEATHER_IN_PROJ (on since Dec 6 2026, Scott's rule 5 exception).
 try:
     WX = weather.fetch_week(season, week, sch)
     print(f"WEATHER: fetched {len(WX)} games; sources: {sorted({r['source'] for r in WX})}")

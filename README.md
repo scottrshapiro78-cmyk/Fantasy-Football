@@ -59,9 +59,10 @@ temperature, gusts, chance of precipitation; Open-Meteo for sustained wind where
 with the fetch time. Nothing is filled in by guess: a missing forecast shows as "no forecast" / blank.
 
 - `scripts/build_weekly.py` adds two columns: **Weather** (forecast, [source, fetch time], notes) and **Weather Adj**
-  (points). Weather Adj is not in Wk Proj: the 2006-2025 test (`scripts/study_weather.py`, docs/technique_backlog.md)
+  (points, already included in Wk Proj). The 2006-2025 test (`scripts/study_weather.py`, docs/technique_backlog.md)
   found real effects (wind 15+ mph QB -8%, WR -7%, TE -7%, K -9%; rain/snow QB -6%, WR -4%, TE -12%, K -8%; RB none) but
-  the weekly miss drops under the 2% rule 5 bar. `weather.WEATHER_IN_PROJ = True` folds it in.
+  the weekly miss drops under the 2% rule 5 bar; Scott chose on Dec 6 2026 to fold it in anyway
+  (`weather.WEATHER_IN_PROJ = True`; set False to show it as a separate column only).
 - `scripts/check_rules.py preflight` prints a WEATHER line per player, puts BAD WEATHER in SAY IN REPLY, and warns when
   gusts are 15+ but no source gives the sustained wind (check a forecast and add it to the manual file).
 - Backtest data: `FF_DATA=data_2006 FF_FIRST_SEASON=2006 PYTHONPATH=src python3 scripts/fetch_pbp_weather.py`, then

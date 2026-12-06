@@ -94,6 +94,6 @@ Model-wide study results (schedule strength, tough defenses, refits, techniques 
   50,815 player-weeks (QB/RB/WR/TE 6+ PPG, kickers), observed game weather (nflverse schedule wind/temp + play-by-play text),
   effect on top of the model's weekly projection incl. Vegas. Wind 15+ mph sustained: QB -8%, WR -7%, TE -7%, K -9%, RB none;
   wind 10-14: WR -4%; rain/snow: QB -6%, WR -4%, TE -12%, K -8%, RB none; 25F or colder alone: nothing that holds up.
-  Leave-one-season-out miss in weather games -1.0% (QB) to -2.4% (TE), overall 0.0-0.2%: under the rule 5 bar, so shown as
-  Weather Adj (tie-breaker), not inside Wk Proj. Example: an 18-pt QB in a 90%-chance-of-rain game, about -1 pt.
+  Leave-one-season-out miss in weather games -1.0% (QB) to -2.4% (TE), overall 0.0-0.2%: under the rule 5 bar; Scott chose (Dec 6) to fold it
+  into Wk Proj anyway (Weather Adj column shows the weather part). Example: an 18-pt QB in a 90%-chance-of-rain game, about -1 pt.
   -> scripts/study_weather.py, src/ffmodel/weather.py, technique_backlog.md

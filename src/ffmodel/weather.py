@@ -16,8 +16,8 @@ top of the model's own weekly projection including the betting line; a term is k
   rain or snow:           QB -5.9%, WR -4.3%, TE -11.8%, K -8.1%, RB none   (x the forecast chance of precipitation)
   cold (<= 25F):          none survived
 Leave-one-season-out, the adjustment cuts the weekly miss in weather games by 1-2.4% (QB/WR/TE/K) and overall by
-0.0-0.2%: under the rule 5 bar of 2%, so it is shown as its own column (Weather Adj) and is NOT in Wk Proj unless
-WEATHER_IN_PROJ is set (Scott's call). Defenses were not studied: no adjustment.
+0.0-0.2%: under the rule 5 bar of 2%. Scott chose on Dec 6 2026 to fold it into Wk Proj anyway (WEATHER_IN_PROJ = True,
+a rule 5 exception he approved); Weather Adj shows the part of Wk Proj that is weather. Defenses were not studied: no adjustment.
 """
 from __future__ import annotations
 
@@ -31,7 +31,7 @@ from zoneinfo import ZoneInfo
 from .config import DATA
 
 ET = ZoneInfo("America/New_York")
-WEATHER_IN_PROJ = False  # rule 5: the measured gain is under 2%; flip only with Scott's OK
+WEATHER_IN_PROJ = True  # Scott, Dec 6 2026: fold in despite the gain being under the rule 5 2% bar
 
 # share of the projection, from study_weather.py variant C (2006-2025 full-sample fit)
 EFFECT = {
