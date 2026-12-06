@@ -68,6 +68,16 @@ def checks(season: int, week: int) -> list[dict]:
             add(f"{lg} league rosters", age <= 7, f"{os.path.basename(fs[-1])}, pasted {age} day(s) ago (pickups / trades since then are missing)")
         else:
             add(f"{lg} league rosters", False, "none pasted yet")
+    from .lines import load_snapshot as _lines
+    ln = _lines(season, week)
+    if ln:
+        live = sum(r["source"].startswith("ESPN/") for r in ln)
+        fb = [f"{r['away_team']}@{r['home_team']}" for r in ln if not r["source"].startswith("ESPN/") and not r["status"].endswith("FINAL")
+              and not r["source"].startswith("last logged")]
+        add("Betting lines", not fb, f"{live}/{len(ln)} games live from ESPN, fetched {ln[0]['fetched']}"
+            + (f"; nflverse line only for {', '.join(fb)}" if fb else ""))
+    else:
+        add("Betting lines", False, f"no week {week} line fetch on file: implied totals are the nflverse schedule's")
     add("Gameday inactives", False, "not in the data feeds; checked by the Sunday-morning sweep (or tell me)")
     return out
 

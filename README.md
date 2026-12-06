@@ -51,6 +51,26 @@ The text check ties each day ("tonight", "Thursday"), opponent ("at Buffalo", "B
 named in the same sentence, honours "next week", "week N" and "Thanksgiving", and reads "doesn't play" as a negative
 claim. It cannot resolve pronouns ("his Thursday game"), so name the player. Tests: `tests/test_schedule_check.py`.
 
+## Live betting lines (Dec 6 2026)
+
+`src/ffmodel/lines.py` pulls this week's spread and over/under for every game from ESPN's public scoreboard feed
+(`site.api.espn.com/.../nfl/scoreboard?seasontype=2&week=N&dates=2026`, no key; the line is ESPN's sportsbook partner,
+DraftKings in 2026, current plus opening line). Before this, implied totals came only from the nflverse schedule, as of
+the moment the weekly file was built. Per game it uses, in order: the live ESPN line, the last logged pre-game line (ESPN
+drops odds once a game is final), then the nflverse schedule line, and says which with the fetch time. Nothing is guessed.
+
+- Every fetch writes `data/input/lines_<season>_wk<N>.csv`; every line that changed since the last fetch is appended to
+  `data/tracking/lines_log_<season>.csv` (time, old and new spread/total, implied-points move): the line-move log.
+- `scripts/build_weekly.py` uses the live lines for Team Implied Pts and Vegas Adj (and the QB formula), and adds
+  **Line** (spread from his team's side, total, opening line, [source, fetch time]) and **Implied Move** (implied points
+  now minus at the open). The Data Check tab has a Betting lines row.
+- `scripts/check_rules.py preflight` prints a LINE per player and his team's implied total now vs in the weekly file;
+  a move of 1.5+ points goes in SAY IN REPLY.
+- Game day: `PYTHONPATH=src python3 scripts/refresh_lines.py [week] [--rebuild]` fetches, lists every team's move since
+  the weekly build (Scott's teams starred) and, with `--rebuild`, reruns build_weekly when anything moved 1.5+. The
+  Sunday inactives run rebuilds the weekly file, so it picks up the latest lines on its own.
+- Player props are not in the free feed (The Odds API paid plan would be the next step). Tests: `tests/test_lines.py`.
+
 ## Game-day weather (Dec 6 2026)
 
 `src/ffmodel/weather.py` fetches the forecast for every game of the week (ESPN game summary / AccuWeather: conditions,
