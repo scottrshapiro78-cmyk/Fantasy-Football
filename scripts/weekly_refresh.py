@@ -75,6 +75,9 @@ def main():
     force = "--force" in sys.argv
     for f in (data.rosters_weekly, data.opportunity, data.team_weeks, data.injuries, data.snap_counts, data.depth_charts):
         f([SEASON], refresh_current=True)
+    fresh_container = not (DATA / "processed" / "player_seasons.parquet").exists()
+    if fresh_container:  # the injury feed needs the processed player table
+        run("scripts/build_history.py")
     w = last_completed_week()
     fp, feed_desc = inputs_fingerprint(w)
     prev = state.fresh("weekly_refresh", fp)
@@ -84,7 +87,8 @@ def main():
         print(feed_desc)
         state.log("weekly_refresh", w + 1, status="skipped", fingerprint=fp, note=f"inputs unchanged since {prev['time_et']}")
         return
-    run("scripts/build_history.py")
+    if not fresh_container:
+        run("scripts/build_history.py")
     out = DATA / "processed"
     features.build().write_parquet(out / "features.parquet")
     dst.team_seasons().write_parquet(out / "dst_seasons.parquet")
