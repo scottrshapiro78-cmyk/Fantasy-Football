@@ -21,5 +21,5 @@ def test_one_lineman_out_is_not_two():
     assert lineup.share("RB", {"ol_out": 2}) == -0.055
 
 
-def test_not_in_projection_until_approved():
-    assert lineup.LINEUP_IN_PROJ is False
+def test_in_projection_per_scotts_dec6_call():
+    assert lineup.LINEUP_IN_PROJ is True

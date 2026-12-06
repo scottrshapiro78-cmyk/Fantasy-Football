@@ -16,8 +16,8 @@ Tested effect (2006-2025, weeks 5-17, beyond the model's matchup and betting-lin
   RB: 2+ OL starters out -5.5%.
   TE: nothing new (the WR1-out +0.9 bump is already in Teammate Out Adj).
   These cut the leave-one-season-out miss by 0.2% or less on all player-weeks (0.3% on the affected ones): under the
-  rule 5 bar of 2%, so LINEUP_IN_PROJ is False. The adjustment is shown in its own column and the preflight, not added
-  to Wk Proj, until Scott approves it as an exception.
+  rule 5 bar of 2%. Scott chose on Dec 6 2026 to add it to Wk Proj anyway (approved exception, like weather), so
+  LINEUP_IN_PROJ is True. Re-test in the January rerun.
 """
 from __future__ import annotations
 
@@ -31,7 +31,7 @@ import polars as pl
 from . import data
 from .config import DATA
 
-LINEUP_IN_PROJ = False
+LINEUP_IN_PROJ = True  # Scott's Dec 6 2026 call: rule 5 exception, like weather
 EFFECT = {"QB": {}, "RB": {"ol2": -0.055}, "WR": {"wr2": 0.079, "te1": 0.036, "ol2": -0.057, "lt": -0.043}, "TE": {}}
 LEAD = {"RB1": ("RB", 0, 10.0), "WR1": ("WR", 0, 5.0), "WR2": ("WR", 1, 4.0), "TE1": ("TE", 0, 3.0)}
 OLPOS = ["T", "G", "C", "OL", "OT", "OG"]

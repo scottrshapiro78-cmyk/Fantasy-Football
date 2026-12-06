@@ -58,7 +58,7 @@ Note (Nov 18): for Burbs playoff odds use scripts/playoff_sim.py. It holds the r
 6. Snap share and routes run as an earlier role signal than expected points
 7. Opponent pass/run funnel (defense strong one way, weak the other) rather than one number per position
 8. Team pace and pass rate over expected as a matchup input
-9. Offensive line injuries on RB output (tested Dec 6 2026 with teammates out: RB -5.5% when 2+ OL starters sit; shown, not in Wk Proj)
+9. Offensive line injuries on RB output (tested Dec 6 2026 with teammates out: RB -5.5% when 2+ OL starters sit; in Wk Proj as a rule 5 exception)
 10. Betting player props as a second opinion on the weekly number (needs a source the network allows)
 11. Correlation between teammates in the playoff sim (QB and his WR rise and fall together)
 
@@ -256,7 +256,7 @@ preflight WEATHER line. Re-test in the January rerun with forecasts saved during
 Live sources: ESPN game summary (AccuWeather: temp, gusts, chance of precipitation, conditions; no sustained wind),
 Open-Meteo (sustained wind; blocked in the current cloud environment), manual entries data/input/weather_manual_2026.csv.
 
-## Dec 6 2026: teammates out - lead RB, top WRs, top TE, starting OL / LT (scripts/study_teammate_out.py) - SHOWN, NOT IN Wk Proj (under rule 5)
+## Dec 6 2026: teammates out - lead RB, top WRs, top TE, starting OL / LT (scripts/study_teammate_out.py) - IN Wk Proj (Scott's rule 5 exception, Dec 6)
 Asked by Scott for Jacksonville week 13 ("their starting rb is out, parker washington is out and i think they lost their
 starting left tackle. Can the model look at all that going into rankings"). Pre-registered in the script docstring.
 2006-2025 weeks 5-17 (OL and LT 2013-2025: snap counts / depth charts), Burbs scoring, 43,351 player-weeks (QB/RB/WR/TE,
@@ -279,7 +279,8 @@ never helps). QB: nothing survives. RB: 2+ OL out -5.5%. WR: WR2 out +7.9%, TE1 
 TE: WR1 out +7.9% (the model already gives the TE1 +0.9). These are the numbers shown in Lineup Out Adj (lineup.EFFECT).
 Verdict: missing pass catchers and linemen do NOT lower QB scoring beyond what the betting line already prices; the
 "1 OL out" QB +5.9% and RB "LT out" +5.4% have the wrong sign and are treated as noise. Effects on WRs are real-looking but
-cut the miss by under 0.3%: under rule 5. lineup.LINEUP_IN_PROJ = False; the weekly file shows Lineup Out (who is out,
+cut the miss by under 0.3%: under rule 5. Scott chose on Dec 6 2026 to add it to Wk Proj anyway (lineup.LINEUP_IN_PROJ = True,
+approved exception, like weather). The weekly file shows Lineup Out (who is out,
 with the left tackle named from depth charts) and Lineup Out Adj, and the preflight prints a LINEUP line with live
 statuses (NFL report via nflverse + Sleeper). Re-test in the January rerun. Not tested: Questionable linemen, interior
 OL vs tackles separately, pass-blocking quality of the backup, the opposing pass rush.

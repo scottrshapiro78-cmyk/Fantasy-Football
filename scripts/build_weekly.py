@@ -96,7 +96,7 @@ GUIDE.update({
     "Play Chance": "Chance he plays this week: 0% if Out / Doubtful / IR. If Questionable, a fitted chance from what happened to 7,628 listed players 2009-2025: his last practice (full / limited / none), body part (hamstrings and concussions sit more, backs less), position (QBs sit more, WRs less), games he missed in the last 8 weeks and his team's record. Low for practice-squad or players with no games yet.",
     "Teammate Out Adj": "Points added because a teammate may sit this week (weighted by the chance he sits). Backup QB / RB / TE when the starter at his position may sit, and the other WRs when the top WR may sit: his own record in games the starter missed (this season and past seasons), shrunk toward the league average (QB +8.9, RB +5.6, TE +2.0, WR +1.8). The top TE also gets +0.9 when the top WR may sit. If the starting QB may sit, his RBs / WRs / TEs lose a little for the backup (about 0.7% of their PPG per point of QB quality, 2019-2025).",
     "Lineup Out": "Starters on his team who are Out / Doubtful / IR this week (NFL injury report and Sleeper): lead RB (RB1), top two WRs by targets (WR1/WR2), top TE (TE1), the 5 linemen with the most snaps (OL) and the usual left tackle (LT, from depth charts). Questionable players are listed but not counted. 'LT ... not on report' = the left tackle is not listed.",
-    "Lineup Out Adj": "Tested effect of the Lineup Out absences on him, in points (2006-2025 study, beyond what the betting line already priced): WRs +7.9% if the WR2 sits, +3.6% if the TE1 sits, -5.7% if 2+ starting linemen sit, -4.3% if the left tackle sits; RBs -5.5% if 2+ starting linemen sit; QBs and TEs no measurable effect. Not included in Wk Proj (it cut the miss by under 0.3%, below the rule 5 2% bar); use it as a tiebreaker.",
+    "Lineup Out Adj": "Tested effect of the Lineup Out absences on him, in points (2006-2025 study, beyond what the betting line already priced): WRs +7.9% if the WR2 sits, +3.6% if the TE1 sits, -5.7% if 2+ starting linemen sit, -4.3% if the left tackle sits; RBs -5.5% if 2+ starting linemen sit; QBs and TEs no measurable effect. Included in Wk Proj (Scott's Dec 6 2026 call: it cut the miss by under 0.3%, below the rule 5 2% bar, so it is an approved exception).",
     "Last 3 PPG": "Average points in his last 3 games.",
     "Expert Adj": "Change from blending in the FantasyPros consensus for this week (their order on the model's point scale). When the model is above consensus it mostly defers (models buys were right only 25-44% of the time in 2021-25); when below, it keeps most of its own number (fades held up 50-76%). Cut the weekly miss 3-5%.",
     "Consensus": "FantasyPros consensus for this week, as points on the model's scale (their order, the model's numbers).",
@@ -119,7 +119,7 @@ except Exception as e:  # noqa: BLE001 - fall back to the last snapshot, never g
     print(f"WEATHER: live fetch failed ({str(e)[:80]}); {'using snapshot' if WX else 'no forecast'}")
 WXT = weather.by_team(WX or [])
 # Teammates out this week (ffmodel.lineup, Dec 6 2026): lead RB, top 2 WRs, top TE, starting OL and LT on this week's
-# report. Lineup Out Adj = tested share x Wk Proj; shown only (LINEUP_IN_PROJ False: under the rule 5 bar).
+# report. Lineup Out Adj = tested share x Wk Proj; added to Wk Proj (LINEUP_IN_PROJ, Scott's Dec 6 rule 5 exception).
 LU, LU_SRC = lineup.team_flags(season, week) if not FUTURE else (pl.DataFrame(), "future week: no injury report yet")
 LU_ROWS = {r["team"]: r for r in LU.iter_rows(named=True)} if LU.height else {}
 wx_tbl = pl.DataFrame({"team": list(WXT), "wx_label": [weather.label(r) for r in WXT.values()],
@@ -372,7 +372,7 @@ for lg in ("burbs", "cbs"):
     for line in [
         f"{'THE BURBS' if lg == 'burbs' else 'CBS'}: week {week} rankings, {season}, using games through week {thru}.",
         f"On bye: {', '.join(byes) if byes else 'none'}.",
-        "Wk Proj = (Base PPG (rest-of-season talent/role, schedule removed) + Matchup Adj + Vegas Adj + Teammate Out Adj + Expert Adj) x Play Chance.",
+        "Wk Proj = (Base PPG (rest-of-season talent/role, schedule removed) + Matchup Adj + Vegas Adj + Teammate Out Adj + Expert Adj) x Play Chance, + Weather Adj + Lineup Out Adj.",
         "Matchup: this opponent's points allowed to the position this season vs what those players usually score.",
         "Vegas: team implied points this week vs its usual this season. Weights fitted on 2021-2025 weeks 5-17:",
         "  matchup x1.0 QB, x0.45 RB, x0.35 WR, x0.55 TE, x0.5 DEF; Vegas +0.075/pt RB and TE, +0.13/pt K, -0.25/pt of opponent's total for DEF.",
