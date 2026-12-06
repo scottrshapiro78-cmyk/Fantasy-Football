@@ -1,0 +1,15 @@
+week,home_team,away_team,kickoff,roof,indoor,condition,temp_f,wind_mph,gust_mph,precip_chance,source,fetched,note
+13,LA,KC,Thu Dec 03 20:15 ET,dome,True,,,,,,indoor,2026-12-06 12:35 ET,indoor
+13,ATL,DET,Sun Dec 06 13:00 ET,,True,Cloudy,,,,,indoor,2026-12-06 12:35 ET,indoor
+13,CHI,JAX,Sun Dec 06 13:00 ET,outdoors,False,Rain,50.0,,10.0,82.0,ESPN/AccuWeather,2026-12-06 12:35 ET,"sustained wind not given, under 15 mph (gusts 10); unreachable: open_meteo"
+13,CLE,CIN,Sun Dec 06 13:00 ET,outdoors,False,Rain,59.0,,29.0,77.0,ESPN/AccuWeather,2026-12-06 12:35 ET,sustained wind unknown (gusts 29 mph): get a forecast with sustained wind; unreachable: open_meteo
+13,NO,GB,Sun Dec 06 13:00 ET,dome,True,Mostly cloudy,,,,,indoor,2026-12-06 12:35 ET,indoor
+13,NYG,SF,Sun Dec 06 13:00 ET,outdoors,False,Intermittent clouds,46.0,,12.0,0.0,ESPN/AccuWeather,2026-12-06 12:35 ET,"sustained wind not given, under 15 mph (gusts 12); unreachable: open_meteo"
+13,TB,LAC,Sun Dec 06 13:00 ET,outdoors,False,Partly sunny,81.0,,17.0,0.0,ESPN/AccuWeather,2026-12-06 12:35 ET,sustained wind unknown (gusts 17 mph): get a forecast with sustained wind; unreachable: open_meteo
+13,TEN,WAS,Sun Dec 06 13:00 ET,outdoors,False,Thunderstorms,69.0,,27.0,82.0,ESPN/AccuWeather,2026-12-06 12:35 ET,sustained wind unknown (gusts 27 mph): get a forecast with sustained wind; unreachable: open_meteo
+13,ARI,PHI,Sun Dec 06 16:05 ET,,True,Sunny,,,,,indoor,2026-12-06 12:35 ET,indoor
+13,DEN,MIA,Sun Dec 06 16:05 ET,outdoors,False,Snow,35.0,,5.0,67.0,ESPN/AccuWeather,2026-12-06 12:35 ET,"sustained wind not given, under 15 mph (gusts 5); unreachable: open_meteo"
+13,MIN,CAR,Sun Dec 06 16:25 ET,dome,True,Mostly sunny,,,,,indoor,2026-12-06 12:35 ET,indoor
+13,NE,BUF,Sun Dec 06 16:25 ET,outdoors,False,Intermittent clouds,42.0,,10.0,0.0,ESPN/AccuWeather,2026-12-06 12:35 ET,"sustained wind not given, under 15 mph (gusts 10); unreachable: open_meteo"
+13,PIT,HOU,Sun Dec 06 20:20 ET,outdoors,False,Rain,60.0,,20.0,85.0,ESPN/AccuWeather,2026-12-06 12:35 ET,sustained wind unknown (gusts 20 mph): get a forecast with sustained wind; unreachable: open_meteo
+13,SEA,DAL,Mon Dec 07 20:15 ET,outdoors,False,Intermittent clouds,51.0,,21.0,38.0,ESPN/AccuWeather,2026-12-06 12:35 ET,sustained wind unknown (gusts 21 mph): get a forecast with sustained wind; unreachable: open_meteo

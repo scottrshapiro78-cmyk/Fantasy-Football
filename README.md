@@ -5,6 +5,10 @@ team context (QB, play-caller, offense) and expected games played, then scores i
 league's rules and ranks players by value over a simulated replacement level. Rankings feed the
 Draft Optimizer in the auction workbook.
 
+**Start here (every session):** read `/mnt/project-files/ff-model/STATE.md`. It lists what is already built and saved
+(per NFL week), the branch to use, active workarounds and the last runs, so nothing is redone (`docs/rules.md` rule 17).
+Decision answers then follow `docs/decision_workflow.md`. `scripts/state.py` shows and updates the state.
+
 Leagues (settings in `config/leagues.yaml`):
 
 | League | Draft | Starters | Scoring |
@@ -50,3 +54,20 @@ either league block advice (exit 1); the rest are listed. Run it on every refres
 The text check ties each day ("tonight", "Thursday"), opponent ("at Buffalo", "BUF") or "bye" to the player or team
 named in the same sentence, honours "next week", "week N" and "Thanksgiving", and reads "doesn't play" as a negative
 claim. It cannot resolve pronouns ("his Thursday game"), so name the player. Tests: `tests/test_schedule_check.py`.
+
+## Game-day weather (Dec 6 2026)
+
+`src/ffmodel/weather.py` fetches the forecast for every game of the week (ESPN game summary / AccuWeather: conditions,
+temperature, gusts, chance of precipitation; Open-Meteo for sustained wind where the network allows it; manual entries in
+`data/input/weather_manual_2026.csv` with source and time win). Each run saves `data/input/weather_<season>_wk<N>.csv`
+with the fetch time. Nothing is filled in by guess: a missing forecast shows as "no forecast" / blank.
+
+- `scripts/build_weekly.py` adds two columns: **Weather** (forecast, [source, fetch time], notes) and **Weather Adj**
+  (points, already included in Wk Proj). The 2006-2025 test (`scripts/study_weather.py`, docs/technique_backlog.md)
+  found real effects (wind 15+ mph QB -8%, WR -7%, TE -7%, K -9%; rain/snow QB -6%, WR -4%, TE -12%, K -8%; RB none) but
+  the weekly miss drops under the 2% rule 5 bar; Scott chose on Dec 6 2026 to fold it in anyway
+  (`weather.WEATHER_IN_PROJ = True`; set False to show it as a separate column only).
+- `scripts/check_rules.py preflight` prints a WEATHER line per player, puts BAD WEATHER in SAY IN REPLY, and warns when
+  gusts are 15+ but no source gives the sustained wind (check a forecast and add it to the manual file).
+- Backtest data: `FF_DATA=data_2006 FF_FIRST_SEASON=2006 PYTHONPATH=src python3 scripts/fetch_pbp_weather.py`, then
+  `scripts/study_weather.py` with the same variables.

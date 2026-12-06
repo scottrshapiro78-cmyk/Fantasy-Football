@@ -9,13 +9,14 @@ Week projection = ROS PPG with the rest-of-season schedule taken out (talent + r
 then x chance he plays (injury report / roster status). Weights fitted on 2021-2025 weeks 5-17
 (scratch backtest): matchups and lines move weekly scoring a little; defenses the most.
 """
+import datetime as _dt
 import sys
 
 import polars as pl
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill
 
-from ffmodel import data, fillin, freshness, ros
+from ffmodel import data, expert, fillin, freshness, playchance, ros, state, weather
 from ffmodel.board import _tiers
 from ffmodel.config import DATA, load_leagues
 from ffmodel.guide import GUIDE, add_guide
@@ -25,9 +26,14 @@ from ffmodel.ros import dst_weeks
 season = int(sys.argv[1]) if len(sys.argv) > 1 else 2026
 week = int(sys.argv[2]) if len(sys.argv) > 2 else 9
 thru = week - 1
+# Questionable tags come from the current week's injury report; for a week beyond the next game week they are stale, so no discount
+_last = pl.read_parquet(DATA / "processed" / "player_weeks.parquet").filter(pl.col("season") == season)["week"].max()
+FUTURE = week > _last + 1
 POS = ["QB", "RB", "WR", "TE", "K", "DEF"]
 MATCH = {"QB": 1.0, "RB": 0.45, "WR": 0.35, "TE": 0.55, "K": 0.0, "DEF": 0.5}
 VEGAS = {"QB": 0.0, "RB": 0.075, "WR": 0.0, "TE": 0.075, "K": 0.13, "DEF": -0.25}  # DEF uses the opponent's implied pts
+# Questionable QB/RB/WR/TE: fitted chance he plays from ffmodel.playchance (status, practice, body part, position,
+# recent missed games, team record; 2009-2025). The flat rates below are kept for kickers and as a fallback.
 # Share of Questionable QB/RB/WR/TE (6+ games that season) who played, final injury reports 2018-2025
 # (2,933 cases, 64% overall; steady 60-69% every season). Split by last practice of the week.
 QUESTIONABLE_PLAY = 0.75  # full practice or no practice note (556 cases)
@@ -35,6 +41,16 @@ LIMITED_PLAY = 0.65  # limited last practice (1,924)
 DNP_PLAY = 0.45  # did not practice (453)
 CONCUSSION_PLAY = 0.50  # questionable with a concussion, not a full practice (53 cases: 43%; full practice 74%)
 TIER_SHAPE = {"QB": (24, 5), "RB": (40, 7), "WR": (50, 8), "TE": (20, 5), "K": (16, 3), "DEF": (16, 3)}
+# Calibrated weekly QB formula (scripts/study_consensus_misses.py, Nov 26 2026). Replaces base + MATCH + VEGAS for QBs:
+#   core = c + b x base + e x matchup + v x (team implied - its season average) + l x (team implied - league average)
+#          + q if Questionable (and plays) + ret if he missed his team's last game and is back
+# Median regression on 2021-2026 weeks 5-17 (1,596 starter-weeks; leave-one-season-out miss 6.23 -> 6.09, -2.3%, better
+# in 5 of 6 seasons). Why: the old formula trusted Base PPG at full strength (fitted slope 0.66: real spread is narrower),
+# weighted the defense matchup 1.0 (fitted 0.09: the betting line already prices the defense) and ignored Vegas for QBs
+# (fitted: 0.45 per point above the team's usual + 0.21 per point above the league). When the model disagreed with the
+# FantasyPros order by 2+ points it was right 45% of the time before, 54% after (2026: 35% -> 71%). Experts are not an input.
+# RB / WR / TE tested the same way: RB -0.4%, WR -2.0%, TE 0.0%, start/sit disagreements no better: not adopted (rule 5).
+QB_CAL = {"c": 5.287, "base": 0.662, "eff": 0.09, "dimp": 0.445, "lvl": 0.21, "q": -0.791, "ret": -6.055}
 
 TEAMS = {
     "ARI": "Arizona Cardinals", "ATL": "Atlanta Falcons", "BAL": "Baltimore Ravens", "BUF": "Buffalo Bills",
@@ -56,6 +72,7 @@ games = pl.concat([side("home_team", "away_team", True, hi, ai), side("away_team
 allimp = pl.concat([sch.select("week", pl.col("home_team").alias("team"), hi.alias("imp")),
                     sch.select("week", pl.col("away_team").alias("team"), ai.alias("imp"))]).filter(pl.col("week") <= week)
 avg_imp = allimp.group_by("team").agg(pl.col("imp").mean().alias("avg_imp"))
+lg_imp = float(allimp["imp"].mean())  # league-average implied points this season, weeks <= this one
 avg_oimp = pl.concat([sch.select("week", pl.col("home_team").alias("team"), ai.alias("o")),
                       sch.select("week", pl.col("away_team").alias("team"), hi.alias("o"))]).filter(
     pl.col("week") <= week).group_by("team").agg(pl.col("o").mean().alias("avg_oimp"))
@@ -67,22 +84,48 @@ last3 = (wks.sort("week").group_by("player_id")
             .agg(*[pl.col(f"fpts_{lg}").tail(3).mean().alias(f"l3_{lg}") for lg in ("burbs", "cbs")]))
 
 GUIDE.update({
+    "My Team": "Your roster slot (Gin and Jews) from the latest pasted rosters for this league (Burbs: plus confirmed moves). Your players' rows are highlighted yellow.",
+    "QB Context": "Fact check, not used in Wk Proj. Who started his team's latest game at QB, how many games this player has played with that QB and his PPG in them, vs his games with other QBs. 'new QB, small sample' = 2 or fewer games with this QB: do not read a trend into it.",
     "Wk Proj": "Projected fantasy points this week, after matchup, Vegas line and the chance he plays. Rank and start/sit on this.",
     "Opp": "This week's opponent ('@' = away).",
     "Kickoff": "Game day and time (ET).",
     "Base PPG": "His rest-of-season points per game before this week's matchup: preseason projection blended with this season's results and recent role.",
     "Matchup Adj": "Points added (+) or taken away (-) by this opponent: how that defense has done this season against his position (run D for RBs, pass D for QB/WR/TE). For a team defense: how many points that offense gives up to defenses.",
     "Team Implied Pts": "Points Vegas expects his team to score this week (from the over/under and spread). For a team defense: points the opponent is expected to score.",
-    "Vegas Adj": "Points added or taken away because his team's implied total is higher or lower than its usual this season (fitted: matters for RB, TE, K and defenses; not for QB/WR once the matchup is counted).",
-    "Play Chance": "Chance he plays this week: 0% if Out / Doubtful / IR, 85% if Questionable (65% if he missed Wednesday practice), 55% if in the concussion protocol, low for practice-squad or players with no games yet.",
+    "Vegas Adj": "Points added or taken away because his team's implied total is higher or lower than its usual this season (RB, TE, K, defenses). QBs: 0.45 per point above his team's usual plus 0.21 per point above the league average (Nov 26 2026 refit; the old fit gave QBs none).",
+    "Play Chance": "Chance he plays this week: 0% if Out / Doubtful / IR. If Questionable, a fitted chance from what happened to 7,628 listed players 2009-2025: his last practice (full / limited / none), body part (hamstrings and concussions sit more, backs less), position (QBs sit more, WRs less), games he missed in the last 8 weeks and his team's record. Low for practice-squad or players with no games yet.",
     "Teammate Out Adj": "Points added because a teammate may sit this week (weighted by the chance he sits). Backup QB / RB / TE when the starter at his position may sit, and the other WRs when the top WR may sit: his own record in games the starter missed (this season and past seasons), shrunk toward the league average (QB +8.9, RB +5.6, TE +2.0, WR +1.8). The top TE also gets +0.9 when the top WR may sit. If the starting QB may sit, his RBs / WRs / TEs lose a little for the backup (about 0.7% of their PPG per point of QB quality, 2019-2025).",
     "Last 3 PPG": "Average points in his last 3 games.",
+    "Expert Adj": "Change from blending in the FantasyPros consensus for this week (their order on the model's point scale). When the model is above consensus it mostly defers (models buys were right only 25-44% of the time in 2021-25); when below, it keeps most of its own number (fades held up 50-76%). Cut the weekly miss 3-5%.",
+    "Consensus": "FantasyPros consensus for this week, as points on the model's scale (their order, the model's numbers).",
+    "Model - Consensus": "Model projection (before the blend) minus consensus.",
+    "Edge": "Fade = model 2+ points below consensus (historically the model was right 50-76% of the time: an edge). Model high = 2+ above (right only 25-44%: treat with suspicion).",
+    "Weather Adj": "Expected change from this game's weather forecast, in points (Dec 6 2026 study, 2006-2025): sustained wind 15+ mph QB -8%, WR -7%, TE -7%, K -9%; wind 10-14 WR -4%; rain or snow (x the chance of it) QB -6%, WR -4%, TE -12%, K -8%; RBs and defenses no change; indoor 0. Blank = no forecast. Included in Wk Proj (Scott's Dec 6 2026 call; it cut the weekly miss under the rule 5 2% bar, so it is an approved exception).",
+    "Weather": "Forecast for his game: conditions, temperature, sustained wind (if a source gives it), gusts, chance of precipitation, then [source, fetch time] and notes (e.g. sustained wind unknown). BAD WEATHER = wind 15+ mph (or gusts 15+ with sustained wind unknown), precipitation 50%+ or 25F or colder.",
+    "Calibration Adj": "QBs only. The weekly QB formula fitted on 2021-2026 games: Base PPG counts at 0.66 (real weekly spread is narrower than season averages suggest) plus a constant, -0.8 if Questionable, -6 if he missed his team's last game and is returning. Matchup counts at 0.09 and Vegas at 0.45 per point above his team's usual implied total + 0.21 per point above the league average (shown in those columns). No expert input.",
     "Pts Over Repl": "Week projection minus a replacement-level starter at his position (the last starter in a 12-team league). Ranks the Overall tab across positions.",
     "Status": "Injury report status (from the latest report you pasted) or roster status.",
 })
 
+# Game-day weather (ffmodel.weather, Dec 6 2026): forecast per outdoor game with its source and fetch time.
+# Weather Adj = tested effect (2006-2025) x Wk Proj; added to Wk Proj when weather.WEATHER_IN_PROJ (on since Dec 6 2026, Scott's rule 5 exception).
+try:
+    WX = weather.fetch_week(season, week, sch)
+    print(f"WEATHER: fetched {len(WX)} games; sources: {sorted({r['source'] for r in WX})}")
+except Exception as e:  # noqa: BLE001 - fall back to the last snapshot, never guess
+    WX = weather.load_snapshot(season, week)
+    print(f"WEATHER: live fetch failed ({str(e)[:80]}); {'using snapshot' if WX else 'no forecast'}")
+WXT = weather.by_team(WX or [])
+wx_tbl = pl.DataFrame({"team": list(WXT), "wx_label": [weather.label(r) for r in WXT.values()],
+                       **{f"wx_{p}": [weather.share(p, r) for r in WXT.values()] for p in weather.EFFECT}},
+                      schema_overrides={f"wx_{p}": pl.Float64 for p in weather.EFFECT}) if WXT else None
+
 out_dir = DATA / "output"
 cfg = load_leagues()
+_sun = max(_dt.date.fromisoformat(g) for g in games["gameday"].unique().to_list())
+ecr_wk, ecr_note = expert.latest("weekly", week_sunday=_sun)
+print("EXPERT:", ecr_note)
+print("EXPERT FILE:", expert.save_week_snapshot(week, _sun, season))
 for lg in ("burbs", "cbs"):
     col = f"pred_ppg_{lg}"
     d = ros.project(season, thru, lg)
@@ -100,14 +143,19 @@ for lg in ("burbs", "cbs"):
     v = pl.col("position").replace_strict(VEGAS, return_dtype=pl.Float64)
     impd = pl.when(pl.col("position") == "DEF").then(pl.col("opp_imp") - pl.col("avg_oimp")).otherwise(pl.col("imp") - pl.col("avg_imp"))
     news = pl.col("news").fill_null("")
+    q = d.filter(pl.col("news").fill_null("").str.starts_with("Questionable"), pl.col("status") == "active")
+    pc = (playchance.predict(season, week, q) if not FUTURE
+          else pl.DataFrame(schema={"player_id": pl.Utf8, "p_play": pl.Float64}))
+    d = d.join(pc, on="player_id", how="left")
     play = (pl.when(pl.col("status").is_in(["out_week", "out_long", "season", "dated", "gone"])).then(0.0)
               .when(pl.col("status") == "practice").then(0.05)
               .when(pl.col("status") == "no_games").then(0.15)
-              .when(news.str.starts_with("Questionable") & news.str.to_lowercase().str.contains("concussion")
+              .when(~pl.lit(FUTURE) & news.str.starts_with("Questionable") & pl.col("p_play").is_not_null()).then(pl.col("p_play"))
+              .when(~pl.lit(FUTURE) & news.str.starts_with("Questionable") & news.str.to_lowercase().str.contains("concussion")
                     & news.str.contains("DNP|limited")).then(CONCUSSION_PLAY)
-              .when(news.str.starts_with("Questionable") & news.str.contains("DNP")).then(DNP_PLAY)
-              .when(news.str.starts_with("Questionable") & news.str.contains("limited")).then(LIMITED_PLAY)
-              .when(news.str.starts_with("Questionable")).then(QUESTIONABLE_PLAY)
+              .when(~pl.lit(FUTURE) & news.str.starts_with("Questionable") & news.str.contains("DNP")).then(DNP_PLAY)
+              .when(~pl.lit(FUTURE) & news.str.starts_with("Questionable") & news.str.contains("limited")).then(LIMITED_PLAY)
+              .when(~pl.lit(FUTURE) & news.str.starts_with("Questionable")).then(QUESTIONABLE_PLAY)
               .otherwise(1.0))
     d = d.with_columns((m * pl.col("eff").fill_null(0)).alias("match_adj"), (v * impd.fill_null(0)).alias("vegas_adj"),
                        play.alias("play"))
@@ -180,8 +228,36 @@ for lg in ("burbs", "cbs"):
     bq = (pl.col("status") == "backup") & (pl.col("position") == "QB")
     d = d.with_columns(pl.when(bq).then(pl.col("lead_sit").fill_null(0.0)).otherwise(pl.col("play")).alias("play"),
                        pl.when(bq).then(qb_lift).otherwise(pl.col("absence_adj")).alias("absence_adj"))
-    d = d.with_columns(((pl.col("base") + pl.col("match_adj") + pl.col("vegas_adj") + pl.col("absence_adj")).clip(0)
-                        * pl.col("play")).alias("wk"))
+    # QBs (not depth-chart backups): calibrated formula (QB_CAL above). match_adj / vegas_adj are restated so the columns still add up.
+    tl = wks.group_by("team").agg(pl.col("week").max().alias("_tl"))
+    me = wks.group_by("player_id").agg(pl.col("week").max().alias("_pl"))
+    d = d.join(tl, on="team", how="left").join(me, on="player_id", how="left")
+    ret = ((pl.col("n") >= 3) & (pl.col("_pl") < pl.col("_tl"))).fill_null(False).cast(pl.Float64)
+    qq = news.str.starts_with("Questionable").cast(pl.Float64)
+    cal = (pl.col("position") == "QB") & (pl.col("status") != "backup")
+    C = QB_CAL
+    d = d.with_columns(
+        pl.when(cal).then(C["eff"] * pl.col("eff").fill_null(0)).otherwise(pl.col("match_adj")).alias("match_adj"),
+        pl.when(cal).then(C["dimp"] * (pl.col("imp") - pl.col("avg_imp")).fill_null(0) + C["lvl"] * (pl.col("imp") - lg_imp).fill_null(0))
+          .otherwise(pl.col("vegas_adj")).alias("vegas_adj"),
+        pl.when(cal).then(C["c"] + (C["base"] - 1) * pl.col("base") + C["q"] * qq + C["ret"] * ret).otherwise(0.0).alias("cal_adj"),
+    ).drop("_tl", "_pl")
+    d = d.with_columns((pl.col("base") + pl.col("cal_adj") + pl.col("match_adj") + pl.col("vegas_adj") + pl.col("absence_adj")).clip(0).alias("raw"))
+    # expert consensus split blend (ffmodel.expert): defer to consensus when the model is above it, keep the model's fades
+    d = expert.blend(d.with_columns(pl.col("raw").alias("pre_expert")), "raw", expert.WEEKLY_W, ecr_wk,
+                     eligible=(pl.col("play") >= 0.85) & (pl.col("status") != "backup"))
+    # Consensus / Edge are per game before play chance; shown for every QB/RB/WR/TE with a consensus rank
+    d = d.with_columns((pl.col("raw") - pl.col("pre_expert")).alias("expert_adj"), (pl.col("raw") * pl.col("play")).alias("wk"))
+    if wx_tbl is not None:
+        wshare = pl.lit(None, dtype=pl.Float64)
+        for p_ in weather.EFFECT:
+            wshare = pl.when(pl.col("position") == p_).then(pl.col(f"wx_{p_}")).otherwise(wshare)
+        d = (d.join(wx_tbl, on="team", how="left")
+               .with_columns(pl.when(pl.col("position") == "DEF").then(0.0).otherwise(wshare * pl.col("wk")).alias("wx_adj")))
+    else:
+        d = d.with_columns(pl.lit("no forecast").alias("wx_label"), pl.lit(None, dtype=pl.Float64).alias("wx_adj"))
+    if weather.WEATHER_IN_PROJ:
+        d = d.with_columns((pl.col("wk") + pl.col("wx_adj").fill_null(0)).alias("wk"))
     # replacement = last starter in the league (flex filled by the best leftover RB/WR/TE)
     L = cfg[lg]
     n, ros_ = L["teams"], L["roster"]
@@ -218,25 +294,53 @@ for lg in ("burbs", "cbs"):
           .when(pl.col("status") == "out_week").then(pl.lit("Out"))
           .otherwise(pl.lit("")).alias("Status"),
         (pl.col("play") * 100).round(0).cast(pl.Int32).alias("Play Chance"),
+        pl.col("wx_adj").round(2).alias("Weather Adj"), pl.col("wx_label").fill_null("no forecast").alias("Weather"),
         r1("base").alias("Base PPG"), pl.col("match_adj").round(2).alias("Matchup Adj"),
         pl.when(pl.col("position") == "DEF").then(pl.col("opp_imp")).otherwise(pl.col("imp")).round(1).alias("Team Implied Pts"),
         pl.col("vegas_adj").round(2).alias("Vegas Adj"),
+        pl.col("cal_adj").round(2).alias("Calibration Adj"),
         pl.col("absence_adj").round(2).alias("Teammate Out Adj"),
+        pl.col("expert_adj").round(2).alias("Expert Adj"),
+        *expert.edge_cols("pre_expert"),
         pl.col("role_flag").fill_null("").alias("Role"),
         r1(f"ppg_{lg}_sofar").alias("PPG So Far"), r1("l3").alias("Last 3 PPG"), pl.col("n").alias("Games Played"),
         r1("por").alias("Pts Over Repl"), pl.col("news").fill_null("").alias("Injury News"),
         pl.concat_str([pl.when(pl.col("rookie")).then(pl.lit("Rookie. ")).otherwise(pl.lit("")), pl.col("depth_note").fill_null("")]).str.strip_chars(". ").alias("Note"),
         pl.col("player_id").alias("nflverse ID"))
+    # Scott's players (Gin and Jews): latest pasted rosters for this league (+ Burbs ledger moves), marked and highlighted
+    import glob as _glob, pandas as _pd
+    _rf = sorted(_glob.glob(str(DATA / "input" / f"{lg}_rosters_2026wk*.csv")), key=lambda f: int(f.split("wk")[-1].split(".")[0]))
+    mine = {}
+    if _rf:
+        _r = _pd.read_csv(_rf[-1]).fillna("")
+        if lg == "burbs":
+            from ffmodel import ledger
+            _r = ledger.apply(_r)
+        mine = dict(_r[_r.Team == "Gin and Jews"][["Player", "Slot"]].values)
+    _nm = lambda x: "".join(ch for ch in str(x).lower() if ch.isalpha()).replace("iii", "").replace("jr", "")
+    _mk = {_nm(k): v for k, v in mine.items()}
+    df = df.with_columns(pl.col("Player").map_elements(lambda x: _mk.get(_nm(x), ""), return_dtype=pl.Utf8).alias("My Team"))
+    from ffmodel.qbctx import qb_context
+    df = df.join(qb_context(season, thru, f"fpts_{lg}"), on="nflverse ID", how="left")
+    _cols = [c for c in df.columns if c not in ("QB Context", "nflverse ID", "My Team")]
+    _cols.insert(_cols.index("Player") + 1, "My Team")
+    df = df.select(_cols + ["QB Context", "nflverse ID"])
     # keep the sheets readable: players who could plausibly start
-    df = df.filter((pl.col("Wk Proj") >= 1.0) | (pl.col("Pos Rk") <= 40))
+    df = df.filter((pl.col("Wk Proj") >= 1.0) | (pl.col("Pos Rk") <= 40) | (pl.col("My Team") != ""))  # always show Scott's players
     wb = Workbook()
 
     def sheet(ws, frame, freeze):
         ws.append(frame.columns)
         for c in ws[1]:
             c.font, c.fill = Font(bold=True, color="FFFFFF"), PatternFill("solid", fgColor="1F3864")
+        mi = frame.columns.index("My Team") if "My Team" in frame.columns else None
+        hl = PatternFill("solid", fgColor="FFF2A8")
         for row in frame.iter_rows():
             ws.append(list(row))
+            if mi is not None and row[mi]:
+                for c in ws[ws.max_row]:
+                    c.fill = hl
+                    c.font = Font(bold=True)
         ws.freeze_panes = freeze
         for c in ws.columns:
             ws.column_dimensions[c[0].column_letter].width = max(9, min(26, max(len(str(x.value or "")) for x in c[:60]) + 2))
@@ -254,7 +358,7 @@ for lg in ("burbs", "cbs"):
     for line in [
         f"{'THE BURBS' if lg == 'burbs' else 'CBS'}: week {week} rankings, {season}, using games through week {thru}.",
         f"On bye: {', '.join(byes) if byes else 'none'}.",
-        "Wk Proj = Base PPG (rest-of-season talent/role, schedule removed) + Matchup Adj + Vegas Adj, times Play Chance.",
+        "Wk Proj = (Base PPG (rest-of-season talent/role, schedule removed) + Matchup Adj + Vegas Adj + Teammate Out Adj + Expert Adj) x Play Chance.",
         "Matchup: this opponent's points allowed to the position this season vs what those players usually score.",
         "Vegas: team implied points this week vs its usual this season. Weights fitted on 2021-2025 weeks 5-17:",
         "  matchup x1.0 QB, x0.45 RB, x0.35 WR, x0.55 TE, x0.5 DEF; Vegas +0.075/pt RB and TE, +0.13/pt K, -0.25/pt of opponent's total for DEF.",
@@ -262,8 +366,9 @@ for lg in ("burbs", "cbs"):
         "  they mattered most for defenses. Use them as tiebreakers between similar players, not to bench a stud.",
         "Teammate out: if a team's top WR may sit, other WRs get up to +2.0 and the top TE +0.9 (history 2016-2025), scaled by the chance he sits.",
         "Next man up: when a starting QB / RB / TE or the top WR may sit, his backups get their own historical fill-in bump (see Teammate Out Adj).",
-        "Injuries: the NFL's official report plus news notes. Out / Doubtful / IR = 0. Questionable = 75% chance to play after a full practice,",
-        "  65% after a limited one, 45% if he did not practice, 50% for a concussion without a full practice (what happened to 2,933 Questionable players, 2018-2025).",
+        "Injuries: the NFL's official report plus news notes. Out / Doubtful / IR = 0. Questionable = fitted chance to play from 7,628 listed players",
+        "  2009-2025: last practice, body part, position, games missed in the last 8 weeks and team record (tested Dec 1 2026: 7% more accurate than",
+        "  the flat 75% full / 65% limited / 45% no practice rates, which kickers still use).",
         "Overall tab is ranked by points over the last starter at the position in a 12-team league (for trades of value across positions,",
         "  use the ROS file instead). FLEX tab ranks RB/WR/TE together by Wk Proj.",
         f"Rerun: PYTHONPATH=src python3 scripts/build_weekly.py {season} {week}",
@@ -276,6 +381,7 @@ for lg in ("burbs", "cbs"):
     fr = freshness.checks(season, week)
     freshness.add_sheet(path, fr)
     # snapshot for the accuracy scorecard (scripts/scorecard.py); frozen once Sunday's games have kicked off
+    # expert_adj is per game before play chance: model-only projection = proj - expert_adj x play/100
     import datetime as _dt
     snap = DATA / "tracking" / f"weekly_{season}_wk{week}_{lg}.csv"
     snap.parent.mkdir(exist_ok=True)
@@ -284,7 +390,9 @@ for lg in ("burbs", "cbs"):
     if not snap.exists() or _dt.datetime.now(_dt.timezone.utc) < lock:
         df.select([pl.col(k).alias(v) for k, v in {"Pos": "pos", "Player": "player", "Team": "team", "Wk Proj": "proj",
                    "Status": "status", "Play Chance": "play", "Base PPG": "base", "PPG So Far": "sofar", "Last 3 PPG": "last3",
-                   "Matchup Adj": "match", "Vegas Adj": "vegas", "Teammate Out Adj": "mate", "Injury News": "news",
-                   "nflverse ID": "player_id"}.items()]).write_csv(snap)
+                   "Matchup Adj": "match", "Vegas Adj": "vegas", "Calibration Adj": "cal", "Teammate Out Adj": "mate", "Injury News": "news",
+                   "Expert Adj": "expert_adj", "Consensus": "consensus", "nflverse ID": "player_id"}.items()]).write_csv(snap)
     print(path, df.height, "byes:", byes)
     print("DATA CHECK:", freshness.summary(fr))
+state.log("build_weekly", week, outputs=[out_dir / f"weekly_{season}_wk{week}_{lg}.xlsx" for lg in ("burbs", "cbs")],
+          note=f"{ecr_note}; weather {'in' if weather.WEATHER_IN_PROJ else 'not in'} Wk Proj")
