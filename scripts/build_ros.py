@@ -169,3 +169,5 @@ for lg in ("burbs", "cbs"):
     freshness.add_sheet(path, fr)
     print(path, df.height)
     print("DATA CHECK:", freshness.summary(fr))
+    from ffmodel import state
+    state.log("build_ros", thru + 1, lg, outputs=[path], note=f"ROS through week {thru}")

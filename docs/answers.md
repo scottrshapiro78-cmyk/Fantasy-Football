@@ -35,6 +35,9 @@ Model-wide study results (schedule strength, tough defenses, refits, techniques 
   experts used only to grade. Before: model right 43-46% of disagreements. Cause for QBs: no Vegas weight, matchup x1.0 (fit 0.1),
   base too spread out (slope 0.66). Not recent form. Fixed for QBs (QB_CAL in build_weekly): 54% at 2+ pts, 2026 71%; miss -2.3%.
   RB/WR/TE: same fix under 2%, not adopted. -> scripts/study_consensus_misses.py, technique_backlog.md.
+- **Should the model trust a hot QB over the experts? (Dak over Lawrence, wk12: Dak 25.54, Lawrence 16.42)** Dec 1, 2021-2026 wk12, 17,082 QB pairs.
+  No. Experts rank B ahead while A leads on season avg AND last 3: A right 43% (n=2,288); 2026 15-36%. Adding a last-3 term: miss -0.3%, not adopted.
+  New QB model vs FP with a 2+ pt margin: right 55% (n=667, 48-61%). -> scripts/study_form_vs_consensus.py, results/form_vs_consensus_2026-12-01.md
 - **Expert consensus blend** (FantasyPros ECR, split weights): rule 11, technique_backlog.md. Model above consensus by 2+:
   model right 25-44%; below: 50-60% (fades 76%). Footballguys/RotoBaller side with FantasyPros on model fades 13/15, 14/14.
 - **Yahoo vs model, week 11** Nov 20: correlation 0.93 after the stale-tag fix (0.88 before); Yahoo runs ~1 pt higher;

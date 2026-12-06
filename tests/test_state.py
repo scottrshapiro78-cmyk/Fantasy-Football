@@ -1,0 +1,31 @@
+"""Run state (STATE.md + run_log.csv): reuse a run only when its inputs fingerprint matches and its outputs exist."""
+import importlib
+
+
+def _state(tmp_path, monkeypatch):
+    pf = tmp_path / "ff-model"
+    (pf / "inputs" / "expert").mkdir(parents=True)
+    monkeypatch.setenv("FF_PROJECT_DIR", str(pf))
+    import ffmodel.state as st
+    return importlib.reload(st), pf
+
+
+def test_log_fresh_and_render(tmp_path, monkeypatch):
+    st, pf = _state(tmp_path, monkeypatch)
+    (pf / "STATE.md").write_text("# STATE\nhand-written header\n")
+    out = pf / "weekly_2026_wk13_burbs.xlsx"
+    out.write_text("x")
+    fp = st.fingerprint({"week": 12, "news": "a"})
+    assert fp == st.fingerprint({"news": "a", "week": 12})
+    assert fp != st.fingerprint({"week": 12, "news": "b"})
+    st.log("weekly_refresh", 13, outputs=[out], fingerprint=fp, note="test")
+    assert st.fresh("weekly_refresh", fp)["week"] == "13"
+    assert st.fresh("weekly_refresh", "other") is None
+    st.log("weekly_refresh", 13, status="skipped", fingerprint=fp)
+    assert st.fresh("weekly_refresh", fp) is not None  # a skip does not replace the run it reused
+    out.unlink()
+    assert st.fresh("weekly_refresh", fp) is None  # outputs gone: rebuild
+    text = (pf / "STATE.md").read_text()
+    assert "hand-written header" in text and st.BEGIN in text and "weekly_refresh" in text
+    st.render()
+    assert (pf / "STATE.md").read_text().count(st.BEGIN) == 1

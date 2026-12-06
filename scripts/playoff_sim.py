@@ -323,3 +323,6 @@ print(f"playoffs if win wk{week} {(rank[w9, mi] <= n_po).mean():.0%}, if loss {(
 print("waiver", waiver)
 print(f"title if win wk{week} {champ[w9, mi].mean():.1%}, if loss {champ[~w9, mi].mean():.1%}; "
       f"bye if win {(rank[w9, mi] <= 2).mean():.0%}, if loss {(rank[~w9, mi] <= 2).mean():.0%}")
+from ffmodel import state as _state  # noqa: E402  shared run log (STATE.md), so the same sim is not rerun
+_state.log("playoff_sim", week, lg, outputs=[fp], note=f"rosters {__import__('pathlib').Path(rpath).name}, standings "
+           f"{__import__('pathlib').Path(spath).name}; playoffs if win {(rank[w9, mi] <= n_po).mean():.0%}, if loss {(rank[~w9, mi] <= n_po).mean():.0%}")

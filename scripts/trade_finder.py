@@ -166,3 +166,5 @@ print(res.sort_values("Min gain", ascending=False).head(15).to_string(index=Fals
 # rules gate: keep-list / injured players must not appear in the output
 import subprocess
 print(subprocess.run([sys.executable, str(__import__("pathlib").Path(__file__).parent / "check_rules.py"), str(week)], capture_output=True, text=True, env={**os.environ, "PYTHONPATH": "src"}).stdout.strip())
+from ffmodel import state as _state  # noqa: E402  shared run log (STATE.md)
+_state.log("trade_finder", week, lg, outputs=[fp], note=f"{ME}: {','.join(keys)}")
