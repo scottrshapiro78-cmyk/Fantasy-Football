@@ -5,6 +5,17 @@ adopted only if it lowers the average miss out of sample. Rejected ideas stay li
 `scripts/scorecard.py` scores every week's projections after the games (data/tracking/accuracy_log.csv), and
 the biggest misses each week are the main source of new ideas.
 
+## Open items before the 2027 draft (moved from the project folder README, Dec 6 2026)
+1. **Blend expert projections?** Decide whether QB/RB projections should lean on expert (Rotoballer) projections, e.g. 70% expert / 30% model. In 2026 through week 8 Rotoballer ranked QBs (0.46 vs 0.13) and RBs (0.53 vs 0.45) better; the model was as good or better at WR and TE. Re-test on the full 2026 season in January, decide before August.
+2. January rerun on the final 2026 season (look-back, replacement depth, defensive coordinator changes from Scott).
+3. Value upgrades 3-4 (weekly season simulation; playoff-week weighting) in January; upgrade 5 (positional cliff) before August.
+4. Offseason: free agency, NFL draft rookies, 2027 schedule and byes (March-May).
+5. August: depth charts load automatically; list announced suspensions in data/input/suspensions_2027.csv (Player, Games); load player-specific prices / ADP; confirm one Yahoo DST total.
+6. August: get sportsbook season team totals (win totals or team points) and apply them to QB projections only; 2021-25 best case cut the QB miss 12% (docs/technique_backlog.md item 0b). Scott decided (Nov 15 2026): do NOT show High/Low ranges on the draft boards; show injury risk only (boards already carry Injury Risk 0-100; add a plain Safe / Medium / Risky label from it). In August Claude should look up the 32 sportsbook win totals itself (they sum up new coaches, rebuilt lines, QBs back from injury) and cite the source; Scott does not need to supply them. Scott also wants coaching and offensive line changes (new head coach, coordinator, O-line coach, rebuilt line) considered on top of Vegas: tested Nov 15 2026 (scripts/study_team_changes.py, results in docs/technique_backlog.md): new head coach, new QB, QB back from injury and line turnover do NOT improve projections, alone or on top of Vegas, so they are notes only. Line coach and play-caller changes are still untested for lack of a history source. At minimum flag each affected team's players in the board Note column.
+
+
+Note (Nov 18): for Burbs playoff odds use scripts/playoff_sim.py. It holds the real pasted schedule for weeks 9-14 (all teams). playoff_odds.py only knows Scott's own opponents and draws everyone else at random.
+
 ## Adopted (with the test that justified it)
 - Role trend for RBs / TEs, usage luck for WRs / TEs, schedule strength (ros.fit, 2021-25)
 - Healthy scratches count as zero usage, RBs (MAE 3.13 -> 2.87)

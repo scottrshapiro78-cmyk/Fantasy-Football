@@ -5,6 +5,10 @@ team context (QB, play-caller, offense) and expected games played, then scores i
 league's rules and ranks players by value over a simulated replacement level. Rankings feed the
 Draft Optimizer in the auction workbook.
 
+**Start here (every session):** read `/mnt/project-files/ff-model/STATE.md`. It lists what is already built and saved
+(per NFL week), the branch to use, active workarounds and the last runs, so nothing is redone (`docs/rules.md` rule 17).
+Decision answers then follow `docs/decision_workflow.md`. `scripts/state.py` shows and updates the state.
+
 Leagues (settings in `config/leagues.yaml`):
 
 | League | Draft | Starters | Scoring |

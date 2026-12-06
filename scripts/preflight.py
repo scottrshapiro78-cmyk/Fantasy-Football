@@ -81,6 +81,8 @@ def slate_match(f, games):
     ocol = next((c for c in d.columns if c.lower() in ("matchup", "opp", "opponent")), None)
     if tcol is None or ocol is None:
         return None
+    if d[tcol].astype(str).str.len().median() > 4:  # full team names ("Philadelphia Eagles"), not abbreviations
+        return None
     ok = n = 0
     for t, o in zip(d[tcol], d[ocol]):
         o = re.sub(r"^(@|v|vs\.?)\s*", "", str(o).strip(), flags=re.I)
@@ -131,8 +133,11 @@ def run(league, names, week=None, today=None):
     print("\n== Sources ==")
     newest_saved = None
     for src, pres in SOURCES.items():
-        cands = [f for pre in pres if (f := newest(EXPERT_DIRS, f"{pre}*.csv")) is not None]
-        f = max(cands, key=lambda f: (_wk(f), _mtime(f))) if cands else None
+        cands = [f for d in EXPERT_DIRS if d.exists() for pre in pres for f in d.glob(f"{pre}*.csv") if "superseded" not in str(f)]
+        top = max((_wk(f) for f in cands), default=None)
+        cands = [f for f in cands if _wk(f) == top]
+        # one source saves several files a week (per position, DST, K): judge the week by its best-matching file
+        f = max(cands, key=lambda f: ((slate_match(f, games) if slate_match(f, games) is not None else -1), _mtime(f))) if cands else None
         if f is None:
             warn.append(f"{src}: no weekly file on file")
             hint = (" (FantasyPros: check the model file's Consensus column below; it is pulled from the dynastyprocess copy)"
@@ -141,7 +146,14 @@ def run(league, names, week=None, today=None):
             continue
         age = (now.date() - _mtime(f).date()).days
         m = slate_match(f, games)
-        cover = "slate not checkable (no opponent column)" if m is None else (
+        sd = None
+        try:
+            hd = pd.read_csv(f, nrows=5)
+            sd = str(hd["scrape_date"].max()) if "scrape_date" in hd else None
+        except Exception:  # noqa: BLE001
+            pass
+        cover = (f"consensus scraped {sd} (a Friday scrape is for that weekend's games)" if sd
+                 else "slate not checkable (no opponent column)") if m is None else (
             f"covers this week ({m:.0%} of opponents match)" if m >= 0.8 else f"DOES NOT cover week {week} ({m:.0%} match)")
         flag = f"  STALE ({age} days)" if age > MAX_AGE else ""
         print(f"  {src:12s} {f.name}  saved {_mtime(f):%a %b %d %H:%M} ET{flag}; {cover}")
@@ -150,7 +162,7 @@ def run(league, names, week=None, today=None):
             say.append(f"{src}'s newest file ({f.name}) is for another slate, so it is not used for this week")
         if age > MAX_AGE:
             say.append(f"{src} is {age} days old ({_mtime(f):%b %d})")
-        if m is None:
+        if m is None and not sd:
             say.append(f"{src} file has no opponents, so its week can't be verified (saved {_mtime(f):%b %d})")
     ros = newest(EXPERT_DIRS, "*_ros_*.csv")
     if ros is not None:
