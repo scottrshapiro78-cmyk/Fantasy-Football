@@ -1,0 +1,71 @@
+player-weeks 43,351 (2006-2025, weeks 5-17, 3+ games, 6+ PPG so far)
+
+How often each absence happens (player-weeks of the target position with the flag on)
+  QB n=7,072: rb1 660, wr1 407, wr2 528, te1 509, ol1 1,572, ol2 387, lt 435
+  RB n=11,012: wr1 623, wr2 819, te1 792, ol1 2,438, ol2 603, lt 686
+  WR n=17,862: rb1 1,699, wr2 992, te1 1,299, ol1 3,991, ol2 931, lt 1,140
+  TE n=5,963: rb1 544, wr1 372, wr2 450, ol1 1,346, ol2 309, lt 365
+
+Raw: actual / proxy (ratio of sums; 1.00 = scored as projected). OL / LT rows only 2013+.
+  QB: none 0.946, rb1 0.993, wr1 0.943, wr2 0.972, te1 0.992, ol1 1.016, ol2 0.970, lt 0.968
+  RB: none 0.951, wr1 0.935, wr2 0.965, te1 0.947, ol1 0.936, ol2 0.894, lt 0.969
+  WR: none 0.940, rb1 0.934, wr2 1.028, te1 0.974, ol1 0.943, ol2 0.899, lt 0.890
+  TE: none 0.908, rb1 0.955, wr1 1.000, wr2 0.904, ol1 0.963, ol2 0.926, lt 0.899
+
+Full-sample fit (share of projection, +/- standard error)
+  QB: rb1 +2.0% +/-1.9, wr1 -2.6% +/-2.5, wr2 +0.8% +/-2.1, te1 +2.1% +/-2.2, ol1 +5.9% +/-1.4, ol2 +2.7% +/-2.7, lt -4.0% +/-2.5
+  RB: wr1 -1.6% +/-2.3, wr2 +2.6% +/-2.0, te1 +0.4% +/-2.1, ol1 -3.5% +/-1.4, ol2 -8.1% +/-2.6, lt +5.4% +/-2.5
+  WR: rb1 -1.7% +/-1.5, wr2 +7.9% +/-1.9, te1 +3.6% +/-1.7, ol1 +0.5% +/-1.1, ol2 -5.4% +/-2.2, lt -4.6% +/-2.0
+  TE: rb1 +2.0% +/-2.8, wr1 +7.2% +/-3.4, wr2 -3.2% +/-3.0, ol1 +6.1% +/-2.0, ol2 +3.2% +/-4.0, lt -7.8% +/-3.7
+
+Leave-one-season-out, test seasons 2006-2025; mean absolute miss; 'hit' = player-weeks with any flag on
+  all terms          QB: all 6.104 -> 6.101 (-0.05%), hit n=3,171 6.121 -> 6.125 (+0.06%), hit games better in 10/20 seasons | median rb1 +1.9%, wr1 -2.6%, wr2 +0.7%, te1 +2.1%, ol1 +5.9%, ol2 +2.7%, lt -4.0%
+  all terms          RB: all 5.854 -> 5.853 (-0.03%), hit n=4,365 5.865 -> 5.845 (-0.34%), hit games better in 12/20 seasons | median wr1 -1.6%, wr2 +2.5%, te1 +0.4%, ol1 -3.5%, ol2 -8.1%, lt +5.4%
+  all terms          WR: all 5.872 -> 5.868 (-0.07%), hit n=7,362 5.920 -> 5.912 (-0.15%), hit games better in 11/20 seasons | median rb1 -1.6%, wr2 +7.9%, te1 +3.6%, ol1 +0.5%, ol2 -5.4%, lt -4.6%
+  all terms          TE: all 5.148 -> 5.145 (-0.05%), hit n=2,460 5.297 -> 5.319 (+0.41%), hit games better in 5/20 seasons | median rb1 +1.9%, wr1 +7.4%, wr2 -3.3%, ol1 +6.2%, ol2 +3.3%, lt -7.9%
+  production (t>=2)  QB: all 6.104 -> 6.097 (-0.11%), hit n=3,171 6.121 -> 6.116 (-0.09%), hit games better in 12/20 seasons | median rb1 +0.0%, wr1 +0.0%, wr2 +0.0%, te1 +0.0%, ol1 +5.1%, ol2 +0.0%, lt +0.0%
+  production (t>=2)  RB: all 5.854 -> 5.856 (+0.03%), hit n=4,365 5.865 -> 5.852 (-0.21%), hit games better in 11/20 seasons | median wr1 +0.0%, wr2 +0.0%, te1 +0.0%, ol1 -3.4%, ol2 -7.8%, lt +5.4%
+  production (t>=2)  WR: all 5.872 -> 5.870 (-0.04%), hit n=7,362 5.920 -> 5.916 (-0.07%), hit games better in 11/20 seasons | median rb1 +0.0%, wr2 +7.9%, te1 +3.6%, ol1 +0.0%, ol2 -5.7%, lt -4.3%
+  production (t>=2)  TE: all 5.148 -> 5.149 (+0.03%), hit n=2,460 5.297 -> 5.328 (+0.58%), hit games better in 6/20 seasons | median rb1 +0.0%, wr1 +7.7%, wr2 +0.0%, ol1 +5.0%, ol2 +0.0%, lt +0.0%
+  POST HOC t>=2+sign QB: all 6.104 -> 6.104 (+0.00%), hit n=3,171 6.121 -> 6.121 (+0.00%), hit games better in 0/20 seasons | median rb1 +0.0%, wr1 +0.0%, wr2 +0.0%, te1 +0.0%, ol1 +0.0%, ol2 +0.0%, lt +0.0%
+  POST HOC t>=2+sign RB: all 5.854 -> 5.857 (+0.05%), hit n=4,365 5.865 -> 5.860 (-0.07%), hit games better in 9/20 seasons | median wr1 +0.0%, wr2 +0.0%, te1 +0.0%, ol1 +0.0%, ol2 -5.5%, lt +0.0%
+  POST HOC t>=2+sign WR: all 5.872 -> 5.870 (-0.04%), hit n=7,362 5.920 -> 5.916 (-0.07%), hit games better in 11/20 seasons | median rb1 +0.0%, wr2 +7.9%, te1 +3.6%, ol1 +0.0%, ol2 -5.7%, lt -4.3%
+  POST HOC t>=2+sign TE: all 5.148 -> 5.147 (-0.02%), hit n=2,460 5.297 -> 5.304 (+0.13%), hit games better in 7/20 seasons | median rb1 +0.0%, wr1 +8.0%, wr2 +0.0%, ol1 +0.0%, ol2 +0.0%, lt +0.0%
+
+Leave-one-season-out, test seasons 2018-2025; mean absolute miss; 'hit' = player-weeks with any flag on
+  all terms          QB: all 6.302 -> 6.301 (-0.01%), hit n=1,760 6.274 -> 6.268 (-0.10%), hit games better in 6/8 seasons | median rb1 +2.1%, wr1 -2.5%, wr2 +0.9%, te1 +1.8%, ol1 +5.9%, ol2 +2.9%, lt -3.9%
+  all terms          RB: all 5.905 -> 5.894 (-0.18%), hit n=2,578 5.861 -> 5.836 (-0.41%), hit games better in 7/8 seasons | median wr1 -1.8%, wr2 +2.4%, te1 +0.7%, ol1 -3.4%, ol2 -7.7%, lt +5.7%
+  all terms          WR: all 5.891 -> 5.876 (-0.25%), hit n=4,135 5.866 -> 5.842 (-0.40%), hit games better in 6/8 seasons | median rb1 -1.6%, wr2 +8.1%, te1 +3.4%, ol1 +0.5%, ol2 -5.4%, lt -4.5%
+  all terms          TE: all 5.178 -> 5.180 (+0.03%), hit n=1,373 5.289 -> 5.302 (+0.26%), hit games better in 3/8 seasons | median rb1 +1.6%, wr1 +6.6%, wr2 -3.5%, ol1 +6.1%, ol2 +2.6%, lt -8.0%
+  production (t>=2)  QB: all 6.302 -> 6.293 (-0.13%), hit n=1,760 6.274 -> 6.257 (-0.27%), hit games better in 6/8 seasons | median rb1 +0.0%, wr1 +0.0%, wr2 +0.0%, te1 +0.0%, ol1 +5.2%, ol2 +0.0%, lt +0.0%
+  production (t>=2)  RB: all 5.905 -> 5.896 (-0.15%), hit n=2,578 5.861 -> 5.839 (-0.37%), hit games better in 7/8 seasons | median wr1 +0.0%, wr2 +0.0%, te1 +0.0%, ol1 -3.3%, ol2 -7.5%, lt +5.8%
+  production (t>=2)  WR: all 5.891 -> 5.880 (-0.19%), hit n=4,135 5.866 -> 5.848 (-0.30%), hit games better in 6/8 seasons | median rb1 +0.0%, wr2 +8.2%, te1 +0.0%, ol1 +0.0%, ol2 -6.2%, lt -2.2%
+  production (t>=2)  TE: all 5.178 -> 5.189 (+0.21%), hit n=1,373 5.289 -> 5.318 (+0.55%), hit games better in 2/8 seasons | median rb1 +0.0%, wr1 +3.5%, wr2 +0.0%, ol1 +5.1%, ol2 +0.0%, lt +0.0%
+  POST HOC t>=2+sign QB: all 6.302 -> 6.302 (+0.00%), hit n=1,760 6.274 -> 6.274 (+0.00%), hit games better in 0/8 seasons | median rb1 +0.0%, wr1 +0.0%, wr2 +0.0%, te1 +0.0%, ol1 +0.0%, ol2 +0.0%, lt +0.0%
+  POST HOC t>=2+sign RB: all 5.905 -> 5.904 (-0.01%), hit n=2,578 5.861 -> 5.855 (-0.09%), hit games better in 5/8 seasons | median wr1 +0.0%, wr2 +0.0%, te1 +0.0%, ol1 +0.0%, ol2 -5.3%, lt +0.0%
+  POST HOC t>=2+sign WR: all 5.891 -> 5.880 (-0.19%), hit n=4,135 5.866 -> 5.848 (-0.30%), hit games better in 6/8 seasons | median rb1 +0.0%, wr2 +8.2%, te1 +0.0%, ol1 +0.0%, ol2 -6.2%, lt -2.2%
+  POST HOC t>=2+sign TE: all 5.178 -> 5.177 (-0.01%), hit n=1,373 5.289 -> 5.290 (+0.04%), hit games better in 1/8 seasons | median rb1 +0.0%, wr1 +3.6%, wr2 +0.0%, ol1 +0.0%, ol2 +0.0%, lt +0.0%
+
+Final check: fit 2006-2024, test 2025 (production rule)
+  QB: all 6.847 -> 6.824 (-0.33%), hit n=230 6.903 -> 6.867 (-0.53%)
+  RB: all 5.984 -> 5.951 (-0.56%), hit n=353 5.900 -> 5.841 (-0.99%)
+  WR: all 5.575 -> 5.551 (-0.43%), hit n=503 5.615 -> 5.577 (-0.68%)
+  TE: all 5.342 -> 5.355 (+0.25%), hit n=195 5.226 -> 5.269 (+0.83%)
+
+Final check: fit 2006-2024, test 2025 (POST HOC t>=2+sign)
+  QB: all 6.847 -> 6.847 (+0.00%), hit n=230 6.903 -> 6.903 (+0.00%)
+  RB: all 5.984 -> 5.984 (+0.00%), hit n=353 5.900 -> 5.900 (+0.00%)
+  WR: all 5.575 -> 5.551 (-0.43%), hit n=503 5.615 -> 5.577 (-0.68%)
+  TE: all 5.342 -> 5.339 (-0.05%), hit n=195 5.226 -> 5.229 (+0.06%)
+
+Coefficients on all of 2006-2025, |t| >= 2 (share of projection; 0 = dropped)
+  QB: rb1 +0.0%, wr1 +0.0%, wr2 +0.0%, te1 +0.0%, ol1 +5.1%, ol2 +0.0%, lt +0.0%
+  RB: wr1 +0.0%, wr2 +0.0%, te1 +0.0%, ol1 -3.5%, ol2 -8.0%, lt +5.4%
+  WR: rb1 +0.0%, wr2 +7.9%, te1 +3.6%, ol1 +0.0%, ol2 -5.7%, lt -4.3%
+  TE: rb1 +0.0%, wr1 +7.6%, wr2 +0.0%, ol1 +4.7%, ol2 +0.0%, lt +0.0%
+
+Coefficients on all of 2006-2025, POST HOC |t| >= 2 and expected sign (share of projection; 0 = dropped)
+  QB: rb1 +0.0%, wr1 +0.0%, wr2 +0.0%, te1 +0.0%, ol1 +0.0%, ol2 +0.0%, lt +0.0%
+  RB: wr1 +0.0%, wr2 +0.0%, te1 +0.0%, ol1 +0.0%, ol2 -5.5%, lt +0.0%
+  WR: rb1 +0.0%, wr2 +7.9%, te1 +3.6%, ol1 +0.0%, ol2 -5.7%, lt -4.3%
+  TE: rb1 +0.0%, wr1 +7.9%, wr2 +0.0%, ol1 +0.0%, ol2 +0.0%, lt +0.0%

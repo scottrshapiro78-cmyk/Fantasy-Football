@@ -102,6 +102,7 @@ Do these in order. Each one is a correction Scott has had to make.
 | Weather (wind 15+ mph, rain/snow, cold) | preflight WEATHER line, weekly file Weather / Weather Adj, web if wind unknown | 2006-2025 effect beyond the betting line: wind 15+ QB -8%, WR -7%, TE -7%, K -9%; rain/snow QB -6%, WR -4%, TE -12%, K -8%; RBs none; cold alone none. In Wk Proj since Dec 6 (src/ffmodel/weather.py) |
 | QB status / QB change | weekly file QB Context, web | a backup QB drags his receivers (Andrews 11.0 vs 4.0 PPG) |
 | Injured teammates | Teammate Out Adj, web | breakouts during teammates' absences fade when they return (Lemon, Nov 19) |
+| Starting OL / LT, RB1, top WRs, TE1 out | preflight LINEUP line, weekly file Lineup Out / Lineup Out Adj, web (official report lists linemen) | 2006-2025 effect beyond the betting line: QB none (RB1 / WR1 / WR2 / TE1 / OL / LT all |t| < 2 or wrong sign); WR +7.9% if WR2 out, +3.6% if TE1 out, -5.7% if 2+ OL starters out, -4.3% if LT out; RB -5.5% if 2+ OL out. Not in Wk Proj (under rule 5); tiebreaker only. Check that the "LT" really is the left tackle: preflight names him from depth charts |
 | Snap share and work share trends | Role column, weekly file | small effect (TE snaps ~2%); say it is a weak signal |
 | Starter ahead hurt (contingency) | preflight "ahead of him", web | upside stash value |
 | Short week, travel, Thursday/Friday games | schedule | lock times; Thursday players lock before Friday reports |
