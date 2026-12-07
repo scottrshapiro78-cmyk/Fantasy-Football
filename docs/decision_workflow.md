@@ -28,7 +28,7 @@ Do these in order. Each one is a correction Scott has had to make.
 |---|---|---|
 | 0.0 | **Read `/mnt/project-files/ff-model/STATE.md` first and reuse what is saved.** It lists, per NFL week, the expert files saved, the model files built (and whether FantasyPros and weather are in them), unfiled uploads, the last runs and the workarounds. | Don't re-pull a saved source or rebuild a fresh output; rerun only if an input changed. Log anything you run or save (`scripts/state.py log`, `file-upload`). Preflight prints the same "Already done" lines. |
 | 0.1 | **Identify the league and treat Scott's paste as the truth.** A pasted roster, lineup or free-agent list is his league's current data. Both leagues are hosted on Yahoo: a Yahoo footer does not mean "another league". | Paste beats every file. Pick pickups only from the pasted free-agent list. If the league is unclear, ask, but keep working. |
-| 0.2 | **Rebuild his roster as of now.** Paste first, then `<league>_rosters_2026wk<N>.csv` + `burbs_my_moves.csv`. A player is "available" only if the paste or a same-day roster says so. | Preflight prints the roster file date. Over 2 days old and no paste: say so and ask for the roster. |
+| 0.2 | **Rebuild his roster as of now.** Paste first, then `<league>_rosters_2026wk<N>.csv` + `burbs_my_moves.csv` + the confirmed rows of `decisions/moves_2026.csv` (the ledger applies them). A row there with status `unknown` (a bid or trade whose result was never told to us) means ask Scott before using that player. A player is "available" only if the paste or a same-day roster says so. | Preflight prints the roster file date. Over 2 days old and no paste: say so and ask for the roster. |
 | 0.3 | **Load the newest expert files and check that each covers this week's games.** FantasyPros, Yahoo, Footballguys, RotoBaller (`inputs/expert/`, plus any unfiled upload in `uploads/hearth/`), and the model's weekly and ROS files. | Preflight shows each file, its date, its age (flag > 2 days) and whether its opponents match this week's schedule. Match on opponents, never on the week label (Scott's league calls a week by its own number). |
 | 0.4 | **Web check of injuries and game statuses, and game-day weather, now.** For every player in the answer, his QB, and the starter ahead of him: official status (Out / Doubtful / Questionable), practice report, and news since the model was built. For every outdoor game in the answer: the weather forecast (wind, rain/snow, cold). | Quote the source and its time. Friday's final report beats Wednesday's. A file status is never enough on its own. Weather: preflight prints a WEATHER line per player (ESPN/AccuWeather or Open-Meteo, fetch time, Weather Adj in points) and puts BAD WEATHER in SAY IN REPLY. Put it in the per-source table. If it says the sustained wind is unknown with gusts 15+, or the forecast is over 12 hours old, check a current forecast on the web and add it to `data/input/weather_manual_2026.csv` (source, time). Weather Adj is in Wk Proj (Scott's Dec 6 rule 5 exception); if the forecast changed since the build, adjust by the preflight figure. |
 | 0.5 | **Check what has already played or locked.** Thursday/Friday/Saturday games, a player's kickoff vs now, bye weeks this week and next. | Preflight marks "ALREADY PLAYED/LOCKED" and bye weeks. |
@@ -57,6 +57,9 @@ Do these in order. Each one is a correction Scott has had to make.
 5. Concentration: don't add a fifth player from one offense without saying why.
 6. Bids: from the pipeline value only (rule 8); show budget left and competing budgets.
 7. Run `check_rules.py plan` before any add/drop (rule 7).
+8. **Log it** (Dec 7 2026): every recommended add, drop, FAAB bid and IR move gets a row in `ff-model/decisions/moves_2026.csv`
+   (status `recommended`). When Scott says what he did, change it to `confirmed` (with the bid he placed) or `declined`.
+   After waivers clear, if the result is still not on file, set `unknown` and ask Scott in the next answer.
 
 ### Trades
 1. Keep-list (rule 1), no injured players offered (rule 2), `trade_finder.py` numbers only (rule 8).
@@ -70,6 +73,8 @@ Do these in order. Each one is a correction Scott has had to make.
 6. Shutdown risk: team out of contention, nagging injury, rookie (answers.md: nagged + dead team 18% of games missed).
 7. Partner: eliminated teams first; don't strengthen a playoff rival or an upcoming opponent.
 8. Before answering "should I accept", give a yes/no in the first line.
+9. **Log it** (Dec 7 2026): each offer we recommend or Scott receives gets `trade_in` / `trade_out` rows in
+   `ff-model/decisions/moves_2026.csv` (partner, status `recommended`); update to `confirmed` / `declined` when Scott says.
 
 ### QB, K and DEF streaming
 1. QB: Vegas implied team total and spread (adopted Nov 26, QB_CAL), opponent pass defense only lightly (Vegas already
@@ -91,6 +96,26 @@ Do these in order. Each one is a correction Scott has had to make.
 ### Player-fact questions ("how has X played", "who is his QB")
 1. `check_rules.py facts "<player>"` before writing any stat (rule 12).
 2. `docs/answers.md` first (rule 13).
+
+---
+
+## Record every decision (all categories, Dec 7 2026)
+
+A fact or decision that lives only in a chat is lost to the next session. Before ending a turn that produced one, write it down:
+
+| What | File | Who reads it |
+|---|---|---|
+| Final start/sit per slot | `decisions/lineups_2026.csv` (start/sit step 6) | grading, "what did I start" |
+| Adds, drops, FAAB bids, IR moves, trade offers and their outcomes | `decisions/moves_2026.csv` | ledger (check_rules plan, trade_finder, playoff_sim), step 0.2 |
+| Scott's approvals of rules, model changes and exceptions to the 2% rule, with the PR and whether it is in main | `decisions/approvals_2026.csv` (and rules.md) | every session before saying a feature is live |
+| Pasted rosters, standings, free agents | `<league>_rosters_2026wk<N>.csv`, `inputs/<league>_standings_2026wk<N>.csv` | step 0.2, playoff_sim |
+| Anything we still need from Scott | STATE.md "Open questions for Scott" | every session (ask at the next chance) |
+
+- Never cite "said in chat" as the source of a fact: file it, then cite the file.
+- A model number quoted in a decision must be in a file in this folder. The run log flags builds that were
+  `NOT COPIED to project folder`; copy them (or rerun with `--copy-to`) before quoting them.
+- A feature counts as live only once its PR is merged into main (`gh api repos/scottrshapiro78-cmyk/fantasy-football/pulls?state=open`);
+  until then say "approved, not merged" and use the main-branch numbers.
 
 ---
 
@@ -147,6 +172,7 @@ Newest first. One row per correction Scott had to make. "Step" is the workflow s
 
 | Date | What went wrong | What Scott had to tell us | Step | Fix |
 |---|---|---|---|---|
+| Dec 7 | Process audit after the Lawrence/Dak grading miss: waiver bids and their results (Kaelon Black $7, Dec 3), trade outcomes (Tyson for Jacobs), roster adds (Ray Davis), Scott's approvals and which PRs were merged lived only in chats; the weather-adjusted wk13 build was logged but never copied to the folder | "audit any other processes that haven't been updated" | 0.2, waivers 8, trades 9, Record every decision | decisions/moves_2026.csv (read by the ledger) and decisions/approvals_2026.csv; STATE.md Open questions for Scott; run log flags builds not copied; rules 5, 7, 18 |
 | Dec 6 | New sessions didn't know what earlier ones had run and saved (the FantasyPros workaround, source pulls, rebuilds) and redid it | "ensure all these rules are set so the new session isn't replicating work" | 0.0 | STATE.md read-first index + run_log.csv (ffmodel/state.py); weekly_refresh skips when inputs are unchanged; build_weekly saves the FantasyPros snapshot to inputs/expert; preflight counts fantasypros_ecr_ppr files and prints "Already done"; rule 17 |
 | Dec 6 | Lawrence vs Dak call made without a weather check (rain at Soldier Field); weather APIs were blocked and the miss wasn't flagged | "pls add weather checks to your rankings" | 0.4, start/sit 4 | Every start/sit answer pulls weather for each outdoor game from the ESPN scoreboard (competitions weather, venue indoor flag; works in this env) and says it in the table; if wind is unavailable, say so. Built in (Dec 6): src/ffmodel/weather.py feeds the weekly file (Weather, Weather Adj) and the preflight WEATHER line |
 | Dec 6 | Said there was no week 13 FantasyPros file and that fantasypros.com was blocked; the Friday consensus had been pulled through the dynastyprocess db_fpecr.parquet workaround (src/ffmodel/expert.py) and blended into the Saturday model build (Consensus column), but no CSV was written to inputs/expert | "we built a workaround" | 0.3 | Before calling FantasyPros missing, check the weekly file's Consensus column and the db_fpecr.parquet scrape_date; save the week's ppr-qb/rb/wr/te snapshot as inputs/expert/fantasypros_ecr_ppr_2026wk<N>.csv |

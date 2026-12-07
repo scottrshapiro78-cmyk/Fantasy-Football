@@ -29,3 +29,17 @@ def test_log_fresh_and_render(tmp_path, monkeypatch):
     assert "hand-written header" in text and st.BEGIN in text and "weekly_refresh" in text
     st.render()
     assert (pf / "STATE.md").read_text().count(st.BEGIN) == 1
+
+
+def test_log_flags_outputs_not_copied(tmp_path, monkeypatch):
+    from ffmodel import state
+    pf = tmp_path / "pf"
+    pf.mkdir()
+    monkeypatch.setattr(state, "PF", pf)
+    built = tmp_path / "weekly_2026_wk99_burbs.xlsx"
+    built.write_text("x")
+    assert state.not_in_project_folder([built]) == ["weekly_2026_wk99_burbs.xlsx"]
+    row = state.log("build_weekly", 99, outputs=[built], note="test", render_state=False)
+    assert "NOT COPIED" in row["note"]
+    (pf / built.name).write_text("x")
+    assert state.not_in_project_folder([built]) == []

@@ -30,7 +30,9 @@ SEASON = 2026
 
 def run(*args):
     r = subprocess.run([sys.executable, *args], cwd=ROOT, capture_output=True, text=True,
-                       env={**__import__("os").environ, "PYTHONPATH": str(ROOT / "src")})
+                       env={**__import__("os").environ, "PYTHONPATH": str(ROOT / "src"),
+                            # the copy happens at the end of this refresh, so builds should not flag NOT COPIED
+                            **({"FF_COPY_PENDING": "1"} if "--copy-to" in sys.argv else {})})
     if r.returncode:
         print(r.stdout[-1500:], r.stderr[-1500:])
         state.log("weekly_refresh", status="failed", note=f"{' '.join(args)} failed")
@@ -101,7 +103,9 @@ def main():
     # Expert scorecard: reads Scott's pasted weekly files in /mnt/project-files/ff-model/inputs/expert (never committed).
     # Non-fatal: a missing mount or file must not block the refresh.
     ex = subprocess.run([sys.executable, "scripts/expert_scorecard.py", str(w)], cwd=ROOT, capture_output=True, text=True,
-                        env={**__import__("os").environ, "PYTHONPATH": str(ROOT / "src")})
+                        env={**__import__("os").environ, "PYTHONPATH": str(ROOT / "src"),
+                            # the copy happens at the end of this refresh, so builds should not flag NOT COPIED
+                            **({"FF_COPY_PENDING": "1"} if "--copy-to" in sys.argv else {})})
     print(f"EXPERT SCORECARD wk{w}: " + ("written to expert_scorecard.csv" if ex.returncode == 0
                                          else "FAILED - " + ex.stderr.strip()[-300:]))
     for l in logs:
@@ -109,7 +113,9 @@ def main():
             if line.startswith("DATA CHECK"):
                 print(line)
     chk = subprocess.run([sys.executable, "scripts/check_rules.py", str(w + 1)], cwd=ROOT, capture_output=True, text=True,
-                         env={**__import__("os").environ, "PYTHONPATH": str(ROOT / "src")})
+                         env={**__import__("os").environ, "PYTHONPATH": str(ROOT / "src"),
+                            # the copy happens at the end of this refresh, so builds should not flag NOT COPIED
+                            **({"FF_COPY_PENDING": "1"} if "--copy-to" in sys.argv else {})})
     print(chk.stdout.strip())
     rules_ok = chk.returncode == 0
     if not rules_ok:
