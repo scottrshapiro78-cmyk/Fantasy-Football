@@ -25,7 +25,9 @@ for lg in ["burbs", "cbs"]:
         f = pd.concat(fbg); src["Footballguys"] = f.assign(k=f.Player.map(norm)).drop_duplicates("k").set_index("k").Points
     if lg == "burbs":
         for f in glob.glob(f"{EX}rotoballer_weekly_ppr_2026wk{WK}.csv"):
-            r = pd.read_csv(f); src["RotoBaller"] = r.assign(k=r.Player.map(norm)).drop_duplicates("k").set_index("k").PTS
+            r = pd.read_csv(f)
+            if "PTS" in r:  # some weeks RotoBaller is a rank-only paste (no points): graded by rank in rank_scorecard.py
+                src["RotoBaller"] = r.assign(k=r.Player.map(norm)).drop_duplicates("k").set_index("k").PTS
         for f in glob.glob(f"{EX}yahoo_weekly_2026wk{WK}_burbs.csv"):
             y = pd.read_csv(f); y = y[y.yahoo_pts > 0]; src["Yahoo"] = y.assign(k=y.player.map(norm)).drop_duplicates("k").set_index("k").yahoo_pts
     base = dict(week=WK, league=lg)
