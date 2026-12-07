@@ -62,6 +62,9 @@ Do these in order. Each one is a correction Scott has had to make.
    After waivers clear, if the result is still not on file, set `unknown` and ask Scott in the next answer.
 
 ### Trades
+**The 2026 trade deadline passed on Nov 28 in both leagues** (`inputs/league_settings_2026.md`). Answer trade questions
+for 2026 with that fact; the steps below apply again from the 2027 season.
+
 1. Keep-list (rule 1), no injured players offered (rule 2), `trade_finder.py` numbers only (rule 8).
 2. Value both this week to 14 and playoff weeks 15-17, plus playoff and title odds from `playoff_sim.py`.
 3. **An offer the other manager proposed is real: acceptance is ~100%.** Compare it with "no trade", not with an
@@ -173,6 +176,7 @@ Newest first. One row per correction Scott had to make. "Step" is the workflow s
 | Date | What went wrong | What Scott had to tell us | Step | Fix |
 |---|---|---|---|---|
 | Dec 7 | Both league rosters pasted Dec 6 were used in chat but never saved; the next day the newest roster files were still Nov 25 | "these were both pasted yesterday" | 0.1 | Every roster, lineup, standings or free-agent paste is saved to its file before answering, not only expert files (rule 18); Dec 7 rosters saved as <league>_rosters_2026wk13.csv |
+| Dec 7 | Full history sweep: the Nov 28 CBS and Dec 3 Burbs free-agent lists, both Oct 31 league settings pastes (with the Nov 28 trade deadline), the wk8-10 FAAB columns, 29 moves (Nov 4-28), 12 approvals and wk9-12 lineups were never filed | "ensure all historical elements are saved, you keep finding new bugs" | 0.1, Record every decision | Recovered into files (STATE.md "Pastes and history"); raw pastes in inputs/pastes_raw/; trade deadline noted in Trades |
 | Dec 7 | Process audit after the Lawrence/Dak grading miss: waiver bids and their results (Kaelon Black $7, Dec 3), trade outcomes (Tyson for Jacobs), roster adds (Ray Davis), Scott's approvals and which PRs were merged lived only in chats; the weather-adjusted wk13 build was logged but never copied to the folder | "audit any other processes that haven't been updated" | 0.2, waivers 8, trades 9, Record every decision | decisions/moves_2026.csv (read by the ledger) and decisions/approvals_2026.csv; STATE.md Open questions for Scott; run log flags builds not copied; rules 5, 7, 18 |
 | Dec 6 | New sessions didn't know what earlier ones had run and saved (the FantasyPros workaround, source pulls, rebuilds) and redid it | "ensure all these rules are set so the new session isn't replicating work" | 0.0 | STATE.md read-first index + run_log.csv (ffmodel/state.py); weekly_refresh skips when inputs are unchanged; build_weekly saves the FantasyPros snapshot to inputs/expert; preflight counts fantasypros_ecr_ppr files and prints "Already done"; rule 17 |
 | Dec 6 | Lawrence vs Dak call made without a weather check (rain at Soldier Field); weather APIs were blocked and the miss wasn't flagged | "pls add weather checks to your rankings" | 0.4, start/sit 4 | Every start/sit answer pulls weather for each outdoor game from the ESPN scoreboard (competitions weather, venue indoor flag; works in this env) and says it in the table; if wind is unavailable, say so. Built in (Dec 6): src/ffmodel/weather.py feeds the weekly file (Weather, Weather Adj) and the preflight WEATHER line |
