@@ -39,7 +39,9 @@ Add a rule here AND in check_rules.py when Scott gives a new one.
    decision_workflow.md.
 18. Record every decision (Dec 7 2026, after a grading session guessed Scott's week 13 QB because the final call lived only
    in chat; Scott: "audit any other processes that haven't been updated to avoid this"). A decision or fact that exists only
-   in a chat is written to a file in the same turn: final start/sit -> `decisions/lineups_2026.csv`; adds, drops, FAAB bids,
+   in a chat is written to a file in the same turn: every pasted roster, lineup, standings or free-agent list -> its file in the project folder
+   before answering (`<league>_rosters_2026wk<N>.csv`, `inputs/<league>_standings_2026wk<N>.csv`, `free_agents_<league>_2026wk<N>.csv`;
+   Dec 7, Scott: "these were both pasted yesterday"); final start/sit -> `decisions/lineups_2026.csv`; adds, drops, FAAB bids,
    IR moves and trade offers with their outcomes -> `decisions/moves_2026.csv`; Scott's approvals of rules, model changes and
    2% exceptions, with PR and merge status -> `decisions/approvals_2026.csv`; anything we still need from him -> STATE.md
    "Open questions for Scott". A feature is live only once its PR is merged into main. A model number quoted in an answer
