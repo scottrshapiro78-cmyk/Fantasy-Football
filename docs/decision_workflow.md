@@ -48,6 +48,10 @@ Do these in order. Each one is a correction Scott has had to make.
    hamstring are lower.
 4. Football factors (below): Vegas implied total and spread, weather for outdoor games, QB status, injured teammates.
 5. Floor vs ceiling: say which one the matchup needs if Scott gives the matchup or his win odds.
+6. **Log the final call** (Dec 7 2026): every final start/sit (including game-day switches) gets one row per slot in
+   `ff-model/decisions/lineups_2026.csv` (nfl_week, league, slot, started, benched, reason, each side's projections by source,
+   proj_source, decided_at_et, confirmed, source). Mark `confirmed` only when Scott says he set it. A later call replaces the
+   earlier row for that slot. **Grading reads this log**, never an older note or rankings file, for what was started.
 
 ### Waivers and stashes
 1. Free-agent pool = Scott's paste. Confirm every name in the answer is on it.
@@ -147,6 +151,7 @@ Newest first. One row per correction Scott had to make. "Step" is the workflow s
 
 | Date | What went wrong | What Scott had to tell us | Step | Fix |
 |---|---|---|---|---|
+| Dec 7 | Week 13 grading said the Burbs QB call was "start Lawrence" (from the Dec 1 note); the Dec 6 game-day switch to Dak was never saved to a file | "we created the weather implementation and i thought it went with Dak?", "so why did you say the opposite" | start/sit 6, grading | decisions/lineups_2026.csv logs every final start/sit per slot; grading reads only that log; wk13 backfilled |
 | Dec 6 | New sessions didn't know what earlier ones had run and saved (the FantasyPros workaround, source pulls, rebuilds) and redid it | "ensure all these rules are set so the new session isn't replicating work" | 0.0 | STATE.md read-first index + run_log.csv (ffmodel/state.py); weekly_refresh skips when inputs are unchanged; build_weekly saves the FantasyPros snapshot to inputs/expert; preflight counts fantasypros_ecr_ppr files and prints "Already done"; rule 17 |
 | Dec 6 | Lawrence vs Dak call made without a weather check (rain at Soldier Field); weather APIs were blocked and the miss wasn't flagged | "pls add weather checks to your rankings" | 0.4, start/sit 4 | Every start/sit answer pulls weather for each outdoor game from the ESPN scoreboard (competitions weather, venue indoor flag; works in this env) and says it in the table; if wind is unavailable, say so. Built in (Dec 6): src/ffmodel/weather.py feeds the weekly file (Weather, Weather Adj) and the preflight WEATHER line |
 | Dec 6 | Said there was no week 13 FantasyPros file and that fantasypros.com was blocked; the Friday consensus had been pulled through the dynastyprocess db_fpecr.parquet workaround (src/ffmodel/expert.py) and blended into the Saturday model build (Consensus column), but no CSV was written to inputs/expert | "we built a workaround" | 0.3 | Before calling FantasyPros missing, check the weekly file's Consensus column and the db_fpecr.parquet scrape_date; save the week's ppr-qb/rb/wr/te snapshot as inputs/expert/fantasypros_ecr_ppr_2026wk<N>.csv |
