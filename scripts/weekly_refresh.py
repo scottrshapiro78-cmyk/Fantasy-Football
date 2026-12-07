@@ -52,6 +52,8 @@ def inputs_fingerprint(w: int) -> tuple[str, str]:
     for p in sorted((DATA / "input").glob("*")):
         if p.is_file() and not p.name.startswith(f"weather_{SEASON}_wk"):  # build-time snapshot, carries its fetch time
             parts[f"input/{p.name}"] = p
+    for p in sorted((state.PF / "inputs" / "expert").glob(f"*_{SEASON}wk{w + 1}*.csv")):  # Scott's pasted expert files feed Wk Proj
+        parts[f"expert/{p.name}"] = p
     feed, desc = ros.injury_feed(SEASON)
     parts["injury_feed"] = feed if feed is not None else "none"
     sl = ros.sleeper_injuries()

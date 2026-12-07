@@ -96,10 +96,15 @@ GUIDE.update({
     "Play Chance": "Chance he plays this week: 0% if Out / Doubtful / IR. If Questionable, a fitted chance from what happened to 7,628 listed players 2009-2025: his last practice (full / limited / none), body part (hamstrings and concussions sit more, backs less), position (QBs sit more, WRs less), games he missed in the last 8 weeks and his team's record. Low for practice-squad or players with no games yet.",
     "Teammate Out Adj": "Points added because a teammate may sit this week (weighted by the chance he sits). Backup QB / RB / TE when the starter at his position may sit, and the other WRs when the top WR may sit: his own record in games the starter missed (this season and past seasons), shrunk toward the league average (QB +8.9, RB +5.6, TE +2.0, WR +1.8). The top TE also gets +0.9 when the top WR may sit. If the starting QB may sit, his RBs / WRs / TEs lose a little for the backup (about 0.7% of their PPG per point of QB quality, 2019-2025).",
     "Last 3 PPG": "Average points in his last 3 games.",
-    "Expert Adj": "Change from blending in the FantasyPros consensus for this week (their order on the model's point scale). When the model is above consensus it mostly defers (models buys were right only 25-44% of the time in 2021-25); when below, it keeps most of its own number (fades held up 50-76%). Cut the weekly miss 3-5%.",
-    "Consensus": "FantasyPros consensus for this week, as points on the model's scale (their order, the model's numbers).",
-    "Model - Consensus": "Model projection (before the blend) minus consensus.",
-    "Edge": "Fade = model 2+ points below consensus (historically the model was right 50-76% of the time: an edge). Model high = 2+ above (right only 25-44%: treat with suspicion).",
+    "Expert Adj": "Change from blending in the experts (Dec 7 2026): FantasyPros consensus plus Scott's Footballguys, Yahoo and RotoBaller files for this week, each put on the model's point scale (their order, the model's numbers) and averaged with equal weights. Model above that average: Wk Proj takes the expert average (model-high calls were right only 41% of the time). Model below: 25% model, 75% experts. Weeks 11-13 held out: miss 5.35 model, 5.26 old FP blend, 5.23 this. With fewer than 2 sources it falls back to the FantasyPros-only blend.",
+    "Consensus": "Expert average for this week on the model's scale (all sources in the Experts column; FantasyPros only when it is the one source).",
+    "Model - Consensus": "Model projection (before the blend) minus the expert average.",
+    "Edge": "Fade = model 2+ points below the experts (model was right about half the time). Model high = 2+ above (right only 25-44%, 41% in weeks 11-13: the blend uses the experts' number).",
+    "Experts": "How many expert sources cover this player this week (FantasyPros, Footballguys, Yahoo, RotoBaller).",
+    "FantasyPros (model scale)": "FantasyPros consensus order on the model's point scale.",
+    "Footballguys (model scale)": "Footballguys order on the model's point scale (Scott's pasted file for this week).",
+    "Yahoo (model scale)": "Yahoo order on the model's point scale (Scott's pasted league file for this week).",
+    "RotoBaller (model scale)": "RotoBaller position-page order on the model's point scale.",
     "Weather Adj": "Expected change from this game's weather forecast, in points (Dec 6 2026 study, 2006-2025): sustained wind 15+ mph QB -8%, WR -7%, TE -7%, K -9%; wind 10-14 WR -4%; rain or snow (x the chance of it) QB -6%, WR -4%, TE -12%, K -8%; RBs and defenses no change; indoor 0. Blank = no forecast. Included in Wk Proj (Scott's Dec 6 2026 call; it cut the weekly miss under the rule 5 2% bar, so it is an approved exception).",
     "Weather": "Forecast for his game: conditions, temperature, sustained wind (if a source gives it), gusts, chance of precipitation, then [source, fetch time] and notes (e.g. sustained wind unknown). BAD WEATHER = wind 15+ mph (or gusts 15+ with sustained wind unknown), precipitation 50%+ or 25F or colder.",
     "Calibration Adj": "QBs only. The weekly QB formula fitted on 2021-2026 games: Base PPG counts at 0.66 (real weekly spread is narrower than season averages suggest) plus a constant, -0.8 if Questionable, -6 if he missed his team's last game and is returning. Matchup counts at 0.09 and Vegas at 0.45 per point above his team's usual implied total + 0.21 per point above the league average (shown in those columns). No expert input.",
@@ -126,6 +131,7 @@ _sun = max(_dt.date.fromisoformat(g) for g in games["gameday"].unique().to_list(
 ecr_wk, ecr_note = expert.latest("weekly", week_sunday=_sun)
 print("EXPERT:", ecr_note)
 print("EXPERT FILE:", expert.save_week_snapshot(week, _sun, season))
+expert_notes = {}
 for lg in ("burbs", "cbs"):
     col = f"pred_ppg_{lg}"
     d = ros.project(season, thru, lg)
@@ -244,8 +250,14 @@ for lg in ("burbs", "cbs"):
     ).drop("_tl", "_pl")
     d = d.with_columns((pl.col("base") + pl.col("cal_adj") + pl.col("match_adj") + pl.col("vegas_adj") + pl.col("absence_adj")).clip(0).alias("raw"))
     # expert consensus split blend (ffmodel.expert): defer to consensus when the model is above it, keep the model's fades
-    d = expert.blend(d.with_columns(pl.col("raw").alias("pre_expert")), "raw", expert.WEEKLY_W, ecr_wk,
-                     eligible=(pl.col("play") >= 0.85) & (pl.col("status") != "backup"))
+    # Multi-expert blend (Dec 7 2026): FantasyPros + Scott's Footballguys / Yahoo / RotoBaller files for this NFL week,
+    # equal weights on the model's scale; the model counts 25% only when below the expert average (ffmodel.expert.multi_blend)
+    _opp_of = {t: o for t, o in d.select("team", "opp").drop_nulls().unique("team").iter_rows()}
+    _files, _fnotes = expert.load_week_files(week, lg, _opp_of, season)
+    d, _mnote = expert.multi_blend(d.with_columns(pl.col("raw").alias("pre_expert")), "raw", ecr_wk, _files,
+                                   eligible=(pl.col("play") >= 0.85) & (pl.col("status") != "backup"))
+    print(f"EXPERT BLEND {lg}: {_mnote}; files: {'; '.join(_fnotes) or 'none for this week'}")
+    expert_notes[lg] = _mnote
     # Consensus / Edge are per game before play chance; shown for every QB/RB/WR/TE with a consensus rank
     d = d.with_columns((pl.col("raw") - pl.col("pre_expert")).alias("expert_adj"), (pl.col("raw") * pl.col("play")).alias("wk"))
     if wx_tbl is not None:
@@ -302,6 +314,8 @@ for lg in ("burbs", "cbs"):
         pl.col("absence_adj").round(2).alias("Teammate Out Adj"),
         pl.col("expert_adj").round(2).alias("Expert Adj"),
         *expert.edge_cols("pre_expert"),
+        pl.col("n_experts").alias("Experts"),
+        *[pl.col(f"pts_{k}").round(1).alias(f"{v} (model scale)") for k, v in expert.SOURCE_LABEL.items()],
         pl.col("role_flag").fill_null("").alias("Role"),
         r1(f"ppg_{lg}_sofar").alias("PPG So Far"), r1("l3").alias("Last 3 PPG"), pl.col("n").alias("Games Played"),
         r1("por").alias("Pts Over Repl"), pl.col("news").fill_null("").alias("Injury News"),
@@ -391,8 +405,9 @@ for lg in ("burbs", "cbs"):
         df.select([pl.col(k).alias(v) for k, v in {"Pos": "pos", "Player": "player", "Team": "team", "Wk Proj": "proj",
                    "Status": "status", "Play Chance": "play", "Base PPG": "base", "PPG So Far": "sofar", "Last 3 PPG": "last3",
                    "Matchup Adj": "match", "Vegas Adj": "vegas", "Calibration Adj": "cal", "Teammate Out Adj": "mate", "Injury News": "news",
-                   "Expert Adj": "expert_adj", "Consensus": "consensus", "nflverse ID": "player_id"}.items()]).write_csv(snap)
+                   "Expert Adj": "expert_adj", "Consensus": "consensus", "Experts": "n_experts",
+                   **{f"{v} (model scale)": k for k, v in expert.SOURCE_LABEL.items()}, "nflverse ID": "player_id"}.items()]).write_csv(snap)
     print(path, df.height, "byes:", byes)
     print("DATA CHECK:", freshness.summary(fr))
 state.log("build_weekly", week, outputs=[out_dir / f"weekly_{season}_wk{week}_{lg}.xlsx" for lg in ("burbs", "cbs")],
-          note=f"{ecr_note}; weather {'in' if weather.WEATHER_IN_PROJ else 'not in'} Wk Proj")
+          note=f"{ecr_note}; {expert_notes.get('burbs', '')}; weather {'in' if weather.WEATHER_IN_PROJ else 'not in'} Wk Proj")

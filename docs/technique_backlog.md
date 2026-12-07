@@ -255,3 +255,10 @@ exception). Weather Adj (the weather part of Wk Proj) + Weather (forecast, sourc
 preflight WEATHER line. Re-test in the January rerun with forecasts saved during the season.
 Live sources: ESPN game summary (AccuWeather: temp, gusts, chance of precipitation, conditions; no sustained wind),
 Open-Meteo (sustained wind; blocked in the current cloud environment), manual entries data/input/weather_manual_2026.csv.
+
+## Dec 7 2026: multi-expert blend in Wk Proj (scripts/study_multi_expert.py) - ADOPTED (Scott's ask)
+FantasyPros + Footballguys + Yahoo + RotoBaller, each on the model's scale, equal weights (accuracy weights never won held out);
+model 0% when above the expert average, 25% when below. Weeks 11-13 2026, 552 Burbs player-weeks, each week held out:
+model 5.35, old FP blend 5.26, new 5.23 (-2.1% vs model, -0.5% vs old blend); -1.2% vs FantasyPros, -1.4% vs Footballguys,
+-0.9% vs RotoBaller on their players, +0.3% vs Yahoo (tie). Hard caps and per-position weights added nothing.
+Regrade as weeks come in. Write-up: docs/results/multi_expert_blend_2026-12-07.md.
