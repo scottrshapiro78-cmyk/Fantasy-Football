@@ -16,7 +16,7 @@ import polars as pl
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill
 
-from ffmodel import data, expert, fillin, freshness, lines, playchance, ros, state, weather
+from ffmodel import data, expert, fillin, freshness, lineup, lines, playchance, ros, state, weather
 from ffmodel.board import _tiers
 from ffmodel.config import DATA, load_leagues
 from ffmodel.guide import GUIDE, add_guide
@@ -115,6 +115,8 @@ GUIDE.update({
     "Vegas Adj": "Points added or taken away because his team's implied total is higher or lower than its usual this season (RB, TE, K, defenses). QBs: 0.45 per point above his team's usual plus 0.21 per point above the league average (Nov 26 2026 refit; the old fit gave QBs none).",
     "Play Chance": "Chance he plays this week: 0% if Out / Doubtful / IR. If Questionable, a fitted chance from what happened to 7,628 listed players 2009-2025: his last practice (full / limited / none), body part (hamstrings and concussions sit more, backs less), position (QBs sit more, WRs less), games he missed in the last 8 weeks and his team's record. Low for practice-squad or players with no games yet.",
     "Teammate Out Adj": "Points added because a teammate may sit this week (weighted by the chance he sits). Backup QB / RB / TE when the starter at his position may sit, and the other WRs when the top WR may sit: his own record in games the starter missed (this season and past seasons), shrunk toward the league average (QB +8.9, RB +5.6, TE +2.0, WR +1.8). The top TE also gets +0.9 when the top WR may sit. If the starting QB may sit, his RBs / WRs / TEs lose a little for the backup (about 0.7% of their PPG per point of QB quality, 2019-2025).",
+    "Lineup Out": "Starters on his team who are Out / Doubtful / IR this week (NFL injury report and Sleeper): lead RB (RB1), top two WRs by targets (WR1/WR2), top TE (TE1), the 5 linemen with the most snaps (OL) and the usual left tackle (LT, from depth charts). Questionable players are listed but not counted. 'LT ... not on report' = the left tackle is not listed.",
+    "Lineup Out Adj": "Tested effect of the Lineup Out absences on him, in points (2006-2025 study, beyond what the betting line already priced): WRs +7.9% if the WR2 sits, +3.6% if the TE1 sits, -5.7% if 2+ starting linemen sit, -4.3% if the left tackle sits; RBs -5.5% if 2+ starting linemen sit; QBs and TEs no measurable effect. Included in Wk Proj (Scott's Dec 6 2026 call: it cut the miss by under 0.3%, below the rule 5 2% bar, so it is an approved exception).",
     "Last 3 PPG": "Average points in his last 3 games.",
     "Expert Adj": "Change from blending in the FantasyPros consensus for this week (their order on the model's point scale). When the model is above consensus it mostly defers (models buys were right only 25-44% of the time in 2021-25); when below, it keeps most of its own number (fades held up 50-76%). Cut the weekly miss 3-5%.",
     "Consensus": "FantasyPros consensus for this week, as points on the model's scale (their order, the model's numbers).",
@@ -136,6 +138,10 @@ except Exception as e:  # noqa: BLE001 - fall back to the last snapshot, never g
     WX = weather.load_snapshot(season, week)
     print(f"WEATHER: live fetch failed ({str(e)[:80]}); {'using snapshot' if WX else 'no forecast'}")
 WXT = weather.by_team(WX or [])
+# Teammates out this week (ffmodel.lineup, Dec 6 2026): lead RB, top 2 WRs, top TE, starting OL and LT on this week's
+# report. Lineup Out Adj = tested share x Wk Proj; added to Wk Proj (LINEUP_IN_PROJ, Scott's Dec 6 rule 5 exception).
+LU, LU_SRC = lineup.team_flags(season, week) if not FUTURE else (pl.DataFrame(), "future week: no injury report yet")
+LU_ROWS = {r["team"]: r for r in LU.iter_rows(named=True)} if LU.height else {}
 wx_tbl = pl.DataFrame({"team": list(WXT), "wx_label": [weather.label(r) for r in WXT.values()],
                        **{f"wx_{p}": [weather.share(p, r) for r in WXT.values()] for p in weather.EFFECT}},
                       schema_overrides={f"wx_{p}": pl.Float64 for p in weather.EFFECT}) if WXT else None
@@ -278,6 +284,13 @@ for lg in ("burbs", "cbs"):
         d = d.with_columns(pl.lit("no forecast").alias("wx_label"), pl.lit(None, dtype=pl.Float64).alias("wx_adj"))
     if weather.WEATHER_IN_PROJ:
         d = d.with_columns((pl.col("wk") + pl.col("wx_adj").fill_null(0)).alias("wk"))
+    _lu = pl.DataFrame([(pid, LU_ROWS.get(tm, {}).get("lineup_out", ""),
+                         lineup.share(ps, LU_ROWS.get(tm, {}), lineup._norm(nm)))
+                        for pid, tm, ps, nm in d.select("player_id", "team", "position", "player_display_name").iter_rows()],
+                       schema={"player_id": pl.Utf8, "lu_txt": pl.Utf8, "lu_share": pl.Float64}, orient="row").unique("player_id")
+    d = d.join(_lu, on="player_id", how="left").with_columns((pl.col("lu_share").fill_null(0) * pl.col("wk")).alias("lu_adj"))
+    if lineup.LINEUP_IN_PROJ:
+        d = d.with_columns((pl.col("wk") + pl.col("lu_adj")).alias("wk"))
     # replacement = last starter in the league (flex filled by the best leftover RB/WR/TE)
     L = cfg[lg]
     n, ros_ = L["teams"], L["roster"]
@@ -322,6 +335,7 @@ for lg in ("burbs", "cbs"):
         pl.when(pl.col("position") == "DEF").then(None).otherwise(pl.col("line_move")).round(1).alias("Implied Move"),
         pl.col("cal_adj").round(2).alias("Calibration Adj"),
         pl.col("absence_adj").round(2).alias("Teammate Out Adj"),
+        pl.col("lu_adj").round(2).alias("Lineup Out Adj"), pl.col("lu_txt").fill_null("").alias("Lineup Out"),
         pl.col("expert_adj").round(2).alias("Expert Adj"),
         *expert.edge_cols("pre_expert"),
         pl.col("role_flag").fill_null("").alias("Role"),
@@ -380,7 +394,7 @@ for lg in ("burbs", "cbs"):
     for line in [
         f"{'THE BURBS' if lg == 'burbs' else 'CBS'}: week {week} rankings, {season}, using games through week {thru}.",
         f"On bye: {', '.join(byes) if byes else 'none'}.",
-        "Wk Proj = (Base PPG (rest-of-season talent/role, schedule removed) + Matchup Adj + Vegas Adj + Teammate Out Adj + Expert Adj) x Play Chance.",
+        "Wk Proj = (Base PPG (rest-of-season talent/role, schedule removed) + Matchup Adj + Vegas Adj + Teammate Out Adj + Expert Adj) x Play Chance, + Weather Adj + Lineup Out Adj.",
         "Matchup: this opponent's points allowed to the position this season vs what those players usually score.",
         "Vegas: team implied points this week vs its usual this season. Weights fitted on 2021-2025 weeks 5-17:",
         "  matchup x1.0 QB, x0.45 RB, x0.35 WR, x0.55 TE, x0.5 DEF; Vegas +0.075/pt RB and TE, +0.13/pt K, -0.25/pt of opponent's total for DEF.",
@@ -388,6 +402,10 @@ for lg in ("burbs", "cbs"):
         "  they mattered most for defenses. Use them as tiebreakers between similar players, not to bench a stud.",
         "Teammate out: if a team's top WR may sit, other WRs get up to +2.0 and the top TE +0.9 (history 2016-2025), scaled by the chance he sits.",
         "Next man up: when a starting QB / RB / TE or the top WR may sit, his backups get their own historical fill-in bump (see Teammate Out Adj).",
+        f"Lineup Out: his team's lead RB / top 2 WRs / top TE / starting OL and LT on this week's report ({LU_SRC}).",
+        "  Lineup Out Adj (tested 2006-2025 beyond the betting line): WRs +7.9% if the WR2 sits, +3.6% if the TE1 sits, -5.7% if 2+ OL starters sit,",
+        "  -4.3% if the LT sits; RBs -5.5% if 2+ OL starters sit; QBs and TEs none. " + ("Included in Wk Proj." if lineup.LINEUP_IN_PROJ else
+        "NOT in Wk Proj (under the rule 5 2% bar; shown for start/sit tiebreaks)."),
         "Injuries: the NFL's official report plus news notes. Out / Doubtful / IR = 0. Questionable = fitted chance to play from 7,628 listed players",
         "  2009-2025: last practice, body part, position, games missed in the last 8 weeks and team record (tested Dec 1 2026: 7% more accurate than",
         "  the flat 75% full / 65% limited / 45% no practice rates, which kickers still use).",

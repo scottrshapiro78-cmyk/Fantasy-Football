@@ -12,6 +12,8 @@ What it prints (docs/decision_workflow.md, step 0):
   3. Roster file date for the league (a paste from Scott today always overrides it).
   4. Per player: team, opponent, kickoff, already played?, bye week, model status, teammates on Scott's roster
      (stacking), and who is ahead of him on his team at his position (injury contingency).
+  4b. LINEUP: his team's lead RB / top 2 WRs / top TE / starting OL and LT on this week's report (ffmodel.lineup, NFL
+     report via nflverse + Sleeper, fetched live) and the tested effect on him (QBs: none beyond the betting line).
   5. Game-day weather for each player's game (ffmodel.weather, fetched live: conditions, temperature, wind / gusts,
      chance of precipitation, with source and fetch time) and the tested Weather Adj in points. Bad weather goes in the
      reply with its source; gusts 15+ with no sustained-wind figure is a warning to check a forecast by hand.
@@ -28,7 +30,7 @@ from zoneinfo import ZoneInfo
 
 import pandas as pd
 
-from ffmodel import data, lines, state, weather
+from ffmodel import data, lineup, lines, state, weather
 from ffmodel.config import DATA
 from ffmodel.schedule_check import current_week, week_games
 
@@ -216,6 +218,13 @@ def run(league, names, week=None, today=None):
         ln = lines.load_snapshot(SEASON, week)
         warn.append(f"betting lines: live fetch failed ({str(e)[:60]}); {'using the saved snapshot' if ln else 'no line on file'}")
     lnt = lines.by_team(ln or [])
+    try:  # teammates out (ffmodel.lineup): live NFL report + Sleeper, so it is fresher than the weekly file
+        lu, lu_src = lineup.team_flags(SEASON, week)
+        lu = {r["team"]: r for r in lu.iter_rows(named=True)} if lu.height else {}
+        lu_at = dt.datetime.now(ET)
+    except Exception as e:  # noqa: BLE001
+        lu, lu_src, lu_at = None, "", None
+        warn.append(f"teammates-out check failed ({str(e)[:60]}); check the team's injury report (OL included) by hand")
 
     print("\n== Players ==")
     mine = model[model["My Team"].notna()] if model is not None and "My Team" in model else pd.DataFrame(columns=["Player", "Team", "Pos"])
@@ -247,6 +256,16 @@ def run(league, names, week=None, today=None):
         if not qb.empty and r.Pos != "QB":
             q = qb.iloc[0]
             print(f"     QB: {q.Player} ({q.Status if pd.notna(q.Status) else 'no tag in file'})")
+        if lu is not None and g and not played:
+            lr = lu.get(t, {})
+            sh = lineup.share(r.Pos, lr, lineup._norm(r.Player)) if r.Pos in lineup.EFFECT else 0.0
+            eff = (f"tested effect on him {100 * sh:+.1f}% = {sh * r['Wk Proj']:+.1f} pts ({'in' if lineup.LINEUP_IN_PROJ else 'NOT in'} Wk Proj)"
+                   if sh else ("no measurable effect on a QB beyond the betting line (2006-2025)" if r.Pos == "QB"
+                               else "no tested effect on him"))
+            txt = lr.get("lineup_out") or "no starter listed"
+            print(f"     LINEUP ({t}, {lu_src}, {lu_at:%a %H:%M} ET): {txt}; {eff}")
+            if lr.get("rb1") or lr.get("wr1") or lr.get("wr2") or lr.get("te1") or lr.get("lt") or (lr.get("ol_out") or 0) >= 1:
+                say.append(f"{r.Player}: {t} starters out: {txt}; {eff}")
         if g and not played:
             w = wxt.get(t)
             sh = weather.share(r.Pos, w)

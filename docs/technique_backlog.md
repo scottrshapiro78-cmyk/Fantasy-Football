@@ -58,7 +58,7 @@ Note (Nov 18): for Burbs playoff odds use scripts/playoff_sim.py. It holds the r
 6. Snap share and routes run as an earlier role signal than expected points
 7. Opponent pass/run funnel (defense strong one way, weak the other) rather than one number per position
 8. Team pace and pass rate over expected as a matchup input
-9. Offensive line injuries on RB output
+9. Offensive line injuries on RB output (tested Dec 6 2026 with teammates out: RB -5.5% when 2+ OL starters sit; in Wk Proj as a rule 5 exception)
 10. Betting player props as a second opinion on the weekly number (needs a source the network allows)
 11. Correlation between teammates in the playoff sim (QB and his WR rise and fall together)
 
@@ -255,3 +255,32 @@ exception). Weather Adj (the weather part of Wk Proj) + Weather (forecast, sourc
 preflight WEATHER line. Re-test in the January rerun with forecasts saved during the season.
 Live sources: ESPN game summary (AccuWeather: temp, gusts, chance of precipitation, conditions; no sustained wind),
 Open-Meteo (sustained wind; blocked in the current cloud environment), manual entries data/input/weather_manual_2026.csv.
+
+## Dec 6 2026: teammates out - lead RB, top WRs, top TE, starting OL / LT (scripts/study_teammate_out.py) - IN Wk Proj (Scott's rule 5 exception, Dec 6)
+Asked by Scott for Jacksonville week 13 ("their starting rb is out, parker washington is out and i think they lost their
+starting left tackle. Can the model look at all that going into rankings"). Pre-registered in the script docstring.
+2006-2025 weeks 5-17 (OL and LT 2013-2025: snap counts / depth charts), Burbs scoring, 43,351 player-weeks (QB/RB/WR/TE,
+3+ games, 6+ PPG so far). Same baseline as the weather study (PPG so far + matchup + Vegas, QBs on QB_CAL, fitted constant),
+so effects are BEYOND the betting line, which already moves for big absences. Starters decided from earlier games, fresh
+absences only (2+ of the team's last 3 games). Combinations the model already covers (backup at the same position,
+other WRs when the WR1 sits) were left out. Full output: docs/results/teammate_out_study_2026-12-06.txt.
+Full-sample effects (share of projection, +/- se):
+| Target | RB1 out | WR1 out | WR2 out | TE1 out | 1 OL out | 2+ OL out | LT out |
+|---|---|---|---|---|---|---|---|
+| QB | +2.0 +/-1.9 | -2.6 +/-2.5 | +0.8 +/-2.1 | +2.1 +/-2.2 | +5.9 +/-1.4 | +2.7 +/-2.7 | -4.0 +/-2.5 |
+| RB | (fill-in) | -1.6 +/-2.3 | +2.6 +/-2.0 | +0.4 +/-2.1 | -3.5 +/-1.4 | -8.1 +/-2.6 | +5.4 +/-2.5 |
+| WR | -1.7 +/-1.5 | (WR bump) | +7.9 +/-1.9 | +3.6 +/-1.7 | +0.5 +/-1.1 | -5.4 +/-2.2 | -4.6 +/-2.0 |
+| TE | +2.0 +/-2.8 | +7.2 +/-3.4 | -3.2 +/-3.0 | (fill-in) | +6.1 +/-2.0 | +3.2 +/-4.0 | -7.8 +/-3.7 |
+Leave-one-season-out, production rule (terms with |t| >= 2), mean miss: QB -0.11% all / -0.09% affected games (12/20 seasons
+better), RB +0.03% / -0.21%, WR -0.04% / -0.07%, TE +0.03% / +0.58% (worse). 2018-2025: QB -0.13%, RB -0.15%, WR -0.19%,
+TE +0.21%. 2025 held out: QB -0.33%, RB -0.56%, WR -0.43%, TE +0.25%.
+POST HOC (added after seeing the above, so weaker evidence): keep only |t| >= 2 terms with the expected sign (a lineman out
+never helps). QB: nothing survives. RB: 2+ OL out -5.5%. WR: WR2 out +7.9%, TE1 out +3.6%, 2+ OL out -5.7%, LT out -4.3%.
+TE: WR1 out +7.9% (the model already gives the TE1 +0.9). These are the numbers shown in Lineup Out Adj (lineup.EFFECT).
+Verdict: missing pass catchers and linemen do NOT lower QB scoring beyond what the betting line already prices; the
+"1 OL out" QB +5.9% and RB "LT out" +5.4% have the wrong sign and are treated as noise. Effects on WRs are real-looking but
+cut the miss by under 0.3%: under rule 5. Scott chose on Dec 6 2026 to add it to Wk Proj anyway (lineup.LINEUP_IN_PROJ = True,
+approved exception, like weather). The weekly file shows Lineup Out (who is out,
+with the left tackle named from depth charts) and Lineup Out Adj, and the preflight prints a LINEUP line with live
+statuses (NFL report via nflverse + Sleeper). Re-test in the January rerun. Not tested: Questionable linemen, interior
+OL vs tackles separately, pass-blocking quality of the backup, the opposing pass rush.
