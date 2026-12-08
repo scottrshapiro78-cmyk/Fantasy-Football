@@ -1,417 +1,423 @@
-pos,player,team,proj,status,play,base,sofar,last3,match,vegas,mate,news,expert_adj,consensus,player_id
-RB,Jahmyr Gibbs,DET,27.2,"",100,26.5,29.9,40.1,0.27,0.4,0.0,"",0.0,,00-0039139
-WR,Jaxon Smith-Njigba,SEA,24.9,"",100,25.0,26.4,23.3,-0.11,0.0,0.0,"",0.0,,00-0038543
-RB,Emmett Johnson,KC,21.1,"",100,12.9,12.7,26.3,-0.08,-0.03,8.25,"",0.0,,00-0041013
-RB,Bijan Robinson,ATL,20.9,"",100,21.0,20.4,23.6,0.02,-0.16,0.0,"",0.0,,00-0038542
-RB,Chuba Hubbard,CAR,20.7,"",100,20.2,22.8,34.7,0.23,0.24,0.0,"",0.0,,00-0036555
-RB,Christian McCaffrey,SF,19.4,"",100,19.7,22.4,26.5,-0.22,-0.07,0.0,"",0.0,,00-0033280
-WR,Amon-Ra St. Brown,DET,18.7,"",100,18.3,20.0,20.7,0.38,0.0,0.0,"",0.0,,00-0036963
-WR,Ja'Marr Chase,CIN,18.6,"",100,18.7,18.6,14.9,-0.14,-0.0,0.0,"",0.0,,00-0036900
-WR,DeVonta Smith,PHI,18.3,Sleeper: Questionable,100,18.3,20.2,24.2,0.02,0.0,0.0,Sleeper: Questionable,0.0,,00-0036912
-RB,Bucky Irving,TB,18.2,"",100,18.3,18.9,25.7,-0.14,-0.04,0.0,"",0.0,,00-0039361
-RB,James Cook,BUF,17.9,"",100,18.0,18.8,19.5,0.11,-0.19,0.0,"",0.0,,00-0037248
-RB,Jonah Coleman,DEN,17.4,"",100,17.3,16.1,23.0,0.04,0.01,0.0,"",0.0,,00-0041496
-WR,Nico Collins,HOU,16.5,"",100,16.6,16.3,18.5,-0.04,0.0,0.0,"",0.0,,00-0036554
-WR,Tee Higgins,CIN,16.3,Questionable,100,16.4,18.4,14.7,-0.14,-0.0,0.0,"Questionable, est. return Dec 6 (Coach Zac Taylor noted Monday that Higgins (hamstring) isn't expected to practice Wednesday, Jay Morrison of SI.com reports. (ESPN))",0.0,,00-0036410
-RB,Jonathan Taylor,IND,16.3,"",100,16.5,17.1,17.3,-0.11,-0.08,0.0,"",0.0,,00-0036223
-RB,Derrick Henry,BAL,16.3,"",100,16.6,15.8,15.9,-0.23,-0.04,0.0,"",0.0,,00-0032764
-WR,Christian Watson,GB,16.1,Questionable,100,16.2,18.2,17.8,-0.11,-0.0,-0.0,"Questionable, est. return Dec 6 (Packers head coach Matt LaFleur said Monday that Watson remains in the concussion protocol but already has passed some of the testing since exiting We (ESPN))",0.0,,00-0038124
-QB,Joe Burrow,CIN,25.8,Questionable,100,26.6,30.7,28.7,-0.73,-0.0,0.0,"Questionable, est. return Dec 6 (Coach Zac Taylor said Monday that Burrow (ankle) will probably be ""pretty sore"" following Sunday's 19-9 win over the Saints, and when asked if there's (ESPN))",0.0,,00-0036442
-WR,Zay Flowers,BAL,16.0,"",100,16.2,16.1,16.6,-0.18,-0.0,0.0,"",0.0,,00-0039064
-WR,Chris Olave,NO,16.0,"",100,16.0,17.0,15.0,0.03,-0.0,0.0,"",0.0,,00-0037239
-RB,D'Andre Swift,CHI,15.9,"",100,15.5,17.7,14.7,0.01,0.33,0.0,"",0.0,,00-0036275
-WR,Justin Jefferson,MIN,15.4,"",100,15.2,14.1,15.2,0.22,0.0,0.0,"",0.0,,00-0036322
-WR,Parker Washington,JAX,15.4,Questionable,100,15.5,15.6,20.2,-0.15,-0.0,0.0,"Questionable, est. return Dec 6 (questionable (ESPN))",0.0,,00-0038606
-TE,George Kittle,SF,13.4,"",100,13.9,14.5,15.1,-0.46,-0.07,0.0,"",0.0,,00-0033288
-RB,Josh Jacobs,GB,15.1,Questionable,100,15.2,14.6,14.6,0.01,-0.11,0.0,"Questionable, est. return Dec 6 (questionable (ESPN))",0.0,,00-0035700
-RB,Ashton Jeanty,LV,14.8,"",100,14.4,16.0,17.4,0.24,0.18,0.0,"",0.0,,00-0040122
-WR,Malik Nabers,NYG,14.4,"",100,14.8,15.2,12.5,-0.4,-0.0,0.0,"",0.0,,00-0039337
-WR,Drake London,ATL,14.3,"",100,14.4,14.1,15.2,-0.09,-0.0,0.0,"",0.0,,00-0037238
-RB,Tony Pollard,TEN,14.3,"",100,14.2,15.1,16.4,-0.07,0.21,0.0,"",0.0,,00-0035261
-QB,Brock Purdy,SF,24.0,Questionable,100,24.7,27.6,32.0,-0.68,-0.0,0.0,"Questionable, est. return Dec 6 (Head coach Kyle Shanahan said Purdy (ankle) ""had a good weekend"" with his rehab, and the team will see how he's feeling Wednesday before determining i (ESPN))",0.0,,00-0037834
-WR,Tetairoa McMillan,CAR,14.1,"",100,14.1,14.9,13.1,-0.02,0.0,0.0,"",0.0,,00-0040124
-QB,Josh Allen,BUF,23.9,"",100,25.0,25.2,15.7,-1.08,-0.0,0.0,"",0.0,,00-0034857
-TE,Travis Kelce,KC,12.3,"",100,12.1,12.8,13.8,0.29,-0.03,0.0,"",0.0,,00-0030506
-WR,Matthew Golden,GB,14.0,"",100,14.1,16.4,16.4,-0.11,-0.0,0.0,"",0.0,,00-0040667
-WR,Jameson Williams,DET,13.8,"",100,13.5,13.5,14.1,0.38,0.0,0.0,"",0.0,,00-0037240
-TE,Harold Fannin Jr.,CLE,12.1,"",100,11.9,11.8,13.1,0.02,0.18,0.0,"",0.0,,00-0040663
-WR,Mike Evans,SF,13.6,"",100,13.7,14.7,13.7,-0.02,-0.0,0.0,"",0.0,,00-0031408
-RB,Chase Brown,CIN,13.5,"",100,14.0,12.9,13.6,-0.35,-0.06,0.0,"",0.0,,00-0038597
-QB,Jared Goff,DET,23.2,"",100,22.4,22.8,23.9,0.84,0.0,0.0,"",0.0,,00-0033106
-TE,Isaiah Likely,NYG,11.7,"",100,12.4,15.0,12.1,-0.5,-0.22,0.0,"",0.0,,00-0037838
-WR,Stefon Diggs,WAS,13.3,"",100,13.3,13.3,14.1,0.08,0.0,0.0,"",0.0,,00-0031588
-RB,Bhayshul Tuten,JAX,13.4,Questionable,100,13.3,15.6,12.5,0.07,-0.02,0.0,"Questionable, est. return Dec 6 (questionable (ESPN))",0.0,,00-0040719
-RB,Omarion Hampton,LAC,13.3,"",100,13.2,10.5,15.9,0.18,-0.02,0.0,"",0.0,,00-0040666
-RB,Cam Skattebo,NYG,13.3,Questionable,100,13.8,12.3,13.4,-0.27,-0.22,0.0,"Questionable, est. return Dec 6 (Skattebo said he tweaked his right calf during Sunday's 34-30 win at Indianapolis, Ryan Dunleavy of the New York Post reports. (ESPN))",0.0,,00-0040715
-WR,Garrett Wilson,NYJ,13.1,"",100,13.3,13.4,11.3,-0.16,-0.0,0.0,"",0.0,,00-0037740
-RB,Blake Corum,LA,13.1,"",100,13.5,13.1,20.4,-0.14,-0.27,0.0,"",0.0,,00-0039738
-QB,Patrick Mahomes,KC,22.8,"",100,22.5,23.4,27.8,0.26,-0.0,0.0,"",0.0,,00-0033873
-DEF,Minnesota Vikings,MIN,9.5,"",100,8.2,10.8,11.7,0.35,1.03,0.0,"",0.0,,MIN
-QB,C.J. Stroud,HOU,22.7,"",100,22.3,25.6,27.8,0.41,0.0,0.0,"",0.0,,00-0039163
-TE,Sam LaPorta,DET,11.1,"",100,10.8,10.8,8.7,-0.05,0.4,0.0,"",0.0,,00-0039065
-WR,Deebo Samuel Sr.,SF,12.8,Questionable,100,12.8,13.9,16.8,-0.02,-0.0,0.0,"Questionable, est. return Dec 6 (Coach Kyle Shanahan noted Monday that Samuel, who is dealing with a shoulder issue, will be evaluated as the coming week goes on, Nick Wagoner of ESPN (ESPN))",0.0,,00-0035719
-RB,Breece Hall,NYJ,12.9,"",100,13.1,12.9,12.0,-0.2,-0.08,0.0,"",0.0,,00-0038120
-WR,Carnell Tate,TEN,12.6,"",100,12.5,12.6,15.3,0.14,0.0,0.0,"",0.0,,00-0041438
-RB,Kyren Williams,LA,12.7,Questionable,100,13.1,16.4,10.3,-0.14,-0.27,0.0,"Questionable, est. return Dec 3 (Head coach Sean McVay said that Williams (toe) will be listed as a limited participant in Tuesday's practice, but is expected to play Thursday against (ESPN))",0.0,,00-0037840
-WR,Luther Burden III,CHI,12.5,"",100,12.7,13.4,10.5,-0.16,0.0,0.0,"",0.0,,00-0040735
-WR,Rashee Rice,KC,12.4,"",100,12.3,11.8,9.5,0.11,-0.0,0.0,"",0.0,,00-0039067
-DEF,Chicago Bears,CHI,8.9,"",100,6.2,7.6,9.3,0.85,1.84,0.0,"",0.0,,CHI
-TE,T.J. Hockenson,MIN,10.7,"",100,11.1,11.6,12.4,-0.49,0.04,0.0,"",0.0,,00-0035229
-RB,Kyle Monangai,CHI,12.4,"",100,12.1,12.8,15.2,0.01,0.33,0.0,"",0.0,,00-0040236
-RB,Quinshon Judkins,CLE,12.2,"",100,11.7,11.7,10.1,0.34,0.18,0.0,"",0.0,,00-0040784
-WR,DJ Moore,BUF,12.0,"",100,11.8,11.7,15.3,0.2,-0.0,0.0,"",0.0,,00-0034827
-WR,Emeka Egbuka,TB,12.0,"",100,12.1,11.4,10.4,-0.04,-0.0,0.0,"",0.0,,00-0040129
-WR,Rome Odunze,CHI,12.0,"",100,12.1,11.3,17.1,-0.16,0.0,0.0,"",0.0,,00-0039919
-QB,Caleb Williams,CHI,21.7,Questionable,100,22.2,22.5,23.1,-0.42,0.0,0.0,"Questionable, est. return Dec 6 (Williams said after Thursday's 39-35 win in Detroit that he's ""fine"" and likely just has ""a bruise on his abdomen,"" Jason Lieser of the Chicago Sun-Ti (ESPN))",0.0,,00-0039918
-DEF,Las Vegas Raiders,LV,8.4,"",100,5.8,5.1,4.7,1.45,1.21,0.0,"",0.0,,LV
-WR,Denzel Boston,CLE,11.8,Questionable,100,11.5,10.5,9.4,0.24,0.0,0.0,"Questionable, est. return Dec 6 (questionable (ESPN))",0.0,,00-0041037
-DEF,Cleveland Browns,CLE,8.3,"",100,6.5,6.0,6.3,1.28,0.49,0.0,"",0.0,,CLE
-DEF,Philadelphia Eagles,PHI,8.2,"",100,6.4,3.8,8.0,1.36,0.46,0.0,"",0.0,,PHI
-WR,KC Concepcion,CLE,11.7,"",100,11.4,10.1,13.9,0.24,0.0,0.0,"",0.0,,00-0041547
-RB,Travis Etienne,NO,11.7,"",100,11.5,9.5,8.6,0.31,-0.16,0.0,"",0.0,,00-0036973
-DEF,Seattle Seahawks,SEA,8.1,"",100,7.5,7.4,8.0,0.21,0.45,0.0,"",0.0,,SEA
-K,Ka'imi Fairbairn,HOU,10.5,"",100,10.4,11.3,10.3,0.0,0.11,0.0,"",0.0,,00-0032726
-QB,Trevor Lawrence,JAX,21.3,"",100,22.3,23.1,22.3,-0.96,-0.0,0.0,"",0.0,,00-0036971
-RB,Jaylen Warren,PIT,11.5,"",100,12.0,14.6,6.5,-0.29,-0.19,0.0,"",0.0,,00-0037228
-DEF,Denver Broncos,DEN,8.0,"",100,7.8,7.5,8.3,0.14,-0.01,0.0,"",0.0,,DEN
-DEF,Carolina Panthers,CAR,7.9,"",100,6.1,5.9,8.7,0.85,0.93,0.0,"",0.0,,CAR
-TE,Michael Mayer,LV,9.6,"",100,7.8,8.8,7.8,-0.05,0.18,1.73,"",0.0,,00-0039066
-QB,Jordan Love,GB,21.1,"",100,22.0,23.2,22.9,-0.92,-0.0,0.0,"",0.0,,00-0036264
-WR,Ladd McConkey,LAC,11.2,"",100,10.9,9.8,13.0,0.33,-0.0,0.0,"",0.0,,00-0039915
-WR,Jalen Coker,CAR,11.2,"",100,11.2,12.3,12.4,-0.02,0.0,0.0,"",0.0,,00-0039491
-RB,Rhamondre Stevenson,NE,11.2,"",100,11.9,14.3,19.4,-0.3,-0.41,0.0,"",0.0,,00-0036875
-K,Jake Bates,DET,10.0,"",100,9.3,9.5,8.0,0.0,0.7,0.0,"",0.0,,00-0039172
-K,Cam Little,JAX,9.9,"",100,10.0,11.5,15.7,0.0,-0.03,0.0,"",0.0,,00-0039409
-TE,Tyler Warren,IND,9.2,"",100,9.5,10.2,6.0,-0.21,-0.08,0.0,"",0.0,,00-0040128
-K,Spencer Shrader,IND,9.8,"",100,9.9,10.9,8.3,0.0,-0.13,0.0,"",0.0,,00-0039576
-RB,Aaron Jones,MIN,10.9,"",100,10.8,11.0,12.6,0.04,0.04,0.0,"",0.0,,00-0033293
-DEF,Atlanta Falcons,ATL,7.4,"",100,5.5,3.5,0.0,0.98,0.88,0.0,"",0.0,,ATL
-WR,Jakobi Meyers,JAX,10.8,"",100,11.0,9.7,10.3,-0.15,-0.0,0.0,"",0.0,,00-0034960
-K,Will Reichard,MIN,9.7,"",100,9.6,10.2,7.0,0.0,0.07,0.0,"",0.0,,00-0039404
-DEF,Jacksonville Jaguars,JAX,7.2,"",100,6.8,7.5,3.3,-0.12,0.5,0.0,"",0.0,,JAX
-K,Matt Gay,LV,9.6,"",100,9.3,9.8,9.0,0.0,0.32,0.0,"",0.0,,00-0035269
-QB,Matthew Stafford,LA,20.4,"",100,20.3,19.6,15.2,0.09,-0.0,0.0,"",0.0,,00-0026498
-TE,Darren Waller,CAR,8.9,"",100,8.7,8.3,4.7,-0.06,0.24,0.0,"",0.0,,00-0031610
-K,Cairo Santos,CHI,9.5,"",100,8.9,9.0,8.3,0.0,0.57,0.0,"",0.0,,00-0031203
-QB,Sam Darnold,SEA,20.3,"",100,19.5,20.3,20.2,0.85,0.0,0.0,"",0.0,,00-0034869
-TE,Tyler Higbee,LA,8.8,Questionable,100,8.3,7.2,5.1,-0.16,-0.27,0.9,"Questionable, est. return Dec 3 (Head coach Sean McVay said that Higbee (chest) will remain a limited participant in practice Tuesday but is expected to play Thursday versus the Chief (ESPN))",0.0,,00-0033110
-K,Tyler Bass,BUF,9.4,"",100,9.7,11.5,12.0,0.0,-0.33,0.0,"",0.0,,00-0036162
-DEF,Baltimore Ravens,BAL,6.9,"",100,6.0,4.2,6.3,0.55,0.35,0.0,"",0.0,,BAL
-K,Jason Sanders,NYJ,9.2,"",100,9.4,10.5,12.3,0.0,-0.14,0.0,"",0.0,,00-0034794
-K,Chase McLaughlin,TB,9.2,"",100,9.3,9.5,5.0,0.0,-0.06,0.0,"",0.0,,00-0035358
-K,Chris Boswell,PIT,9.2,"",100,9.6,10.0,9.3,0.0,-0.34,0.0,"",0.0,,00-0031136
-TE,Mike Gesicki,CIN,8.6,"",100,8.5,9.7,5.6,0.11,-0.06,0.0,"",0.0,,00-0034829
-QB,Bryce Young,CAR,20.1,"",100,20.0,21.6,17.7,0.08,0.0,0.0,"",0.0,,00-0039150
-RB,Saquon Barkley,PHI,10.3,Questionable,100,9.8,8.1,7.5,0.25,0.21,0.0,"Questionable, est. return Dec 6 (Barkley suffered a stinger during Thursday's game in Dallas. (ESPN))",0.0,,00-0034844
-WR,Caleb Douglas,MIA,10.3,"",100,10.4,10.4,7.7,-0.1,-0.0,0.0,"",0.0,,00-0041523
-TE,Dalton Schultz,HOU,8.6,"",100,7.8,8.5,7.3,0.71,0.06,0.0,"",0.0,,00-0034383
-K,Drew Stevens,WAS,9.2,"",100,9.2,10.0,12.7,0.0,0.02,0.0,"",0.0,,00-0041182
-DEF,Buffalo Bills,BUF,6.8,"",100,6.5,6.8,8.3,0.28,0.04,0.0,"",0.0,,BUF
-WR,Konata Mumpfield,LA,10.3,"",100,5.3,5.5,8.7,-0.04,-0.0,5.04,"",0.0,,00-0040590
-DEF,Detroit Lions,DET,6.8,"",100,6.0,5.8,6.3,0.01,0.75,0.0,"",0.0,,DET
-RB,David Montgomery,HOU,10.2,"",100,10.1,9.7,7.8,0.0,0.06,0.0,"",0.0,,00-0035685
-DEF,Tampa Bay Buccaneers,TB,6.7,"",100,6.6,7.5,3.7,0.11,-0.0,0.0,"",0.0,,TB
-RB,Jacory Croskey-Merritt,WAS,10.1,"",100,10.2,10.9,15.2,-0.07,0.01,0.0,"",0.0,,00-0040242
-K,Joey Slye,TEN,9.0,"",100,8.6,8.5,13.0,0.0,0.36,0.0,"",0.0,,00-0035192
-K,Andre Szmyt,CLE,9.0,"",100,8.7,9.1,10.3,0.0,0.31,0.0,"",0.0,,00-0038428
-K,Charlie Smyth,NO,9.0,"",100,9.3,8.2,7.0,0.0,-0.28,0.0,"",0.0,,00-0039229
-K,Jason Myers,SEA,9.0,"",100,8.9,7.8,5.0,0.0,0.04,0.0,"",0.0,,00-0031492
-K,Evan McPherson,CIN,9.0,"",100,9.1,9.5,9.0,0.0,-0.11,0.0,"",0.0,,00-0036854
-K,Ryan Fitzgerald,CAR,8.9,"",100,8.5,8.5,9.7,0.0,0.42,0.0,"",0.0,,00-0040279
-WR,Khalil Shakir,BUF,9.9,"",100,9.7,9.6,9.7,0.2,-0.0,0.0,"",0.0,,00-0037261
-K,Cameron Dicker,LAC,8.8,"",100,8.8,7.7,7.7,0.0,-0.04,0.0,"",0.0,,00-0037224
-QB,Bo Nix,DEN,19.7,"",100,18.8,15.9,12.9,0.82,0.0,0.0,"",0.0,,00-0039732
-TE,Tucker Kraft,GB,8.2,"",100,8.6,8.8,2.7,-0.36,-0.11,0.0,"",0.0,,00-0038996
-QB,Jayden Daniels,WAS,19.6,"",100,20.0,20.3,18.0,-0.36,0.0,0.0,"",0.0,,00-0039910
-TE,Dallas Goedert,PHI,8.1,Questionable,100,8.0,9.0,5.6,-0.04,0.21,0.0,"Questionable, est. return Dec 6 (Goedert (shoulder) had his right arm in a sling following Thursday's 39-38 victory over the Cowboys, Jimmy Kempski of PhillyVoice.com reports. (ESPN))",0.0,,00-0034351
-TE,Chig Okonkwo,WAS,8.1,"",100,8.3,7.6,7.9,-0.16,0.01,0.0,"",0.0,,00-0037809
-K,Dominic Zvada,NYG,8.7,"",100,9.1,9.8,9.7,0.0,-0.39,0.0,"",0.0,,00-0041145
-WR,Devaughn Vele,NO,9.7,"",100,9.7,10.8,9.9,0.03,-0.0,0.0,"",0.0,,00-0039424
-TE,Kyle Pitts,ATL,8.0,"",100,7.9,7.5,5.7,0.25,-0.16,0.0,"",0.0,,00-0036970
-K,Brandon McManus,LA,8.6,"",100,9.1,9.4,12.0,0.0,-0.47,0.0,"",0.0,,00-0029822
-K,Wil Lutz,DEN,8.6,"",100,8.6,7.8,7.0,0.0,0.02,0.0,"",0.0,,00-0032569
-K,Harrison Butker,KC,8.6,"",100,8.6,7.9,7.0,0.0,-0.05,0.0,"",0.0,,00-0033303
-TE,Brenton Strange,JAX,7.9,Questionable,100,8.1,8.7,8.1,-0.16,-0.02,0.0,"Questionable, est. return Dec 6 (Strange (concussion) has been ruled out for the rest of Sunday's game against the Titans. (ESPN))",0.0,,00-0038935
-DEF,New England Patriots,NE,6.1,"",100,6.0,5.5,4.3,0.25,-0.15,0.0,"",0.0,,NE
-RB,Ollie Gordon II,MIA,9.6,Sleeper: Questionable,100,9.6,12.2,14.2,0.09,-0.15,0.0,Sleeper: Questionable,0.0,,00-0040198
-TE,Dalton Kincaid,BUF,7.8,"",100,8.3,9.6,5.6,-0.28,-0.19,0.0,"",0.0,,00-0038933
-K,Jake Elliott,PHI,8.4,"",100,8.1,6.8,11.3,0.0,0.37,0.0,"",0.0,,00-0033787
-DEF,New York Giants,NYG,6.0,"",100,5.9,6.3,6.7,0.48,-0.33,0.0,"",0.0,,NYG
-RB,Woody Marks,HOU,9.5,"",100,9.4,8.7,8.2,0.0,0.06,0.0,"",0.0,,00-0040583
-WR,Jordyn Tyson,NO,9.4,"",100,9.4,8.2,9.3,0.03,-0.0,0.0,"",0.0,,00-0041029
-DEF,Houston Texans,HOU,5.9,"",100,6.9,6.6,7.7,-0.35,-0.62,0.0,"",0.0,,HOU
-WR,Tre Tucker,LV,9.4,"",100,9.3,10.1,4.1,0.14,0.0,0.0,"",0.0,,00-0038563
-DEF,San Francisco 49ers,SF,5.9,"",100,6.2,7.5,10.0,-0.35,0.11,0.0,"",0.0,,SF
-K,Trey Smack,GB,8.2,"",100,8.4,7.9,10.3,0.0,-0.19,0.0,"",0.0,,00-0040899
-DEF,Los Angeles Chargers,LAC,5.8,"",100,6.0,3.6,2.7,-0.14,0.02,0.0,"",0.0,,LAC
-K,Jake Moody,ATL,8.2,"",100,8.5,5.0,5.0,0.0,-0.28,0.0,"",0.0,,00-0038562
-DEF,New Orleans Saints,NO,5.8,"",100,5.9,4.5,4.3,0.08,-0.26,0.0,"",0.0,,NO
-QB,Fernando Mendoza,LV,19.0,"",100,18.6,19.3,19.3,0.33,0.0,0.0,"",0.0,,00-0041562
-DEF,Indianapolis Colts,IND,5.6,"",100,5.2,3.5,4.3,0.25,0.13,0.0,"",0.0,,IND
-K,Eddy Pineiro,SF,8.0,"",100,8.1,6.6,7.0,0.0,-0.11,0.0,"",0.0,,00-0034173
-K,Riley Patterson,BAL,8.0,"",100,8.1,6.6,8.7,0.0,-0.07,0.0,"",0.0,,00-0036816
-TE,Mark Andrews,BAL,7.3,"",100,7.4,6.9,7.9,-0.04,-0.04,0.0,"",0.0,,00-0034753
-TE,AJ Barner,SEA,7.3,"",100,7.4,6.7,8.5,-0.05,0.02,0.0,"",0.0,,00-0039793
-QB,Justin Herbert,LAC,18.8,Questionable,100,18.1,14.6,18.7,0.75,-0.0,0.0,"Questionable, est. return Dec 6 (Coach Jim Harbaugh said that Herbert (concussion) remains in concussion protocol as of Monday, Alex Insdorf of Bolt Beat reports. (ESPN))",0.0,,00-0036355
-K,Daniel Carlson,MIA,7.9,"",100,8.2,7.3,7.7,0.0,-0.26,0.0,"",0.0,,00-0034161
-WR,DK Metcalf,PIT,9.0,"",100,8.9,9.7,9.7,0.06,-0.0,0.0,"",0.0,,00-0035640
-RB,Zach Charbonnet,SEA,9.0,Sleeper: Questionable,100,8.9,8.7,9.7,0.02,0.02,0.0,Sleeper: Questionable,0.0,,00-0039165
-QB,Baker Mayfield,TB,18.7,"",100,18.7,14.5,17.2,0.0,-0.0,0.0,"",0.0,,00-0034855
-TE,Juwan Johnson,NO,7.2,Questionable,100,7.2,8.4,5.4,0.17,-0.16,0.0,"Questionable, est. return Dec 6 (questionable (ESPN))",0.0,,00-0036040
-TE,Pat Freiermuth,PIT,7.1,"",100,7.5,9.1,7.2,-0.18,-0.19,0.0,"",0.0,,00-0036894
-QB,Cam Ward,TEN,18.6,"",100,17.1,17.7,25.6,1.52,0.0,0.0,"",0.0,,00-0040676
-RB,Alvin Kamara,NO,8.9,"",100,8.7,10.0,8.6,0.31,-0.16,0.0,"",0.0,,00-0033906
-RB,Jadarian Price,SEA,8.8,"",100,8.7,6.8,9.2,0.02,0.02,0.0,"",0.0,,00-0041512
-WR,Jaylen Waddle,DEN,8.7,"",100,8.9,9.2,7.5,-0.16,0.0,0.0,"",0.0,,00-0036613
-DEF,New York Jets,NYJ,5.3,"",100,5.8,5.3,7.7,-0.55,0.04,0.0,"",0.0,,NYJ
-DEF,Green Bay Packers,GB,5.3,"",100,6.4,6.8,6.3,-0.65,-0.52,0.0,"",0.0,,GB
-RB,Kenny Gainwell,TB,8.7,Questionable,100,8.9,7.3,8.9,-0.14,-0.04,0.0,"Questionable, est. return Dec 6 (Gainwell is dealing with a shoulder injury and is questionable to return to Monday's matchup against Carolina. (ESPN))",0.0,,00-0036919
-RB,Dylan Sampson,CLE,8.7,"",100,8.2,7.5,7.2,0.34,0.18,0.0,"",0.0,,00-0040162
-TE,Cade Otton,TB,6.9,"",100,6.9,5.7,6.4,0.09,-0.04,0.0,"",0.0,,00-0038129
-DEF,Washington Commanders,WAS,5.1,"",100,6.2,6.3,7.7,-0.85,-0.2,0.0,"",0.0,,WAS
-WR,Keenan Allen,SF,8.6,"",100,8.6,9.3,7.1,-0.02,-0.0,0.0,"",0.0,,00-0030279
-WR,Jerry Jeudy,CLE,8.5,"",100,8.3,6.6,11.0,0.24,0.0,0.0,"",0.0,,00-0036407
-QB,Kirk Cousins,MIN,18.3,"",100,19.0,21.8,13.7,-0.66,0.0,0.0,"",0.0,,00-0029604
-RB,Justice Hill,BAL,8.5,"",100,8.8,8.5,13.6,-0.23,-0.04,0.0,"",0.0,,00-0034975
-TE,Greg Dulcich,MIA,6.7,"",100,6.8,7.4,7.0,0.04,-0.15,0.0,"",0.0,,00-0037252
-TE,Mason Taylor,NYJ,6.7,"",100,6.6,7.2,6.2,0.2,-0.08,0.0,"",0.0,,00-0040736
-WR,Pat Bryant,DEN,8.4,"",100,8.6,8.8,10.0,-0.16,0.0,0.0,"",0.0,,00-0040134
-K,Andy Borregales,NE,7.3,"",100,8.0,6.1,4.0,0.0,-0.71,0.0,"",0.0,,00-0040200
-WR,Jordan Addison,MIN,8.4,Questionable,100,8.2,7.7,6.9,0.22,0.0,0.0,"Questionable, est. return Dec 6 (questionable (ESPN))",0.0,,00-0038994
-TE,Sam Roush,CHI,6.7,"",100,4.2,2.7,5.1,0.1,0.33,2.06,"",0.0,,00-0041558
-WR,Josh Downs,KC,8.4,"",100,8.3,8.5,9.2,0.11,-0.0,0.0,"",0.0,,00-0038997
-WR,Tutu Atwell,LA,8.3,"",100,3.9,3.5,5.0,-0.04,-0.0,4.47,"",0.0,,00-0036849
-WR,Makai Lemon,PHI,8.3,"",100,8.3,8.3,9.8,0.02,0.0,0.0,"",0.0,,00-0040867
-TE,David Njoku,LAC,6.6,"",100,6.3,4.2,2.0,0.31,-0.02,0.0,"",0.0,,00-0033885
-WR,Malachi Fields,NYG,8.3,"",100,8.7,8.3,12.6,-0.4,-0.0,0.0,"",0.0,,00-0041042
-TE,Tommy Tremble,CAR,6.6,"",100,6.4,6.4,4.4,-0.06,0.24,0.0,"",0.0,,00-0037005
-TE,Hunter Henry,NE,6.5,"",100,7.0,8.5,6.5,-0.11,-0.41,0.0,"",0.0,,00-0033090
-DEF,Los Angeles Rams,LA,4.7,"",100,7.0,6.8,13.0,-1.42,-0.92,0.0,"",0.0,,LA
-DEF,Pittsburgh Steelers,PIT,4.7,"",100,7.1,9.0,8.0,-1.39,-1.07,0.0,"",0.0,,PIT
-WR,Germie Bernard,PIT,8.1,"",100,8.1,8.5,5.9,0.06,-0.0,0.0,"",0.0,,00-0041489
-TE,Marlin Klein,HOU,6.3,"",100,5.5,6.3,6.3,0.71,0.06,0.0,"",0.0,,00-0041472
-DEF,Miami Dolphins,MIA,4.5,"",100,5.4,4.1,7.3,0.18,-1.09,0.0,"",0.0,,MIA
-WR,Adonai Mitchell,NYJ,7.9,"",100,8.1,9.7,9.8,-0.16,-0.0,0.0,"",0.0,,00-0039890
-DEF,Cincinnati Bengals,CIN,4.4,"",100,6.3,6.5,5.0,-1.25,-0.59,0.0,"",0.0,,CIN
-K,Joshua Karty,LA,6.8,"",100,7.3,0.0,0.0,0.0,-0.47,0.0,"",0.0,,00-0039750
-RB,Braelon Allen,NYJ,7.9,"",100,8.2,10.7,7.8,-0.2,-0.08,0.0,"",0.0,,00-0039794
-TE,Evan Engram,DEN,6.1,"",100,6.0,4.8,6.9,0.1,0.01,0.0,"",0.0,,00-0033881
-TE,Gunnar Helm,TEN,6.1,"",100,5.4,5.2,5.1,0.57,0.21,0.0,"",0.0,,00-0040584
-WR,Mack Hollins,NE,7.8,Questionable,100,8.1,10.1,11.5,-0.3,-0.0,0.0,"Questionable, est. return Dec 6 (Hollins sustained an ankle injury during Sunday's 35-10 win at the Chargers. (ESPN))",0.0,,00-0033555
-TE,Foster Moreau,HOU,6.0,"",100,5.2,5.4,6.4,0.71,0.06,0.0,"",0.0,,00-0034981
-QB,Geno Smith,NYJ,17.5,"",100,16.9,17.0,15.6,0.6,-0.0,0.0,"",0.0,,00-0030565
-WR,Cooper Kupp,SEA,7.5,"",100,7.6,7.5,10.1,-0.11,0.0,-0.0,"",0.0,,00-0033908
-WR,Tre Harris,LAC,7.5,"",100,7.1,7.7,10.0,0.33,-0.0,0.0,"",0.0,,00-0040727
-WR,DeMario Douglas,NE,7.4,"",100,7.7,9.3,6.9,-0.3,-0.0,0.0,"",0.0,,00-0038621
-WR,Kayshon Boutte,HOU,7.4,Questionable,100,7.4,7.5,13.5,-0.04,0.0,0.0,"Questionable, est. return Dec 6 (questionable (ESPN))",0.0,,00-0038608
-DEF,Kansas City Chiefs,KC,3.9,"",100,6.1,7.4,9.3,-0.95,-1.27,0.0,"",0.0,,KC
-RB,Jordan Mason,MIN,7.3,"",100,7.2,7.3,8.0,0.04,0.04,0.0,"",0.0,,00-0037525
-RB,Rico Dowdle,PIT,7.3,"",100,7.7,8.0,6.4,-0.29,-0.19,0.0,"",0.0,,00-0036139
-TE,Darnell Washington,PIT,5.5,"",100,5.9,6.9,6.4,-0.18,-0.19,0.0,"",0.0,,00-0038558
-WR,Courtland Sutton,DEN,7.2,"",100,7.3,5.9,5.6,-0.16,0.0,0.0,"",0.0,,00-0034348
-RB,Chris Rodriguez Jr.,JAX,7.1,"",100,7.1,7.4,9.1,0.07,-0.02,0.0,"",0.0,,00-0038611
-RB,Samaje Perine,CIN,7.0,"",100,7.4,7.2,11.3,-0.35,-0.06,0.0,"",0.0,,00-0033526
-WR,Elic Ayomanor,TEN,6.9,"",100,6.8,6.3,9.8,0.14,0.0,0.0,"",0.0,,00-0040170
-WR,Xavier Hutchinson,HOU,6.9,"",100,6.9,8.0,7.1,-0.04,0.0,0.0,"",0.0,,00-0038618
-WR,Jack Bech,LV,6.9,"",100,6.7,7.5,9.0,0.14,0.0,0.0,"",0.0,,00-0040729
-TE,Oronde Gadsden II,LAC,5.1,"",100,4.8,4.4,1.8,0.31,-0.02,0.0,"",0.0,,00-0040189
-WR,Tank Dell,HOU,6.8,"",100,6.9,9.4,7.1,-0.04,0.0,0.0,"",0.0,,00-0038977
-WR,Xavier Worthy,KC,6.8,"",100,6.7,7.1,3.9,0.11,-0.0,0.0,"",0.0,,00-0039894
-WR,Chimere Dike,TEN,6.8,"",100,6.7,4.7,8.8,0.14,0.0,0.0,"",0.0,,00-0040705
-TE,Noah Gray,KC,5.1,"",100,4.8,4.7,4.0,0.29,-0.03,0.0,"",0.0,,00-0036637
-WR,Kalif Raymond,CHI,6.8,"",100,6.9,7.1,4.9,-0.16,0.0,0.0,"",0.0,,00-0032464
-TE,Colby Parkinson,LA,5.1,"",100,5.5,4.5,3.4,-0.16,-0.27,0.0,"",0.0,,00-0036244
-RB,Austin Ekeler,WAS,6.8,"",100,6.8,5.3,7.2,-0.07,0.01,0.0,"",0.0,,00-0033699
-TE,Nate Boerkircher,JAX,5.0,"",100,5.2,4.3,3.9,-0.16,-0.02,0.0,"",0.0,,00-0041503
-WR,Keon Coleman,BUF,6.7,"",100,6.5,7.0,1.9,0.2,-0.0,0.0,"",0.0,,00-0039901
-TE,Kenyon Sadiq,NYJ,5.0,"",100,4.9,5.4,3.4,0.2,-0.08,0.0,"",0.0,,00-0041032
-RB,Rachaad White,WAS,6.7,"",100,6.8,7.8,2.9,-0.07,0.01,0.0,"",0.0,,00-0037256
-TE,Noah Fant,NO,4.9,"",100,4.9,4.5,1.9,0.17,-0.16,0.0,"",0.0,,00-0035644
-WR,Chris Godwin Jr.,TB,6.6,"",100,6.7,6.5,6.0,-0.04,-0.0,0.0,"",0.0,,00-0033921
-WR,Jahan Dotson,ATL,6.6,Questionable,100,6.7,7.3,8.1,-0.09,-0.0,0.0,"Questionable, est. return Dec 6 (questionable (ESPN))",0.0,,00-0037741
-TE,Mitchell Evans,CAR,4.9,"",100,4.7,4.8,8.8,-0.06,0.24,0.0,"",0.0,,00-0040187
-WR,Jordan Watkins,SF,6.5,Questionable,100,6.5,8.0,9.5,-0.02,-0.0,0.0,"Questionable, est. return Dec 6 (49ers coach Kyle Shanahan said Monday that Watkins (groin) has a ""good chance"" to practice Wednesday, Nick Wagoner of ESPN.com reports. (ESPN))",0.0,,00-0040172
-WR,Darius Cooper,PHI,6.5,"",100,6.4,6.3,5.6,0.02,0.0,0.0,"",0.0,,00-0040024
-WR,Marvin Harrison Jr.,HOU,6.5,"",100,6.5,6.7,9.3,-0.04,0.0,0.0,"",0.0,,00-0039849
-RB,Audric Estime,NO,6.5,"",100,6.3,6.7,6.3,0.31,-0.16,0.0,"",0.0,,00-0039373
-WR,Rashod Bateman,BAL,6.4,Sleeper: Questionable,100,6.6,6.4,7.3,-0.18,-0.0,0.0,Sleeper: Questionable,0.0,,00-0036550
-WR,Josh Cameron,JAX,6.3,"",100,6.5,6.1,11.3,-0.15,-0.0,0.0,"",0.0,,00-0041100
-WR,Demarcus Robinson,SF,6.3,"",100,6.3,8.2,8.2,-0.02,-0.0,0.0,"",0.0,,00-0032775
-WR,Roman Wilson,PIT,6.3,"",100,6.2,8.1,4.0,0.06,-0.0,0.0,"",0.0,,00-0039739
-WR,Ted Hurst III,TB,6.3,"",100,6.3,6.4,10.1,-0.04,-0.0,-0.0,"",0.0,,00-0041048
-TE,Eli Raridon,NE,4.5,"",100,5.0,6.2,6.6,-0.11,-0.41,0.0,"",0.0,,00-0041395
-QB,Jacoby Brissett,BAL,16.0,Fill-in starter,100,17.1,16.7,15.3,-1.09,-0.0,0.0,"Fill-in starter, until Lamar Jackson returns, est. return Dec 27",0.0,,00-0033119
-WR,Brian Thomas Jr.,JAX,6.1,"",100,6.2,5.0,5.5,-0.15,-0.0,0.0,"",0.0,,00-0039893
-TE,Jonnu Smith,GB,4.4,"",100,4.8,3.8,2.8,-0.36,-0.11,0.0,"",0.0,,00-0033858
-QB,Shedeur Sanders,CLE,15.8,"",100,15.6,26.7,8.9,0.14,0.0,0.0,"",0.0,,00-0040668
-QB,Michael Penix Jr.,ATL,15.7,"",100,15.8,16.1,13.2,-0.1,-0.0,0.0,"",0.0,,00-0039917
-TE,Zach Ertz,PHI,4.2,"",100,4.1,1.3,1.1,-0.04,0.21,0.0,"",0.0,,00-0030061
-WR,Quentin Johnston,LAC,5.9,"",100,5.5,5.3,2.3,0.33,-0.0,0.0,"",0.0,,00-0038544
-TE,Jack Endries,CIN,4.1,"",100,4.1,4.9,5.4,0.11,-0.06,0.0,"",0.0,,00-0041116
-WR,Michael Pittman,PIT,5.8,"",100,5.8,4.4,2.9,0.06,-0.0,0.0,"",0.0,,00-0036252
-TE,Drew Sample,CIN,4.1,"",100,4.0,4.5,4.5,0.11,-0.06,0.0,"",0.0,,00-0035631
-RB,Ty Johnson,BUF,5.8,"",100,5.9,6.3,5.8,0.11,-0.19,0.0,"",0.0,,00-0035537
-WR,Treylon Burks,WAS,5.7,Questionable,100,5.7,6.6,4.2,0.08,0.0,0.0,"Questionable, est. return Dec 6 (Commanders head coach Dan Quinn said Monday that he's not concerned about Burks' availability for Sunday's game at Tennessee, but noted that the wideo (ESPN))",0.0,,00-0037742
-TE,Ian Thomas,LV,3.9,Questionable,100,3.8,4.7,4.3,-0.05,0.18,0.0,"Questionable, est. return Dec 13 (Thomas (ankle) is questionable to return to Sunday's game against Cleveland. (ESPN))",0.0,,00-0034365
-TE,Matthew Hibner,BAL,3.9,"",100,4.0,3.6,3.5,-0.04,-0.04,0.0,"",0.0,,00-0040879
-WR,Savion Williams,GB,5.4,"",100,5.6,6.7,6.9,-0.11,-0.0,0.0,"",0.0,,00-0040009
-DEF,Tennessee Titans,TEN,2.0,"",100,5.3,3.9,-2.7,-1.32,-1.96,0.0,"",0.0,,TEN
-TE,Eli Stowers,PHI,3.7,"",100,3.6,2.8,2.8,-0.04,0.21,0.0,"",0.0,,00-0041483
-TE,Daniel Bellinger,TEN,3.7,"",100,2.9,2.5,3.7,0.57,0.21,0.0,"",0.0,,00-0038115
-WR,Calvin Ridley,TEN,5.4,"",100,5.2,4.4,7.2,0.14,0.0,0.0,"",0.0,,00-0034837
-TE,Gavin Bartholomew,MIN,3.7,"",100,4.1,5.3,5.6,-0.49,0.04,0.0,"",0.0,,00-0040215
-QB,Spencer Rattler,NO,15.2,"",100,14.9,,0.0,0.25,-0.0,0.0,"",0.0,,00-0039376
-TE,Austin Hooper,ATL,3.7,"",100,3.6,3.5,2.6,0.25,-0.16,0.0,"",0.0,,00-0032392
-QB,Anthony Richardson,IND,15.1,"",100,14.8,18.4,6.4,0.3,-0.0,0.0,"",0.0,,00-0039164
-TE,Josh Cuevas,BAL,3.5,"",100,3.6,4.2,2.8,-0.04,-0.04,0.0,"",0.0,,00-0040887
-TE,Adam Trautman,DEN,3.5,"",100,3.4,3.2,4.8,0.1,0.01,0.0,"",0.0,,00-0036422
-TE,Jeremy Ruckert,NYJ,3.5,"",100,3.4,3.8,5.0,0.2,-0.08,0.0,"",0.0,,00-0037805
-RB,Kaelon Black,SF,5.2,"",100,5.5,5.0,5.9,-0.22,-0.07,0.0,"",0.0,,00-0041052
-WR,Tory Horton,SEA,5.2,"",100,5.3,4.9,3.9,-0.11,0.0,0.0,"",0.0,,00-0040648
-TE,Ben Sinnott,WAS,3.4,"",100,3.6,4.0,4.7,-0.16,0.01,0.0,"",0.0,,00-0039912
-TE,Charlie Kolar,LAC,3.4,"",100,3.1,3.3,1.8,0.31,-0.02,0.0,"",0.0,,00-0038046
-TE,Tyler Conklin,DET,3.4,"",100,3.0,1.6,1.6,-0.05,0.4,0.0,"",0.0,,00-0034270
-TE,Dawson Knox,BUF,3.3,"",100,3.8,3.1,2.3,-0.28,-0.19,0.0,"",0.0,,00-0035689
-WR,Andrei Iosivas,CIN,5.0,"",100,5.2,4.0,4.0,-0.14,-0.0,0.0,"",0.0,,00-0038619
-TE,Nate Adkins,DEN,3.3,"",100,3.2,4.0,1.0,0.1,0.01,0.0,"",0.0,,00-0038783
-WR,Tez Johnson,TB,4.9,"",100,5.0,4.7,5.5,-0.04,-0.0,0.0,"",0.0,,00-0040237
-WR,Max Hurleman,PIT,4.9,"",100,4.9,9.0,9.0,0.06,-0.0,0.0,"",0.0,,00-0040618
-WR,Rashid Shaheed,SEA,4.8,"",100,5.0,4.9,1.3,-0.11,0.0,0.0,"",0.0,,00-0037545
-WR,Xavier Smith,LA,4.8,"",100,3.4,2.9,4.8,-0.04,-0.0,1.44,"",0.0,,00-0038359
-TE,Brock Wright,DET,3.0,"",100,2.7,2.2,3.1,-0.05,0.4,0.0,"",0.0,,00-0036754
-WR,Isaac TeSlaa,DET,4.7,"",100,4.3,4.2,3.3,0.38,0.0,0.0,"",0.0,,00-0040669
-RB,Mike Washington Jr.,LV,4.7,"",100,4.3,4.0,3.3,0.24,0.18,0.0,"",0.0,,00-0040878
-QB,J.J. McCarthy,NYG,14.4,"",100,15.3,14.8,17.3,-0.86,-0.0,0.0,"",0.0,,00-0039923
-RB,Keaton Mitchell,LAC,4.6,Questionable,100,4.4,5.2,3.2,0.18,-0.02,0.0,"Questionable, est. return Dec 6 (questionable (ESPN))",0.0,,00-0038454
-WR,Xavier Gipson,NYG,4.5,"",100,4.9,9.2,9.2,-0.4,-0.0,0.0,"",0.0,,00-0038496
-TE,Stephen Carlson,CHI,2.8,"",100,2.4,2.5,2.5,0.1,0.33,0.0,"",0.0,,00-0035039
-WR,Ja'Kobi Lane,BAL,4.5,"",100,4.7,4.5,3.8,-0.18,-0.0,0.0,"",0.0,,00-0040870
-WR,Tai Felton,MIN,4.4,"",100,4.2,3.5,5.9,0.22,0.0,0.0,"",0.0,,00-0040154
-TE,Kylen Granson,TEN,2.6,"",100,1.8,0.0,0.0,0.57,0.21,0.0,"",0.0,,00-0036876
-WR,Van Jefferson,WAS,4.3,"",100,4.2,5.6,5.6,0.08,0.0,0.0,"",0.0,,00-0036415
-WR,Colbie Young,CIN,4.3,"",100,4.4,4.4,5.2,-0.14,-0.0,0.0,"",0.0,,00-0041069
-WR,Isaiah Williams,NYJ,4.2,"",100,4.4,4.6,2.7,-0.16,-0.0,0.0,"",0.0,,00-0039451
-WR,Marquise Brown,PHI,4.2,"",100,4.2,3.1,3.8,0.02,0.0,0.0,"",0.0,,00-0035662
-WR,CJ Daniels,LA,4.2,"",100,2.4,3.2,3.2,-0.04,-0.0,1.83,"",0.0,,00-0041399
-WR,Jalen Nailor,LV,4.2,"",100,4.0,4.0,2.1,0.14,0.0,0.0,"",0.0,,00-0037291
-RB,Raheim Sanders,CLE,4.2,"",100,3.7,3.8,2.0,0.34,0.18,0.0,"",0.0,,00-0040466
-TE,Charlie Woerner,ATL,2.4,"",100,2.4,2.0,3.7,0.25,-0.16,0.0,"",0.0,,00-0036429
-WR,Devontez Walker,BAL,4.1,"",100,4.3,4.9,5.7,-0.18,-0.0,0.0,"",0.0,,00-0039792
-TE,Cade Stover,HOU,2.4,"",100,1.6,1.0,1.0,0.71,0.06,0.0,"",0.0,,00-0039359
-WR,Efton Chism III,NE,4.1,"",100,4.4,5.6,7.5,-0.3,-0.0,0.0,"",0.0,,00-0040563
-WR,Dohnte Meyers,CIN,4.0,"",100,4.1,5.1,4.5,-0.14,-0.0,0.0,"",0.0,,00-0040785
-RB,Devin Singletary,NYG,4.0,"",100,4.5,5.6,1.7,-0.27,-0.22,0.0,"",0.0,,00-0035250
-RB,Sione Vaki,DET,4.0,"",100,3.3,3.4,3.5,0.27,0.4,0.0,"",0.0,,00-0039364
-WR,Xavier Legette,CAR,3.8,"",100,3.9,2.8,2.8,-0.02,0.0,0.0,"",0.0,,00-0039342
-TE,Blake Whiteheart,CLE,2.1,"",100,1.9,1.8,0.0,0.02,0.18,0.0,"",0.0,,00-0038710
-WR,Myles Price,MIN,3.8,"",100,3.5,3.6,8.9,0.22,0.0,0.0,"",0.0,,00-0040506
-WR,Elijah Moore,PHI,3.7,"",100,3.7,3.6,4.3,0.02,0.0,0.0,"",0.0,,00-0036980
-RB,Kaleb Johnson,GB,3.7,"",100,3.8,3.5,7.1,0.01,-0.11,0.0,"",0.0,,00-0040142
-WR,Cyrus Allen,KC,3.7,"",100,3.6,3.7,7.1,0.11,-0.0,0.0,"",0.0,,00-0040890
-TE,Oscar Delp,NO,2.0,"",100,2.0,1.0,0.5,0.17,-0.16,0.0,"",0.0,,00-0041041
-RB,Roschon Johnson,CHI,3.6,Questionable,100,3.3,4.6,1.7,0.01,0.33,0.0,"Questionable, est. return Dec 6 (questionable (ESPN))",0.0,,00-0039021
-WR,John Metchie III,CAR,3.6,"",100,3.6,4.1,1.9,-0.02,0.0,0.0,"",0.0,,00-0037614
-TE,Will Kacmarek,MIA,1.8,"",100,1.9,1.2,1.9,0.04,-0.15,0.0,"",0.0,,00-0041524
-TE,Brevin Jordan,HOU,1.8,Questionable,100,1.0,0.6,0.3,0.71,0.06,0.0,"Questionable, est. return Dec 6 (questionable (ESPN))",0.0,,00-0036556
-RB,MarShawn Lloyd,GB,3.5,"",100,3.6,6.1,4.0,0.01,-0.11,0.0,"",0.0,,00-0039811
-WR,Jalen Tolbert,MIA,3.5,"",100,3.6,3.4,5.2,-0.1,-0.0,0.0,"",0.0,,00-0037666
-TE,David Martin-Robinson,TEN,1.8,"",100,1.0,0.0,0.0,0.57,0.21,0.0,"",0.0,,00-0039648
-TE,Johnny Mundt,PHI,1.7,"",100,1.6,1.1,0.5,-0.04,0.21,0.0,"",0.0,,00-0033246
-RB,Will Shipley,PHI,3.5,"",100,3.0,3.6,4.6,0.25,0.21,0.0,"",0.0,,00-0039746
-WR,Kevin Coleman Jr.,MIA,3.4,"",100,3.5,3.2,0.9,-0.1,-0.0,0.0,"",0.0,,00-0041529
-WR,Darnell Mooney,NYG,3.4,"",100,3.8,3.2,1.3,-0.4,-0.0,0.0,"",0.0,,00-0036309
-WR,Kyle Williams,NE,3.4,"",100,3.7,3.5,0.0,-0.3,-0.0,0.0,"",0.0,,00-0040131
-WR,Jauan Jennings,MIN,3.4,"",100,3.2,2.3,3.4,0.22,0.0,0.0,"",0.0,,00-0036259
-TE,Tanner Koziol,JAX,1.6,"",100,1.8,1.8,1.8,-0.16,-0.02,0.0,"",0.0,,00-0041084
-TE,Pharaoh Brown,IND,1.6,"",100,1.8,1.7,1.7,-0.21,-0.08,0.0,"",0.0,,00-0033439
-WR,Chris Bell,MIA,3.2,"",100,3.3,3.6,2.4,-0.1,-0.0,0.0,"",0.0,,00-0041525
-TE,Jake Briningstool,KC,1.5,"",100,1.3,1.0,1.0,0.29,-0.03,0.0,"",0.0,,00-0040081
-WR,KeAndre Lambert-Smith,LAC,3.2,"",100,2.9,3.9,3.1,0.33,-0.0,0.0,"",0.0,,00-0040184
-WR,Laquon Treadwell,IND,3.2,"",100,3.3,4.3,4.5,-0.02,-0.0,0.0,"",0.0,,00-0032951
-WR,Anthony Gould,IND,3.2,"",100,3.2,2.4,6.2,-0.02,-0.0,0.0,"",0.0,,00-0039816
-QB,Joe Milton III,PHI,13.0,"",100,12.9,19.1,19.1,0.15,0.0,0.0,"",0.0,,00-0039398
-WR,Brenen Thompson,LAC,3.2,Questionable,100,2.9,2.3,2.3,0.33,-0.0,0.0,"Questionable, est. return Dec 6 (questionable (ESPN))",0.0,,00-0041550
-TE,Keleki Latu,BUF,1.5,"",100,1.9,1.5,4.5,-0.28,-0.19,0.0,"",0.0,,00-0040363
-RB,Emari Demercado,HOU,3.2,"",100,3.1,2.1,2.5,0.0,0.06,0.0,"",0.0,,00-0038705
-TE,Jackson Hawes,BUF,1.5,"",100,1.9,0.6,1.2,-0.28,-0.19,0.0,"",0.0,,00-0040194
-RB,Chris Brooks,GB,3.2,"",100,3.3,3.4,4.1,0.01,-0.11,0.0,"",0.0,,00-0038685
-WR,Marvin Mims Jr.,DEN,3.1,"",100,3.3,2.9,2.3,-0.16,0.0,0.0,"",0.0,,00-0038976
-TE,Bauer Sharp,TB,1.4,"",100,1.3,1.1,2.2,0.09,-0.04,0.0,"",0.0,,00-0041094
-TE,Carsen Ryan,CLE,1.3,"",100,1.1,0.0,0.0,0.02,0.18,0.0,"",0.0,,00-0041131
-WR,Troy Franklin,DEN,3.0,"",100,3.1,2.1,2.4,-0.16,0.0,0.0,"",0.0,,00-0039868
-WR,Mitchell Tinsley,CIN,2.9,"",100,3.1,3.7,3.7,-0.14,-0.0,0.0,"",0.0,,00-0038839
-TE,Nick Muse,ATL,1.2,"",100,1.1,1.2,2.7,0.25,-0.16,0.0,"",0.0,,00-0037317
-TE,John Bates,WAS,1.2,"",100,1.4,1.1,0.0,-0.16,0.01,0.0,"",0.0,,00-0036628
-TE,Mark Redman,GB,1.2,"",100,1.7,1.5,1.5,-0.36,-0.11,0.0,"",0.0,,00-0040598
-RB,Ameer Abdullah,JAX,2.9,"",100,2.9,2.0,3.8,0.07,-0.02,0.0,"",0.0,,00-0032104
-WR,Zavion Thomas,CHI,2.9,"",100,3.0,2.4,4.3,-0.16,0.0,0.0,"",0.0,,00-0041051
-TE,Eric Saubert,SEA,1.2,"",100,1.2,1.2,0.9,-0.05,0.02,0.0,"",0.0,,00-0033576
-RB,Salvon Ahmed,CHI,2.9,"",100,2.6,4.8,4.8,0.01,0.33,0.0,"",0.0,,00-0036020
-TE,Zaire Mitchell-Paden,CLE,1.1,"",100,0.9,0.0,0.0,0.02,0.18,0.0,"",0.0,,00-0037340
-WR,Tylan Wallace,CLE,2.8,"",100,2.6,2.5,3.9,0.24,0.0,0.0,"",0.0,,00-0036630
-TE,Payne Durham,TB,1.1,"",100,1.1,0.4,0.5,0.09,-0.04,0.0,"",0.0,,00-0039050
-WR,Ashton Dulin,IND,2.8,"",100,2.8,3.5,3.0,-0.02,-0.0,0.0,"",0.0,,00-0035021
-TE,Ben Yurosek,MIN,1.1,"",100,1.5,1.9,1.3,-0.49,0.04,0.0,"",0.0,,00-0040509
-TE,Treyton Welch,NO,1.1,"",100,1.1,0.0,0.0,0.17,-0.16,0.0,"",0.0,,00-0039518
-WR,Xavier Restrepo,TEN,2.8,"",100,2.6,2.3,3.1,0.14,0.0,0.0,"",0.0,,00-0040522
-TE,Luke Farrell,SF,1.0,"",100,1.5,1.0,1.1,-0.46,-0.07,0.0,"",0.0,,00-0036887
-TE,Max Bredeson,MIN,1.0,"",100,1.4,0.0,0.0,-0.49,0.04,0.0,"",0.0,,00-0041081
-RB,Ray Davis,BUF,2.6,"",100,2.7,1.5,1.1,0.11,-0.19,0.0,"",0.0,,00-0039875
-RB,Corey Kiner,NE,2.5,"",100,3.3,3.4,5.6,-0.3,-0.41,0.0,"",0.0,,00-0040556
-WR,Isaiah Bond,CLE,2.5,"",100,2.2,1.9,0.0,0.24,0.0,0.0,"",0.0,,00-0040782
-WR,Brennan Presley,LA,2.4,"",100,0.6,0.0,0.0,-0.04,-0.0,1.83,"",0.0,,00-0040597
-WR,Tyrell Shavers,BUF,2.4,"",100,2.2,0.0,0.0,0.2,-0.0,0.0,"",0.0,,00-0038679
-WR,Deion Burks,IND,2.3,"",100,2.4,1.7,0.9,-0.02,-0.0,0.0,"",0.0,,00-0041132
-RB,Trevor Etienne,CAR,2.4,"",100,1.9,1.5,1.8,0.23,0.24,0.0,"",0.0,,00-0040644
-RB,Sean Tucker,TB,2.3,"",100,2.5,3.6,0.6,-0.14,-0.04,0.0,"",0.0,,00-0038951
-RB,Tyler Badie,DEN,2.3,"",100,2.2,3.0,0.9,0.04,0.01,0.0,"",0.0,,00-0037085
-RB,Jaydon Blue,PHI,2.3,"",100,1.8,-0.0,-0.0,0.25,0.21,0.0,"",0.0,,00-0040586
-WR,Zachariah Branch,ATL,2.1,Questionable,100,2.2,1.9,1.2,-0.09,-0.0,0.0,"Questionable, est. return Dec 6 (questionable (ESPN))",0.0,,00-0041044
-RB,Khalil Herbert,ATL,2.1,"",100,2.3,3.0,2.7,0.02,-0.16,0.0,"",0.0,,00-0036906
-RB,Jaylen Wright,MIA,2.1,"",100,2.2,1.1,1.9,0.09,-0.15,0.0,"",0.0,,00-0039874
-RB,DJ Giddens,IND,2.0,"",100,2.2,2.4,2.4,-0.11,-0.08,0.0,"",0.0,,00-0040179
-WR,Ray-Ray McCloud,CHI,2.0,Sleeper: Questionable,100,2.2,,,-0.16,0.0,0.0,Sleeper: Questionable,0.0,,00-0034407
-WR,Andrew Armstrong,KC,1.9,"",100,1.8,2.1,3.8,0.11,-0.0,0.0,"",0.0,,00-0040298
-WR,Olamide Zaccheaus,ATL,1.9,"",100,2.0,1.2,1.7,-0.09,-0.0,0.0,"",0.0,,00-0035208
-WR,Tim Patrick,NYJ,1.8,"",100,2.0,2.2,1.3,-0.16,-0.0,0.0,"",0.0,,00-0033375
-WR,J. Michael Sturdivant,GB,1.7,"",100,1.8,1.8,3.2,-0.11,-0.0,0.0,"",0.0,,00-0040948
-K,Matthew Wright,TEN,0.6,No games yet,15,3.6,,,0.0,0.36,0.0,"",0.0,,00-0035189
-WR,Bryce Lance,NO,1.7,"",100,1.6,2.3,0.0,0.03,-0.0,0.0,"",0.0,,00-0041067
-WR,Jalen Royals,KC,1.7,Questionable,100,1.5,2.0,0.5,0.11,-0.0,0.0,"Questionable, est. return Dec 3 (Royals (ankle) remained sidelined for Tuesday's practice, Pete Sweeney of The Kansas City Star reports. (ESPN))",0.0,,00-0040646
-WR,Brycen Tremayne,CAR,1.6,"",100,1.6,1.9,0.5,-0.02,0.0,0.0,"",0.0,,00-0038840
-RB,LeQuint Allen Jr.,JAX,1.5,"",100,1.4,0.7,1.3,0.07,-0.02,0.0,"",0.0,,00-0040238
-RB,DJ Herman,MIA,1.5,"",100,1.5,2.1,2.5,0.09,-0.15,0.0,"",0.0,,00-0041436
-QB,Mason Rudolph,PIT,11.2,"",100,11.6,11.7,4.2,-0.41,-0.0,0.0,"",0.0,,00-0034771
-WR,Jared Wayne,MIA,1.4,Questionable,100,1.5,2.1,1.0,-0.1,-0.0,0.0,"Questionable, est. return Dec 6 (questionable (ESPN))",0.0,,00-0038728
-WR,Quez Watkins,IND,1.3,"",100,1.3,1.8,1.8,-0.02,-0.0,0.0,"",0.0,,00-0036271
-WR,Chris Blair,ATL,1.2,"",100,1.3,0.9,1.2,-0.09,-0.0,0.0,"",0.0,,00-0036463
-WR,Jahdae Walker,CHI,1.2,"",100,1.4,0.9,0.0,-0.16,0.0,0.0,"",0.0,,00-0040277
-RB,Ronnie Rivers,LA,1.2,"",100,1.7,2.9,2.7,-0.14,-0.27,0.0,"",0.0,,00-0037557
-RB,Lan Larison,NE,1.2,"",100,1.9,2.8,3.5,-0.3,-0.41,0.0,"",0.0,,00-0040568
-WR,Barion Brown,NO,1.2,"",100,1.2,1.4,0.1,0.03,-0.0,0.0,"",0.0,,00-0041099
-WR,Jeshaun Jones,MIN,1.2,"",100,1.0,1.5,2.0,0.22,0.0,0.0,"",0.0,,00-0039710
-RB,Cody Schrader,DEN,1.2,"",100,1.2,0.8,1.0,0.04,0.01,0.0,"",0.0,,00-0039703
-RB,Isaiah Davis,NYJ,1.2,"",100,1.5,1.5,0.0,-0.2,-0.08,0.0,"",0.0,,00-0039798
-WR,C.J. Williams,JAX,1.1,"",100,1.3,2.1,2.1,-0.15,-0.0,0.0,"",0.0,,00-0041106
-WR,Bo Melton,GB,1.1,"",100,1.2,1.2,1.4,-0.11,-0.0,0.0,"",0.0,,00-0037091
-RB,Jam Miller,ATL,1.1,"",100,1.2,1.8,1.8,0.02,-0.16,0.0,"",0.0,,00-0041129
-K,Blake Grupe,LA,0.0,Out for season,0,8.6,4.0,4.0,0.0,-0.47,0.0,"Injured Reserve, est. return Feb 15 (Rams head coach Sean McVay announced Monday that Grupe will miss the remainder of the season after sustaining a torn ACL in Sunday's 18-16 loss to the (ESPN))",0.0,,00-0038905
-K,Tyler Loop,BAL,0.0,Injured Reserve,0,8.9,8.6,5.0,0.0,-0.07,0.0,"Injured Reserve, est. return Dec 13 (Head coach Jesse Minter told reporters Monday that the Ravens will make a decision after the Week 13 bye on whether to activate Loop (groin) from inju (ESPN))",0.0,,00-0040074
-WR,Tay Martin,DET,1.0,"",100,0.6,0.3,0.7,0.38,0.0,0.0,"",0.0,,00-0037524
-WR,Beaux Collins,ATL,1.0,"",100,1.1,0.8,0.8,-0.09,-0.0,0.0,"",0.0,,00-0040432
-WR,Malachi Corley,CLE,1.0,Questionable,100,0.7,0.2,1.6,0.24,0.0,0.0,"Questionable, est. return Dec 6 (Corley sustained a thigh injury in Sunday's 16-13 loss to the Raiders. (ESPN))",0.0,,00-0039920
-RB,Davon Booth,IND,1.0,"",100,1.2,1.7,1.7,-0.11,-0.08,0.0,"",0.0,,00-0041277
-QB,Kyle McCord,MIA,9.9,Fill-in starter,100,9.3,10.2,10.2,0.56,-0.0,0.0,"Fill-in starter, until Malik Willis returns, est. return Dec 13",0.0,,00-0040014
-WR,Antonio Williams,WAS,0.0,Doubtful,0,9.5,9.2,13.5,0.08,0.0,0.0,"Doubtful, est. return Dec 6 (Williams is expected to undergo surgery on his meniscus in the coming days, and the Commanders are hopeful that he'll be able to return after missing  (ESPN))",0.0,,00-0041040
-RB,Kenneth Walker III,KC,0.0,Sleeper: Out,0,19.2,24.6,19.5,-0.08,-0.03,0.0,Sleeper: Out,0.0,,00-0038134
-QB,Tommy DeVito,NE,7.7,Fill-in starter,100,10.0,14.9,10.2,-2.32,-0.0,0.0,"Fill-in starter, until Drake Maye returns, est. return Dec 27",0.0,,00-0038476
-QB,Nick Mullens,JAX,0.2,Practice squad,5,5.3,,-0.3,-0.96,-0.0,0.0,"",0.0,,00-0033319
-QB,Adrian Martinez,SEA,0.2,Practice squad,5,3.4,,,0.85,0.0,0.0,"",0.0,,00-0038658
-QB,Brett Rypien,LV,0.2,Practice squad,5,3.5,,,0.33,0.0,0.0,"",0.0,,00-0034955
-QB,Tyler Huntley,BAL,0.0,Out for season,0,14.3,20.5,10.5,-1.09,-0.0,0.0,"Injured Reserve, est. return Feb 15 (Huntley (toe) was placed on injured reserve Thursday. (ESPN))",0.0,,00-0035993
-QB,Tyrod Taylor,GB,0.0,Backup QB (depth chart),0,11.9,,-0.0,-0.92,-0.0,0.0,"",0.0,,00-0028118
-QB,Mac Jones,SF,0.0,Backup QB (depth chart),0,15.6,21.8,7.2,-0.68,-0.0,0.0,"",0.0,,00-0036972
-QB,Zach Wilson,NO,0.0,Sleeper: Out,0,7.5,,,0.25,-0.0,0.0,Sleeper: Out,0.0,,00-0037013
-QB,Kyler Murray,MIN,0.0,Backup QB (depth chart),0,17.9,17.2,20.4,-0.66,0.0,0.0,"",0.0,,00-0035228
-QB,Max Brosmer,MIN,0.0,Sleeper: Out,0,6.3,,2.3,-0.66,0.0,0.0,Sleeper: Out,0.0,,00-0040494
-QB,Riley Leonard,IND,0.0,Backup QB (depth chart),0,10.6,,,0.3,-0.0,0.0,"",0.0,,00-0040206
+pos,player,team,proj,status,play,base,sofar,last3,match,vegas,cal,mate,news,expert_adj,consensus,n_experts,fp,fbg,yahoo,rotoballer,player_id
+WR,Jaxon Smith-Njigba,SEA,22.8,"",100,23.1,24.6,21.0,-0.08,-0.0,0.0,0.0,"",0.0,,,,,,,00-0038543
+RB,Christian McCaffrey,SF,20.0,"",100,20.3,22.6,19.4,-0.32,-0.0,0.0,0.0,"",0.0,,,,,,,00-0033280
+RB,Bucky Irving,TB,19.8,"",100,19.9,19.0,23.2,-0.11,-0.07,0.0,0.0,"",0.0,,,,,,,00-0039361
+RB,Jahmyr Gibbs,DET,19.6,Questionable,78,24.7,29.4,33.2,0.2,0.23,0.0,0.0,"Questionable, est. return Dec 13 (Gibbs was diagnosed with a low-ankle sprain after undergoing tests Monday, Adam Schefter and Ian Rapoport of ESPN report. (ESPN))",0.0,,,,,,,00-0039139
+RB,Bijan Robinson,ATL,19.6,"",100,20.5,19.9,19.7,0.02,-0.43,0.0,-0.5,"",0.0,,,,,,,00-0038542
+WR,Ja'Marr Chase,CIN,19.0,"",100,19.9,19.5,13.3,-0.18,-0.0,0.0,0.0,"",0.0,,,,,,,00-0036900
+WR,DeVonta Smith,PHI,18.6,"",100,17.9,19.6,22.7,0.02,0.0,0.0,0.0,"",0.0,,,,,,,00-0036912
+RB,Kenneth Walker III,KC,18.8,"",100,18.8,23.9,22.6,-0.05,0.05,0.0,0.0,"",0.0,,,,,,,00-0038134
+RB,Chuba Hubbard,CAR,18.6,"",100,18.2,22.0,27.7,0.21,0.24,0.0,0.0,"",0.0,,,,,,,00-0036555
+WR,Amon-Ra St. Brown,DET,18.0,"",100,18.4,19.3,16.1,0.35,0.0,0.0,0.0,"",0.0,,,,,,,00-0036963
+WR,Justin Jefferson,MIN,18.0,"",100,17.8,16.5,23.3,0.25,-0.0,0.0,0.0,"",0.0,,,,,,,00-0036322
+RB,James Cook,BUF,17.2,"",100,17.2,18.4,17.0,0.14,-0.11,0.0,0.0,"",0.0,,,,,,,00-0037248
+TE,Brock Bowers,LV,13.8,Questionable,82,16.7,18.7,18.1,-0.0,0.22,0.0,0.0,"Questionable, est. return Dec 13 (questionable (ESPN))",0.0,,,,,,,00-0039338
+RB,Derrick Henry,BAL,16.4,"",100,16.7,15.8,15.9,-0.23,-0.0,0.0,0.0,"",0.0,,,,,,,00-0032764
+WR,Christian Watson,GB,16.1,"",100,16.3,18.4,14.5,-0.13,0.0,0.0,-0.0,"",0.0,,,,,,,00-0038124
+RB,Jonathan Taylor,IND,16.4,"",100,16.4,17.1,17.3,0.04,-0.09,0.0,0.0,"",0.0,,,,,,,00-0036223
+WR,Zay Flowers,BAL,16.0,"",100,16.2,16.1,16.6,-0.21,-0.0,0.0,0.0,"",0.0,,,,,,,00-0039064
+QB,Jared Goff,DET,23.4,"",100,22.5,22.4,20.2,0.06,3.15,-2.33,0.0,"",0.0,,,,,,,00-0033106
+TE,George Kittle,SF,13.2,"",100,13.7,14.5,15.6,-0.5,-0.0,0.0,0.0,"",0.0,,,,,,,00-0033288
+WR,Chris Olave,NO,15.3,"",100,15.8,15.7,13.7,0.11,-0.0,0.0,-0.35,"",0.0,,,,,,,00-0037239
+WR,Tetairoa McMillan,CAR,14.8,"",100,15.0,15.5,18.4,0.02,0.0,0.0,0.0,"",0.0,,,,,,,00-0040124
+RB,D'Andre Swift,CHI,15.1,"",100,14.9,16.5,14.9,0.05,0.34,0.0,-0.23,"",0.0,,,,,,,00-0036275
+RB,Jonah Coleman,DEN,15.1,"",100,15.0,16.2,22.1,0.09,-0.01,0.0,0.0,"",0.0,,,,,,,00-0041496
+WR,Drake London,ATL,14.8,Sleeper: Questionable,100,15.7,14.8,18.8,-0.04,-0.0,0.0,-0.59,Sleeper: Questionable,0.0,,,,,,,00-0037238
+WR,Nico Collins,HOU,14.7,"",100,14.6,15.2,11.8,0.09,0.0,0.0,0.0,"",0.0,,,,,,,00-0036554
+WR,Matthew Golden,GB,14.7,Sleeper: Questionable,100,14.8,17.2,14.2,-0.13,0.0,0.0,0.0,Sleeper: Questionable,0.0,,,,,,,00-0040667
+RB,Josh Jacobs,GB,14.9,"",100,14.9,13.6,11.5,0.01,0.01,0.0,0.0,"",0.0,,,,,,,00-0035700
+RB,Ashton Jeanty,LV,14.9,"",100,14.4,16.0,17.4,0.24,0.22,0.0,0.0,"",0.0,,,,,,,00-0040122
+QB,Brock Purdy,SF,22.2,"",100,24.6,28.5,34.4,-0.08,0.74,-3.03,0.0,"",0.0,,,,,,,00-0037834
+QB,Josh Allen,BUF,22.2,"",100,25.6,25.4,16.1,-0.08,0.13,-3.35,0.0,"",0.0,,,,,,,00-0034857
+TE,Harold Fannin Jr.,CLE,11.9,"",100,12.5,11.7,12.7,-0.03,0.12,0.0,0.0,"",0.0,,,,,,,00-0040663
+RB,Tony Pollard,TEN,14.2,"",100,14.7,14.8,12.3,-0.11,0.39,0.0,0.0,"",0.0,,,,,,,00-0035261
+TE,Travis Kelce,KC,11.4,"",100,12.2,12.3,14.3,0.26,0.05,0.0,0.0,"",0.0,,,,,,,00-0030506
+TE,Isaiah Likely,NYG,11.4,"",100,12.4,15.3,9.1,-0.47,-0.26,0.0,0.0,"",0.0,,,,,,,00-0037838
+WR,Malik Nabers,NYG,13.6,"",100,14.2,14.3,11.6,-0.47,-0.0,0.0,0.0,"",0.0,,,,,,,00-0039337
+WR,Mike Evans,SF,13.4,"",100,13.5,14.1,12.7,-0.03,-0.0,0.0,0.0,"",0.0,,,,,,,00-0031408
+WR,Garrett Wilson,NYJ,13.2,"",100,13.3,13.4,11.3,-0.09,-0.0,0.0,0.0,"",0.0,,,,,,,00-0037740
+WR,Carnell Tate,TEN,13.2,"",100,14.5,14.4,22.2,0.13,0.0,0.0,0.0,"",0.0,,,,,,,00-0041438
+DEF,Chicago Bears,CHI,9.4,"",100,6.5,8.2,9.3,0.86,2.04,0.0,0.0,"",0.0,,,,,,,CHI
+WR,Rome Odunze,CHI,13.1,"",100,13.2,12.8,21.7,-0.05,0.0,0.0,-0.31,"",0.0,,,,,,,00-0039919
+DEF,Cleveland Browns,CLE,9.3,"",100,6.6,6.6,7.7,1.3,1.38,0.0,0.0,"",0.0,,,,,,,CLE
+WR,Stefon Diggs,WAS,13.1,"",100,12.1,12.6,9.4,0.02,-0.0,0.0,-0.05,"",0.0,,,,,,,00-0031588
+TE,Sam LaPorta,DET,10.6,"",100,10.5,10.4,9.6,-0.08,0.23,0.0,0.0,"",0.0,,,,,,,00-0039065
+DEF,Minnesota Vikings,MIN,9.2,"",100,8.1,10.2,6.3,0.3,0.81,0.0,0.0,"",0.0,,,,,,,MIN
+QB,Bryce Young,CAR,20.7,"",100,20.7,21.8,23.1,0.02,2.05,-1.71,0.0,"",0.0,,,,,,,00-0039150
+WR,Jakobi Meyers,JAX,12.7,"",100,12.1,10.3,13.9,-0.19,-0.0,0.0,0.69,"",0.0,,,,,,,00-0034960
+RB,Breece Hall,NYJ,13.0,"",100,13.3,12.9,12.0,-0.18,-0.06,0.0,0.0,"",0.0,,,,,,,00-0038120
+QB,Jordan Love,GB,20.5,"",100,22.7,23.8,19.1,-0.05,0.28,-2.4,0.0,"",0.0,,,,,,,00-0036264
+RB,Zach Charbonnet,SEA,13.0,"",100,12.9,12.3,15.3,0.04,-0.0,0.0,0.0,"",0.0,,,,,,,00-0039165
+RB,Blake Corum,LA,12.8,"",100,13.3,13.1,20.8,-0.09,-0.35,0.0,-0.07,"",0.0,,,,,,,00-0039738
+TE,T.J. Hockenson,MIN,10.1,"",100,10.6,11.5,13.5,-0.44,-0.03,0.0,0.0,"",0.0,,,,,,,00-0035229
+RB,Travis Etienne,NO,12.5,"",100,12.3,10.0,11.0,0.41,-0.1,0.0,-0.18,"",0.0,,,,,,,00-0036973
+WR,Omar Cooper Jr.,NYJ,12.2,Questionable,78,15.6,15.6,19.5,-0.09,-0.0,0.0,0.0,"Questionable, est. return Dec 13 (Jets head coach Aaron Glenn said that Cooper (ankle/groin) will practice Tuesday, Zack Rosenblatt of The Athletic reports. (ESPN))",0.0,,,,,,,00-0041511
+DEF,Philadelphia Eagles,PHI,8.4,"",100,6.5,4.5,9.0,1.36,0.52,0.0,0.0,"",0.0,,,,,,,PHI
+DEF,Seattle Seahawks,SEA,8.4,"",100,7.6,7.8,8.7,0.18,0.56,0.0,0.0,"",0.0,,,,,,,SEA
+DEF,Las Vegas Raiders,LV,8.3,"",100,5.8,5.1,4.7,1.49,1.09,0.0,0.0,"",0.0,,,,,,,LV
+QB,C.J. Stroud,HOU,19.9,"",100,21.6,24.7,23.6,0.05,0.24,-2.01,0.0,"",0.0,,,,,,,00-0039163
+WR,Ladd McConkey,LAC,12.0,"",100,11.6,10.6,14.6,0.33,0.0,0.0,0.0,"",0.0,,,,,,,00-0039915
+WR,Jameson Williams,DET,12.0,Sleeper: Questionable,100,12.2,12.6,12.2,0.35,0.0,0.0,0.0,Sleeper: Questionable,0.0,,,,,,,00-0037240
+WR,Parker Washington,JAX,11.9,Questionable,77,15.5,15.6,20.2,-0.19,-0.0,0.0,0.0,"Questionable, est. return Dec 14 (questionable (ESPN))",0.0,,,,,,,00-0038606
+QB,Patrick Mahomes,KC,19.7,"",100,21.9,22.7,17.8,0.04,0.83,-2.11,0.0,"",0.0,,,,,,,00-0033873
+RB,Omarion Hampton,LAC,12.1,"",100,11.9,10.1,11.7,0.19,0.01,0.0,0.0,"",0.0,,,,,,,00-0040666
+WR,Rashee Rice,KC,11.8,"",100,12.1,11.5,8.1,0.1,0.0,0.0,0.0,"",0.0,,,,,,,00-0039067
+RB,Quinshon Judkins,CLE,12.0,Sleeper: Questionable,100,11.5,11.6,11.7,0.34,0.12,0.0,0.0,Sleeper: Questionable,0.0,,,,,,,00-0040784
+WR,Luther Burden III,CHI,11.7,"",100,11.8,13.0,6.4,-0.05,0.0,0.0,-0.28,"",0.0,,,,,,,00-0040735
+QB,Joe Burrow,CIN,19.5,"",100,25.3,29.0,18.8,-0.07,-1.52,-3.27,0.0,"",0.0,,,,,,,00-0036442
+QB,Cam Ward,TEN,19.5,"",100,17.5,18.7,27.6,0.1,2.53,-0.62,0.0,"",0.0,,,,,,,00-0040676
+RB,Rhamondre Stevenson,NE,11.9,"",100,12.6,14.4,19.7,-0.33,-0.35,0.0,0.0,"",0.0,,,,,,,00-0036875
+WR,KC Concepcion,CLE,11.6,"",100,11.7,10.7,13.5,0.17,0.0,0.0,0.0,"",0.0,,,,,,,00-0041547
+DEF,Denver Broncos,DEN,7.9,"",100,7.8,7.5,8.7,0.15,-0.06,0.0,0.0,"",0.0,,,,,,,DEN
+TE,Tyler Warren,IND,9.2,"",100,9.5,10.2,6.0,-0.26,-0.09,0.0,0.0,"",0.0,,,,,,,00-0040128
+RB,Chase Brown,CIN,11.8,"",100,12.5,12.7,7.6,-0.42,-0.26,0.0,0.0,"",0.0,,,,,,,00-0038597
+DEF,Carolina Panthers,CAR,7.7,"",100,6.1,5.7,7.0,0.96,0.71,0.0,0.0,"",0.0,,,,,,,CAR
+K,Ka'imi Fairbairn,HOU,10.2,"",100,10.2,10.7,9.3,0.0,0.0,0.0,0.0,"",0.0,,,,,,,00-0032726
+WR,Emeka Egbuka,TB,11.4,"",100,11.4,11.3,11.6,-0.05,-0.0,0.0,0.0,"",0.0,,,,,,,00-0040129
+DEF,Atlanta Falcons,ATL,7.5,"",100,5.5,3.7,1.3,0.86,1.12,0.0,0.0,"",0.0,,,,,,,ATL
+WR,DJ Moore,BUF,11.3,"",100,11.2,11.3,11.4,0.08,-0.0,0.0,0.0,"",0.0,,,,,,,00-0034827
+DEF,Jacksonville Jaguars,JAX,7.3,"",100,6.7,6.9,2.7,-0.1,0.74,0.0,0.0,"",0.0,,,,,,,JAX
+K,Spencer Shrader,IND,9.8,"",100,9.9,10.9,8.3,0.0,-0.16,0.0,0.0,"",0.0,,,,,,,00-0039576
+TE,Dalton Kincaid,BUF,8.7,"",100,9.1,10.0,8.4,-0.28,-0.11,0.0,0.0,"",0.0,,,,,,,00-0038933
+RB,Jaylen Warren,PIT,11.3,"",100,12.0,14.3,7.4,-0.43,-0.27,0.0,0.0,"",0.0,,,,,,,00-0037228
+WR,Pat Bryant,DEN,11.0,"",100,11.2,11.7,15.3,-0.18,-0.0,0.0,0.0,"",0.0,,,,,,,00-0040134
+K,Will Reichard,MIN,9.7,"",100,9.8,10.5,7.7,0.0,-0.06,0.0,0.0,"",0.0,,,,,,,00-0039404
+K,Jake Bates,DET,9.6,"",100,9.3,9.3,9.0,0.0,0.39,0.0,0.0,"",0.0,,,,,,,00-0039172
+K,Matt Gay,LV,9.6,"",100,9.3,9.8,9.0,0.0,0.38,0.0,0.0,"",0.0,,,,,,,00-0035269
+WR,Caleb Douglas,MIA,10.9,"",100,10.4,10.5,8.0,-0.08,-0.0,0.0,0.0,"",0.0,,,,,,,00-0041523
+WR,Khalil Shakir,BUF,10.8,"",100,10.7,10.4,13.9,0.08,-0.0,0.0,0.0,"",0.0,,,,,,,00-0037261
+RB,David Montgomery,HOU,11.0,"",100,11.1,9.5,10.1,-0.05,0.0,0.0,0.0,"",0.0,,,,,,,00-0035685
+QB,Trevor Lawrence,JAX,18.6,"",100,22.1,22.3,15.6,-0.11,-0.65,-2.19,0.0,"",0.0,,,,,,,00-0036971
+K,Tyler Bass,BUF,9.4,"",100,9.6,11.2,12.0,0.0,-0.18,0.0,0.0,"",0.0,,,,,,,00-0036162
+DEF,Baltimore Ravens,BAL,6.9,"",100,5.9,4.2,6.3,0.49,0.47,0.0,0.0,"",0.0,,,,,,,BAL
+QB,Bo Nix,DEN,18.5,"",100,19.8,16.9,15.5,0.07,0.0,-1.4,0.0,"",0.0,,,,,,,00-0039732
+K,Joey Slye,TEN,9.3,"",100,8.6,8.5,10.3,0.0,0.67,0.0,0.0,"",0.0,,,,,,,00-0035192
+RB,Aaron Jones,MIN,10.9,"",100,10.9,11.5,14.0,0.02,-0.03,0.0,0.0,"",0.0,,,,,,,00-0033293
+K,Jason Sanders,NYJ,9.3,"",100,9.4,10.5,12.3,0.0,-0.11,0.0,0.0,"",0.0,,,,,,,00-0034794
+K,Cairo Santos,CHI,9.2,"",100,8.9,9.1,8.7,0.0,0.59,0.0,0.0,"",0.0,,,,,,,00-0031203
+WR,Jalen Coker,CAR,10.5,"",100,10.6,11.4,13.0,0.02,0.0,0.0,0.0,"",0.0,,,,,,,00-0039491
+RB,RJ Harvey,DEN,10.7,"",100,10.7,12.1,15.4,0.09,-0.01,0.0,0.0,"",0.0,,,,,,,00-0040730
+K,Chase McLaughlin,TB,9.2,"",100,9.3,9.5,5.0,0.0,-0.12,0.0,0.0,"",0.0,,,,,,,00-0035358
+TE,Tyler Higbee,LA,8.1,"",100,7.7,7.0,6.1,-0.11,-0.35,0.0,0.83,"",0.0,,,,,,,00-0033110
+K,Drew Stevens,WAS,9.1,"",100,9.2,10.0,13.7,0.0,-0.07,0.0,0.0,"",0.0,,,,,,,00-0041182
+TE,Michael Mayer,LV,8.0,"",100,7.5,8.8,7.8,-0.0,0.22,0.0,0.32,"",0.0,,,,,,,00-0039066
+QB,Fernando Mendoza,LV,18.2,"",100,17.2,19.3,19.3,0.04,1.47,-0.53,0.0,"",0.0,,,,,,,00-0041562
+RB,Saquon Barkley,PHI,10.7,"",100,10.2,9.7,12.7,0.26,0.16,0.0,0.0,"",0.0,,,,,,,00-0034844
+WR,Konata Mumpfield,LA,10.4,"",100,5.5,5.6,9.4,-0.07,-0.0,0.0,4.93,"",0.0,,,,,,,00-0040590
+TE,Dalton Schultz,HOU,8.0,"",100,7.4,7.9,5.1,0.66,0.0,0.0,0.0,"",0.0,,,,,,,00-0034383
+K,Cam Little,JAX,9.1,"",100,9.7,10.8,10.3,0.0,-0.22,0.0,0.0,"",0.0,,,,,,,00-0039409
+DEF,Tampa Bay Buccaneers,TB,6.6,"",100,6.6,7.7,3.3,0.11,-0.1,0.0,0.0,"",0.0,,,,,,,TB
+K,Cameron Dicker,LAC,9.0,"",100,9.0,8.3,9.0,0.0,0.01,0.0,0.0,"",0.0,,,,,,,00-0037224
+TE,Tucker Kraft,GB,7.9,"",100,8.2,8.4,3.3,-0.24,0.01,0.0,0.0,"",0.0,,,,,,,00-0038996
+TE,Darren Waller,CAR,7.9,"",100,8.1,8.6,7.2,-0.08,0.24,0.0,0.0,"",0.0,,,,,,,00-0031610
+WR,Devaughn Vele,NO,10.3,"",100,10.5,10.9,12.8,0.11,-0.0,0.0,-0.23,"",0.0,,,,,,,00-0039424
+K,Jason Myers,SEA,8.9,"",100,9.0,8.2,7.3,0.0,-0.01,0.0,0.0,"",0.0,,,,,,,00-0031492
+QB,Kirk Cousins,MIN,18.0,"",100,19.8,22.2,15.8,-0.06,-0.28,-1.41,0.0,"",0.0,,,,,,,00-0029604
+TE,AJ Barner,SEA,7.8,"",100,7.9,7.5,9.0,0.05,-0.0,0.0,0.0,"",0.0,,,,,,,00-0039793
+K,Charlie Smyth,NO,8.8,"",100,9.2,8.2,7.3,0.0,-0.17,0.0,0.0,"",0.0,,,,,,,00-0039229
+DEF,Buffalo Bills,BUF,6.3,"",100,6.4,6.7,6.0,0.18,-0.33,0.0,0.0,"",0.0,,,,,,,BUF
+K,Trey Smack,GB,8.7,"",100,8.7,8.8,11.0,0.0,0.02,0.0,0.0,"",0.0,,,,,,,00-0040899
+K,Wil Lutz,DEN,8.7,"",100,8.7,8.3,8.7,0.0,-0.02,0.0,0.0,"",0.0,,,,,,,00-0032569
+QB,Sam Darnold,SEA,17.8,"",100,18.6,18.5,16.6,0.11,0.25,-1.01,0.0,"",0.0,,,,,,,00-0034869
+RB,Jacory Croskey-Merritt,WAS,10.2,"",100,10.4,11.0,14.4,-0.13,-0.04,0.0,-0.03,"",0.0,,,,,,,00-0040242
+DEF,New England Patriots,NE,6.2,"",100,6.0,5.2,5.3,0.15,0.09,0.0,0.0,"",0.0,,,,,,,NE
+DEF,San Francisco 49ers,SF,6.2,"",100,6.1,7.3,11.3,-0.29,0.34,0.0,0.0,"",0.0,,,,,,,SF
+K,Chris Boswell,PIT,8.6,"",100,9.5,9.8,10.0,0.0,-0.47,0.0,0.0,"",0.0,,,,,,,00-0031136
+DEF,Houston Texans,HOU,6.1,"",100,6.9,6.6,7.7,-0.32,-0.42,0.0,0.0,"",0.0,,,,,,,HOU
+QB,Jacoby Brissett,BAL,17.7,Fill-in starter,100,18.8,16.7,15.3,-0.11,0.1,-1.06,0.0,"Fill-in starter, until Lamar Jackson returns, est. return Dec 27",0.0,,,,,,,00-0033119
+K,Andre Szmyt,CLE,8.6,"",100,8.7,9.1,9.0,0.0,0.21,0.0,0.0,"",0.0,,,,,,,00-0038428
+TE,Dallas Goedert,PHI,7.5,Questionable,90,8.2,9.0,5.6,-0.02,0.16,0.0,0.0,"Questionable, est. return Dec 13 (questionable (ESPN))",0.0,,,,,,,00-0034351
+TE,David Njoku,LAC,7.5,"",100,7.2,5.1,4.3,0.3,0.01,0.0,0.0,"",0.0,,,,,,,00-0033885
+DEF,Detroit Lions,DET,6.1,"",100,6.1,6.1,5.7,-0.14,0.16,0.0,0.0,"",0.0,,,,,,,DET
+TE,Chig Okonkwo,WAS,7.4,"",100,7.6,7.2,6.9,-0.11,-0.04,0.0,-0.03,"",0.0,,,,,,,00-0037809
+TE,Mark Andrews,BAL,7.4,"",100,7.5,6.9,7.9,-0.05,-0.0,0.0,0.0,"",0.0,,,,,,,00-0034753
+K,Ryan Fitzgerald,CAR,8.5,"",100,8.3,8.1,6.7,0.0,0.41,0.0,0.0,"",0.0,,,,,,,00-0040279
+RB,Bhayshul Tuten,JAX,10.0,Questionable,77,13.0,15.6,12.5,0.06,-0.13,0.0,0.0,"Questionable, est. return Dec 14 (questionable (ESPN))",0.0,,,,,,,00-0040719
+K,Dominic Zvada,NYG,8.4,"",100,9.0,9.4,10.3,0.0,-0.45,0.0,0.0,"",0.0,,,,,,,00-0041145
+RB,Emmett Johnson,KC,9.9,"",100,9.9,12.2,16.6,-0.05,0.05,0.0,0.0,"",0.0,,,,,,,00-0041013
+K,Jake Elliott,PHI,8.3,"",100,8.1,6.9,12.7,0.0,0.28,0.0,0.0,"",0.0,,,,,,,00-0033787
+TE,Cade Otton,TB,7.3,"",100,7.3,6.1,7.5,0.09,-0.07,0.0,0.0,"",0.0,,,,,,,00-0038129
+WR,Keenan Allen,SF,9.6,Sleeper: Questionable,100,9.6,10.4,11.0,-0.03,-0.0,0.0,-0.0,Sleeper: Questionable,0.0,,,,,,,00-0030279
+RB,Kyren Williams,LA,9.9,Questionable,91,11.4,15.3,8.1,-0.09,-0.35,0.0,-0.06,"Questionable, est. return Dec 13 (When asked whether Williams' toe injury is affecting the plays the Rams can call for him or how much the running back is able to play, head coach Sean (ESPN))",0.0,,,,,,,00-0037840
+TE,Kyle Pitts,ATL,7.2,"",100,8.2,7.5,6.4,0.14,-0.43,0.0,-0.32,"",0.0,,,,,,,00-0036970
+DEF,New York Giants,NYG,5.8,"",100,5.8,6.1,6.3,0.18,-0.2,0.0,0.0,"",0.0,,,,,,,NYG
+TE,Pat Freiermuth,PIT,7.2,"",100,8.1,9.4,7.6,-0.16,-0.27,0.0,0.0,"",0.0,,,,,,,00-0036894
+K,Brandon McManus,LA,8.3,"",100,8.9,8.5,10.7,0.0,-0.61,0.0,0.0,"",0.0,,,,,,,00-0029822
+WR,Denzel Boston,CLE,9.5,"",100,9.5,9.8,7.1,0.17,0.0,0.0,0.0,"",0.0,,,,,,,00-0041037
+RB,Kyle Monangai,CHI,9.8,"",100,9.6,12.1,8.5,0.05,0.34,0.0,-0.15,"",0.0,,,,,,,00-0040236
+WR,Tee Higgins,CIN,9.5,Questionable,60,16.4,18.4,14.7,-0.18,-0.0,0.0,0.0,"Questionable, est. return Dec 13 (Bengals head coach Zac Taylor was non-committal Monday when asked if Higgins (hamstring) will be able to play Sunday against the Chiefs, Kelsey Conway (ESPN))",0.0,,,,,,,00-0036410
+DEF,Los Angeles Chargers,LAC,5.7,"",100,5.9,3.8,2.0,-0.14,-0.09,0.0,0.0,"",0.0,,,,,,,LAC
+K,Eddy Pineiro,SF,8.1,"",100,8.1,6.8,7.3,0.0,-0.0,0.0,0.0,"",0.0,,,,,,,00-0034173
+DEF,Indianapolis Colts,IND,5.6,"",100,5.2,3.5,4.3,0.15,0.31,0.0,0.0,"",0.0,,,,,,,IND
+QB,Baker Mayfield,TB,17.2,"",100,19.2,15.5,21.5,0.01,-0.82,-1.22,0.0,"",0.0,,,,,,,00-0034855
+DEF,New Orleans Saints,NO,5.6,"",100,5.9,4.3,4.0,0.02,-0.26,0.0,0.0,"",0.0,,,,,,,NO
+WR,Tre Tucker,LV,9.4,"",100,9.3,10.1,4.1,0.11,0.0,0.0,0.0,"",0.0,,,,,,,00-0038563
+TE,Mike Gesicki,CIN,7.0,"",100,7.8,9.0,5.7,0.14,-0.26,0.0,0.0,"",0.0,,,,,,,00-0034829
+WR,Jaylen Waddle,DEN,9.3,"",100,9.5,9.3,10.0,-0.18,-0.0,0.0,0.0,"",0.0,,,,,,,00-0036613
+K,Riley Patterson,BAL,8.0,"",100,8.1,6.6,8.7,0.0,-0.01,0.0,0.0,"",0.0,,,,,,,00-0036816
+TE,Marlin Klein,HOU,6.8,"",100,6.2,7.0,8.5,0.66,0.0,0.0,0.0,"",0.0,,,,,,,00-0041472
+K,Evan McPherson,CIN,7.9,"",100,8.9,9.0,7.7,0.0,-0.45,0.0,0.0,"",0.0,,,,,,,00-0036854
+DEF,Pittsburgh Steelers,PIT,5.4,"",100,7.2,8.8,11.3,-1.04,-0.69,0.0,0.0,"",0.0,,,,,,,PIT
+TE,Hunter Henry,NE,6.7,"",100,7.2,8.7,8.1,-0.06,-0.35,0.0,0.0,"",0.0,,,,,,,00-0033090
+TE,Mason Taylor,NYJ,6.7,"",100,6.6,7.2,6.2,0.15,-0.06,0.0,0.0,"",0.0,,,,,,,00-0040736
+DEF,Washington Commanders,WAS,5.3,"",100,6.0,5.8,6.3,-0.76,0.01,0.0,0.0,"",0.0,,,,,,,WAS
+WR,Josh Downs,KC,9.0,"",100,9.2,9.2,9.6,0.1,0.0,0.0,0.0,"",0.0,,,,,,,00-0038997
+QB,Justin Herbert,LAC,16.8,"",100,18.0,13.9,16.6,0.06,-0.41,-0.78,0.0,"",0.0,,,,,,,00-0036355
+TE,Juwan Johnson,NO,6.6,"",100,7.0,7.7,2.0,0.14,-0.1,0.0,-0.16,"",0.0,,,,,,,00-0036040
+K,Andy Borregales,NE,7.7,"",100,8.3,7.0,8.7,0.0,-0.6,0.0,0.0,"",0.0,,,,,,,00-0040200
+DEF,New York Jets,NYJ,5.1,"",100,5.8,5.3,7.7,-0.79,0.1,0.0,0.0,"",0.0,,,,,,,NYJ
+WR,DK Metcalf,PIT,8.8,"",100,8.9,9.8,7.9,0.1,-0.0,0.0,0.0,"",0.0,,,,,,,00-0035640
+DEF,Green Bay Packers,GB,5.0,"",100,6.5,7.2,6.0,-0.73,-0.8,0.0,0.0,"",0.0,,,,,,,GB
+DEF,Kansas City Chiefs,KC,5.0,"",100,6.2,7.3,8.0,-0.67,-0.53,0.0,0.0,"",0.0,,,,,,,KC
+K,Daniel Carlson,MIA,7.4,"",100,8.1,7.1,8.0,0.0,-0.38,0.0,0.0,"",0.0,,,,,,,00-0034161
+K,Jake Moody,ATL,7.3,"",100,8.3,5.0,4.7,0.0,-0.75,0.0,0.0,"",0.0,,,,,,,00-0038562
+RB,Woody Marks,HOU,8.9,"",100,8.9,8.6,8.1,-0.05,0.0,0.0,0.0,"",0.0,,,,,,,00-0040583
+WR,Jerry Jeudy,CLE,8.4,"",100,8.4,6.9,12.2,0.17,0.0,0.0,0.0,"",0.0,,,,,,,00-0036407
+TE,Greg Dulcich,MIA,6.0,"",100,6.5,7.1,8.3,0.03,-0.22,0.0,0.0,"",0.0,,,,,,,00-0037252
+RB,Phil Mafah,NYG,8.6,"",100,7.5,2.1,2.1,-0.36,-0.26,0.0,1.69,"",0.0,,,,,,,00-0040021
+TE,Evan Engram,DEN,5.9,"",100,5.9,5.0,6.5,0.11,-0.01,0.0,0.0,"",0.0,,,,,,,00-0033881
+QB,Caleb Williams,CHI,16.1,Questionable,72,22.6,23.0,25.3,-0.01,3.61,-3.14,0.0,"Questionable, est. return Dec 13 (Williams said after Sunday's 27-9 win against the Jaguars that he's dealing with a mallet sprain of his right middle finger, but he noted that it hasn (ESPN))",0.0,,,,,,,00-0039918
+WR,Malachi Fields,NYG,8.2,"",100,8.8,8.0,11.0,-0.47,-0.0,0.0,0.0,"",0.0,,,,,,,00-0041042
+DEF,Los Angeles Rams,LA,4.5,"",100,7.1,6.7,10.7,-1.39,-1.18,0.0,0.0,"",0.0,,,,,,,LA
+TE,Max Klare,LA,5.7,"",100,6.3,8.6,8.6,-0.11,-0.35,0.0,-0.05,"",0.0,,,,,,,00-0041510
+TE,Gunnar Helm,TEN,5.7,"",100,4.8,4.7,3.0,0.5,0.39,0.0,0.0,"",0.0,,,,,,,00-0040584
+QB,Shedeur Sanders,CLE,15.9,"",100,16.2,26.3,17.5,-0.0,0.23,-0.2,0.0,"",0.0,,,,,,,00-0040668
+TE,Brenton Strange,JAX,5.7,Questionable,77,8.0,8.7,8.1,-0.23,-0.13,0.0,0.21,"Questionable, est. return Dec 14 (questionable (ESPN))",0.0,,,,,,,00-0038935
+RB,Justice Hill,BAL,8.3,"",100,8.5,8.5,13.6,-0.23,-0.0,0.0,0.0,"",0.0,,,,,,,00-0034975
+WR,Deebo Samuel Sr.,SF,8.0,Questionable,63,12.8,13.9,16.8,-0.03,-0.0,0.0,0.0,"Questionable, est. return Dec 13 (Head coach Kyle Shanahan said Monday that it's ""too early to tell"" if Samuel (shoulder) will practice this week, Nick Wagoner of ESPN reports. (ESPN))",0.0,,,,,,,00-0035719
+WR,Adonai Mitchell,NYJ,8.0,"",100,8.1,9.7,9.8,-0.09,-0.0,0.0,0.0,"",0.0,,,,,,,00-0039890
+TE,Sam Roush,CHI,5.6,"",100,4.0,2.4,3.7,0.07,0.34,0.0,1.52,"",0.0,,,,,,,00-0041558
+WR,Jordyn Tyson,NO,7.9,"",100,8.1,7.7,4.9,0.11,-0.0,0.0,-0.18,"",0.0,,,,,,,00-0041029
+RB,Cam Skattebo,NYG,8.2,Questionable,62,13.8,12.3,13.4,-0.36,-0.26,0.0,0.0,"Questionable, est. return Dec 13 (Giants head coach John Harbaugh said Monday that he's ""pretty optimistic"" about Skattebo's recovery from a calf injury and hopes he'll available to pl (ESPN))",0.0,,,,,,,00-0040715
+TE,Noah Fant,NO,5.6,"",100,5.9,5.1,5.6,0.14,-0.1,0.0,-0.13,"",0.0,,,,,,,00-0035644
+TE,Tommy Tremble,CAR,5.6,"",100,5.6,6.5,4.1,-0.08,0.24,0.0,0.0,"",0.0,,,,,,,00-0037005
+WR,Marvin Harrison Jr.,HOU,7.9,"",100,7.8,7.0,9.7,0.09,0.0,0.0,0.0,"",0.0,,,,,,,00-0039849
+DEF,Cincinnati Bengals,CIN,4.1,"",100,6.2,6.2,5.0,-1.2,-0.87,0.0,0.0,"",0.0,,,,,,,CIN
+DEF,Miami Dolphins,MIA,4.1,"",100,5.2,3.5,2.7,0.02,-1.08,0.0,0.0,"",0.0,,,,,,,MIA
+WR,Makai Lemon,PHI,7.8,"",100,7.5,8.0,7.5,0.02,0.0,0.0,0.0,"",0.0,,,,,,,00-0040867
+RB,Dylan Sampson,CLE,8.1,"",100,7.6,7.9,8.0,0.34,0.12,0.0,0.0,"",0.0,,,,,,,00-0040162
+RB,Jordan Mason,MIN,8.1,"",100,8.1,7.8,9.9,0.02,-0.03,0.0,0.0,"",0.0,,,,,,,00-0037525
+K,Joshua Karty,LA,6.4,"",100,7.0,0.0,0.0,0.0,-0.61,0.0,0.0,"",0.0,,,,,,,00-0039750
+WR,Mack Hollins,NE,7.7,"",100,8.0,10.0,10.4,-0.33,-0.0,0.0,0.0,"",0.0,,,,,,,00-0033555
+TE,Kenyon Sadiq,NYJ,5.2,"",100,5.1,5.4,3.4,0.15,-0.06,0.0,0.0,"",0.0,,,,,,,00-0041032
+RB,Chris Rodriguez Jr.,JAX,7.9,"",100,7.0,7.1,10.0,0.06,-0.13,0.0,0.96,"",0.0,,,,,,,00-0038611
+WR,Tutu Atwell,LA,7.6,"",100,3.5,3.3,3.3,-0.07,-0.0,0.0,4.17,"",0.0,,,,,,,00-0036849
+TE,Colby Parkinson,LA,5.2,"",100,5.7,4.8,4.0,-0.11,-0.35,0.0,-0.05,"",0.0,,,,,,,00-0036244
+RB,Braelon Allen,NYJ,7.8,"",100,8.0,10.7,7.8,-0.18,-0.06,0.0,0.0,"",0.0,,,,,,,00-0039794
+WR,Josh Cameron,JAX,7.4,"",100,7.1,5.9,7.2,-0.19,-0.0,0.0,0.41,"",0.0,,,,,,,00-0041100
+TE,Zach Ertz,PHI,5.1,"",100,4.6,1.3,1.1,-0.02,0.16,0.0,0.33,"",0.0,,,,,,,00-0030061
+QB,Jayden Daniels,WAS,15.2,Questionable,88,20.2,20.3,8.5,-0.0,-0.55,-2.33,0.0,"Questionable, est. return Dec 13 (Commanders head coach Dan Quinn said that Daniels will practice this week an MRI on his left ankle came back clean Monday, Nicki Jhabvala of The Athle (ESPN))",0.0,,,,,,,00-0039910
+WR,Chris Godwin Jr.,TB,7.4,Sleeper: Questionable,100,7.4,6.4,6.2,-0.05,-0.0,0.0,0.0,Sleeper: Questionable,0.0,,,,,,,00-0033921
+TE,Jonnu Smith,GB,5.0,"",100,5.3,3.8,2.8,-0.24,0.01,0.0,0.0,"",0.0,,,,,,,00-0033858
+QB,Geno Smith,NYJ,15.2,"",100,16.3,17.0,15.6,0.06,-0.94,-0.23,0.0,"",0.0,,,,,,,00-0030565
+WR,Germie Bernard,PIT,7.3,"",100,7.4,7.8,6.0,0.1,-0.0,0.0,0.0,"",0.0,,,,,,,00-0041489
+TE,Foster Moreau,HOU,5.0,"",100,4.3,4.8,5.5,0.66,0.0,0.0,0.0,"",0.0,,,,,,,00-0034981
+TE,Darnell Washington,PIT,4.9,"",100,5.7,6.9,4.4,-0.16,-0.27,0.0,0.0,"",0.0,,,,,,,00-0038558
+RB,Alvin Kamara,NO,7.5,"",100,7.3,9.2,3.7,0.41,-0.1,0.0,-0.1,"",0.0,,,,,,,00-0033906
+TE,Mitchell Evans,CAR,4.8,"",100,4.8,4.8,10.3,-0.08,0.24,0.0,0.0,"",0.0,,,,,,,00-0040187
+WR,Courtland Sutton,DEN,7.2,"",100,7.3,5.9,5.6,-0.18,-0.0,0.0,0.0,"",0.0,,,,,,,00-0034348
+QB,Joe Milton III,PHI,15.0,"",100,13.2,18.3,20.0,0.01,0.93,0.82,0.0,"",0.0,,,,,,,00-0039398
+TE,Oronde Gadsden II,LAC,4.8,"",100,4.5,4.0,0.6,0.3,0.01,0.0,0.0,"",0.0,,,,,,,00-0040189
+WR,Xavier Hutchinson,HOU,7.0,"",100,7.0,8.3,5.9,0.09,0.0,0.0,0.0,"",0.0,,,,,,,00-0038618
+WR,Ted Hurst III,TB,7.0,"",100,7.1,6.3,12.0,-0.05,-0.0,0.0,-0.0,"",0.0,,,,,,,00-0041048
+TE,Noah Gray,KC,4.6,"",100,4.8,4.6,4.8,0.26,0.05,0.0,0.0,"",0.0,,,,,,,00-0036637
+TE,Eli Raridon,NE,4.6,"",100,5.1,6.9,8.5,-0.06,-0.35,0.0,0.0,"",0.0,,,,,,,00-0041395
+WR,Tank Dell,HOU,7.0,Sleeper: Questionable,100,6.9,9.0,7.5,0.09,0.0,0.0,0.0,Sleeper: Questionable,0.0,,,,,,,00-0038977
+WR,Tre Harris,LAC,7.0,"",100,6.6,7.3,6.5,0.33,0.0,0.0,0.0,"",0.0,,,,,,,00-0040727
+WR,Romeo Doubs,NE,6.9,"",100,7.3,8.9,5.9,-0.33,-0.0,0.0,0.0,"",0.0,,,,,,,00-0037816
+WR,Darius Cooper,PHI,6.9,"",100,6.7,6.7,7.8,0.02,0.0,0.0,0.0,"",0.0,,,,,,,00-0040024
+WR,Xavier Worthy,KC,6.9,"",100,7.0,7.3,6.8,0.1,0.0,0.0,0.0,"",0.0,,,,,,,00-0039894
+WR,Jack Bech,LV,6.9,"",100,6.7,7.5,9.0,0.11,0.0,0.0,0.0,"",0.0,,,,,,,00-0040729
+WR,Cooper Kupp,SEA,6.9,"",100,7.0,7.0,8.8,-0.08,-0.0,0.0,-0.0,"",0.0,,,,,,,00-0033908
+TE,Eli Stowers,PHI,4.4,"",100,4.3,3.2,4.3,-0.02,0.16,0.0,0.0,"",0.0,,,,,,,00-0041483
+RB,Ollie Gordon II,MIA,6.9,Questionable,81,8.7,11.6,10.9,0.09,-0.22,0.0,0.0,"Questionable, est. return Dec 13 (Head coach Jeff Hafley said Monday that Gordon is dealing with a sore left ankle and will be evaluated on a day-to-day basis in Week 14, Travis Wingfi (ESPN))",0.0,,,,,,,00-0040198
+WR,Treylon Burks,WAS,6.5,"",100,6.0,6.9,5.8,0.02,-0.0,0.0,-0.03,"",0.0,,,,,,,00-0037742
+RB,Emanuel Wilson,SEA,6.8,"",100,6.7,10.8,11.6,0.04,-0.0,0.0,0.0,"",0.0,,,,,,,00-0038797
+TE,Nate Boerkircher,JAX,4.1,"",100,4.4,4.2,2.2,-0.23,-0.13,0.0,0.39,"",0.0,,,,,,,00-0041503
+QB,Spencer Rattler,NO,14.3,Fill-in starter,100,15.5,18.1,9.0,0.01,-1.07,0.03,0.0,"Fill-in starter, until Tyler Shough returns, est. return Dec 27",0.0,,,,,,,00-0039376
+WR,DeMario Douglas,NE,6.4,Questionable,85,7.9,9.5,6.0,-0.33,-0.0,0.0,0.0,"Questionable, est. return Dec 10 (Douglas (ankle) was listed as limited in Monday's walkthrough, Chad Graff of The Athletic reports. (ESPN))",0.0,,,,,,,00-0038621
+QB,Anthony Richardson,IND,14.2,"",100,15.3,18.4,6.4,0.05,-1.21,0.13,0.0,"",0.0,,,,,,,00-0039164
+WR,Rashod Bateman,BAL,6.4,Sleeper: Questionable,100,6.6,6.4,7.3,-0.21,-0.0,0.0,0.0,Sleeper: Questionable,0.0,,,,,,,00-0036550
+WR,Jordan Watkins,SF,6.3,"",100,6.4,7.9,5.6,-0.03,-0.0,0.0,0.0,"",0.0,,,,,,,00-0040172
+WR,Demarcus Robinson,SF,6.3,"",100,6.3,8.2,8.2,-0.03,-0.0,0.0,0.0,"",0.0,,,,,,,00-0032775
+TE,Daniel Bellinger,TEN,3.9,"",100,3.1,2.7,2.6,0.5,0.39,0.0,0.0,"",0.0,,,,,,,00-0038115
+TE,Matthew Hibner,BAL,3.9,"",100,4.0,3.6,3.5,-0.05,-0.0,0.0,0.0,"",0.0,,,,,,,00-0040879
+RB,Audric Estime,NO,6.6,"",100,6.3,7.5,4.9,0.41,-0.1,0.0,-0.09,"",0.0,,,,,,,00-0039373
+DEF,Tennessee Titans,TEN,2.5,"",100,5.2,4.1,-0.3,-1.26,-1.44,0.0,0.0,"",0.0,,,,,,,TEN
+WR,Kalif Raymond,CHI,6.1,"",100,6.2,6.7,3.4,-0.05,0.0,0.0,-0.15,"",0.0,,,,,,,00-0032464
+WR,Roman Wilson,PIT,6.1,"",100,6.1,7.6,5.4,0.1,-0.0,0.0,0.0,"",0.0,,,,,,,00-0039739
+WR,Quentin Johnston,LAC,6.1,"",100,5.7,5.1,3.0,0.33,0.0,0.0,0.0,"",0.0,,,,,,,00-0038544
+RB,Ty Johnson,BUF,6.3,"",100,6.3,5.9,6.2,0.14,-0.11,0.0,0.0,"",0.0,,,,,,,00-0035537
+RB,Austin Ekeler,WAS,6.3,"",100,6.5,5.3,5.8,-0.13,-0.04,0.0,-0.02,"",0.0,,,,,,,00-0033699
+TE,Dawson Knox,BUF,3.6,"",100,4.0,3.1,2.7,-0.28,-0.11,0.0,0.0,"",0.0,,,,,,,00-0035689
+WR,Jordan Addison,MIN,5.9,Questionable,71,8.1,7.5,7.5,0.25,-0.0,0.0,0.0,"Questionable, est. return Dec 10 (Addison (thumb) was listed as a limited participant on Monday's estimated injury report. (ESPN))",0.0,,,,,,,00-0038994
+TE,Ben Sinnott,WAS,3.4,"",100,3.6,4.1,6.4,-0.11,-0.04,0.0,-0.02,"",0.0,,,,,,,00-0039912
+WR,Kayshon Boutte,HOU,5.8,Questionable,77,7.4,7.5,13.5,0.09,0.0,0.0,0.0,"Questionable, est. return Dec 13 (questionable (ESPN))",0.0,,,,,,,00-0038608
+TE,Jeremy Ruckert,NYJ,3.4,"",100,3.3,3.8,5.0,0.15,-0.06,0.0,0.0,"",0.0,,,,,,,00-0037805
+WR,Elic Ayomanor,TEN,5.8,"",100,6.3,6.7,9.0,0.13,0.0,0.0,0.0,"",0.0,,,,,,,00-0040170
+RB,Samaje Perine,CIN,6.0,"",100,6.7,7.0,8.6,-0.42,-0.26,0.0,0.0,"",0.0,,,,,,,00-0033526
+TE,Josh Cuevas,BAL,3.4,"",100,3.5,4.2,2.8,-0.05,-0.0,0.0,0.0,"",0.0,,,,,,,00-0040887
+TE,Nate Adkins,DEN,3.3,"",100,3.2,3.7,1.5,0.11,-0.01,0.0,0.0,"",0.0,,,,,,,00-0038783
+TE,Drew Sample,CIN,3.3,"",100,3.7,4.4,2.4,0.14,-0.26,0.0,0.0,"",0.0,,,,,,,00-0035631
+TE,Tyler Conklin,DET,3.3,"",100,3.1,1.6,2.3,-0.08,0.23,0.0,0.0,"",0.0,,,,,,,00-0034270
+TE,Gavin Bartholomew,MIN,3.2,"",100,3.7,4.6,5.0,-0.44,-0.03,0.0,0.0,"",0.0,,,,,,,00-0040215
+TE,Adam Trautman,DEN,3.2,"",100,3.1,2.8,3.6,0.11,-0.01,0.0,0.0,"",0.0,,,,,,,00-0036422
+TE,Charlie Kolar,LAC,3.1,"",100,2.8,3.1,1.1,0.3,0.01,0.0,0.0,"",0.0,,,,,,,00-0038046
+TE,Jack Endries,CIN,3.1,"",100,3.6,4.4,5.4,0.14,-0.26,0.0,0.0,"",0.0,,,,,,,00-0041116
+WR,Michael Pittman,PIT,5.4,"",100,5.5,4.5,3.4,0.1,-0.0,0.0,0.0,"",0.0,,,,,,,00-0036252
+WR,Max Hurleman,PIT,5.4,"",100,5.4,8.6,8.6,0.1,-0.0,0.0,0.0,"",0.0,,,,,,,00-0040618
+WR,Andrei Iosivas,CIN,5.2,"",100,5.6,4.9,5.4,-0.18,-0.0,0.0,0.0,"",0.0,,,,,,,00-0038619
+TE,Ian Thomas,LV,2.9,Questionable,76,3.6,4.7,4.3,-0.0,0.22,0.0,0.0,"Questionable, est. return Dec 13 (Thomas (ankle) is questionable to return to Sunday's game against Cleveland. (ESPN))",0.0,,,,,,,00-0034365
+TE,Stephen Carlson,CHI,2.8,"",100,2.6,2.7,2.7,0.07,0.34,0.0,-0.07,"",0.0,,,,,,,00-0035039
+TE,Kylen Granson,TEN,2.8,"",100,1.9,0.0,0.0,0.5,0.39,0.0,0.0,"",0.0,,,,,,,00-0036876
+RB,Sione Vaki,DET,5.4,"",100,3.7,3.7,3.8,0.2,0.23,0.0,1.29,"",0.0,,,,,,,00-0039364
+WR,Tory Horton,SEA,5.1,"",100,5.3,4.9,3.9,-0.08,-0.0,0.0,0.0,"",0.0,,,,,,,00-0040648
+TE,Brock Wright,DET,2.7,"",100,2.6,2.1,2.5,-0.08,0.23,0.0,0.0,"",0.0,,,,,,,00-0036754
+RB,Devin Singletary,NYG,5.3,"",100,6.0,6.2,5.4,-0.36,-0.26,0.0,0.0,"",0.0,,,,,,,00-0035250
+QB,J.J. McCarthy,NYG,12.8,"",100,15.9,15.5,17.3,-0.11,-2.74,-0.08,0.0,"",0.0,,,,,,,00-0039923
+RB,Rachaad White,WAS,5.2,"",100,5.4,7.1,0.9,-0.13,-0.04,0.0,-0.01,"",0.0,,,,,,,00-0037256
+WR,Jahan Dotson,ATL,4.9,Questionable,79,6.6,7.3,8.1,-0.04,-0.0,0.0,-0.25,"Questionable, est. return Dec 13 (questionable (ESPN))",0.0,,,,,,,00-0037741
+WR,Tai Felton,MIN,4.9,"",100,4.6,4.2,6.6,0.25,-0.0,0.0,0.0,"",0.0,,,,,,,00-0040154
+WR,Calvin Ridley,TEN,4.8,"",100,5.2,4.4,7.2,0.13,0.0,0.0,0.0,"",0.0,,,,,,,00-0034837
+WR,Rashid Shaheed,SEA,4.8,"",100,5.0,4.8,2.0,-0.08,-0.0,0.0,0.0,"",0.0,,,,,,,00-0037545
+WR,Van Jefferson,WAS,4.7,"",100,4.4,5.1,6.8,0.02,-0.0,0.0,-0.02,"",0.0,,,,,,,00-0036415
+RB,Mike Washington Jr.,LV,5.0,"",100,4.6,4.0,3.3,0.24,0.22,0.0,0.0,"",0.0,,,,,,,00-0040878
+WR,Brian Thomas Jr.,JAX,4.7,"",100,4.8,4.6,3.5,-0.19,-0.0,0.0,0.06,"",0.0,,,,,,,00-0039893
+WR,Savion Williams,GB,4.7,"",100,4.9,6.2,3.6,-0.13,0.0,0.0,0.0,"",0.0,,,,,,,00-0040009
+TE,Grant Calcaterra,PHI,2.3,"",100,2.2,0.0,0.0,-0.02,0.16,0.0,0.0,"",0.0,,,,,,,00-0037086
+WR,Xavier Smith,LA,4.6,"",100,3.2,2.5,4.9,-0.07,-0.0,0.0,1.41,"",0.0,,,,,,,00-0038359
+TE,Oscar Delp,NO,2.2,"",100,2.3,1.0,0.5,0.14,-0.1,0.0,-0.05,"",0.0,,,,,,,00-0041041
+QB,Matthew Stafford,LA,12.3,Questionable,79,20.4,19.0,14.5,0.03,-2.5,-2.4,0.0,"Questionable, est. return Dec 13 (Stafford did not undergo any tests or evaluations on his right shoulder after Thursday's loss to the Chiefs, Sarah Barshop of ESPN.com reports. (ESPN))",0.0,,,,,,,00-0026498
+WR,Ja'Kobi Lane,BAL,4.5,"",100,4.7,4.5,3.8,-0.21,-0.0,0.0,0.0,"",0.0,,,,,,,00-0040870
+TE,David Martin-Robinson,TEN,2.1,"",100,1.2,0.0,0.0,0.5,0.39,0.0,0.0,"",0.0,,,,,,,00-0039648
+WR,Xavier Restrepo,TEN,4.4,"",100,4.8,4.2,5.0,0.13,0.0,0.0,0.0,"",0.0,,,,,,,00-0040522
+WR,Isaac TeSlaa,DET,4.4,"",100,4.3,4.8,3.6,0.35,0.0,0.0,0.0,"",0.0,,,,,,,00-0040669
+WR,Marquise Brown,PHI,4.4,"",100,4.2,3.1,3.8,0.02,0.0,0.0,0.0,"",0.0,,,,,,,00-0035662
+TE,Cade Stover,HOU,2.0,"",100,1.3,0.9,0.0,0.66,0.0,0.0,0.0,"",0.0,,,,,,,00-0039359
+WR,Darnell Mooney,NYG,4.3,"",100,4.8,4.1,4.9,-0.47,-0.0,0.0,0.0,"",0.0,,,,,,,00-0036309
+WR,Isaiah Williams,NYJ,4.3,"",100,4.4,4.6,2.7,-0.09,-0.0,0.0,0.0,"",0.0,,,,,,,00-0039451
+WR,Tez Johnson,TB,4.3,"",100,4.3,4.2,2.0,-0.05,-0.0,0.0,0.0,"",0.0,,,,,,,00-0040237
+WR,Chris Bell,MIA,4.3,"",100,4.1,4.2,5.7,-0.08,-0.0,0.0,0.0,"",0.0,,,,,,,00-0041525
+TE,Bauer Sharp,TB,1.9,"",100,1.9,1.2,3.0,0.09,-0.07,0.0,0.0,"",0.0,,,,,,,00-0041094
+TE,Luke Farrell,SF,1.9,"",100,2.4,1.8,4.3,-0.5,-0.0,0.0,0.0,"",0.0,,,,,,,00-0036887
+TE,Austin Hooper,ATL,1.8,Questionable,65,3.4,3.2,1.8,0.14,-0.43,0.0,-0.13,"Questionable, est. return Dec 13 (Hooper is being evaluated for a possible concussion and is questionable to return to Sunday's game against the Lions, William McFadden of the Falcons' (ESPN))",0.0,,,,,,,00-0032392
+TE,Qadir Ismail,CHI,1.8,"",100,1.6,0.0,0.0,0.07,0.34,0.0,-0.04,"",0.0,,,,,,,00-0039843
+RB,Rico Dowdle,PIT,4.5,Questionable,69,7.2,7.1,4.7,-0.43,-0.27,0.0,0.0,"Questionable, est. return Dec 14 (Steelers head coach Mike McCarthy confirmed Monday that Dowdle is in ""good spirits"" after entering concussion protocol following Sunday's 13-10 win ov (ESPN))",0.0,,,,,,,00-0036139
+TE,Johnny Mundt,PHI,1.8,"",100,1.7,1.1,0.5,-0.02,0.16,0.0,0.0,"",0.0,,,,,,,00-0033246
+WR,Jalen Nailor,LV,4.1,"",100,4.0,4.0,2.1,0.11,0.0,0.0,0.0,"",0.0,,,,,,,00-0037291
+TE,Brevin Jordan,HOU,1.7,"",100,1.1,0.6,0.3,0.66,0.0,0.0,0.0,"",0.0,,,,,,,00-0036556
+RB,Keaton Mitchell,LAC,4.4,"",100,4.2,4.9,1.3,0.19,0.01,0.0,0.0,"",0.0,,,,,,,00-0038454
+WR,Devontez Walker,BAL,4.1,"",100,4.3,4.9,5.7,-0.21,-0.0,0.0,0.0,"",0.0,,,,,,,00-0039792
+WR,Colbie Young,CIN,4.1,"",100,4.4,4.1,5.9,-0.18,-0.0,0.0,0.0,"",0.0,,,,,,,00-0041069
+WR,Efton Chism III,NE,4.0,"",100,4.4,5.6,7.5,-0.33,-0.0,0.0,0.0,"",0.0,,,,,,,00-0040563
+RB,Ameer Abdullah,JAX,4.3,"",100,4.4,2.6,5.8,0.06,-0.13,0.0,0.0,"",0.0,,,,,,,00-0032104
+TE,Blake Whiteheart,CLE,1.6,"",100,1.6,1.6,0.0,-0.03,0.12,0.0,0.0,"",0.0,,,,,,,00-0038710
+WR,Theo Wease Jr.,LAC,4.0,"",100,3.7,2.2,2.2,0.33,0.0,0.0,0.0,"",0.0,,,,,,,00-0040311
+TE,Tanner Koziol,JAX,1.6,"",100,2.1,2.2,1.9,-0.23,-0.13,0.0,0.0,"",0.0,,,,,,,00-0041084
+WR,Zavion Thomas,CHI,3.9,"",100,4.0,3.3,7.5,-0.05,0.0,0.0,-0.1,"",0.0,,,,,,,00-0041051
+RB,Kaelon Black,SF,4.2,"",100,4.5,5.0,2.4,-0.32,-0.0,0.0,0.0,"",0.0,,,,,,,00-0041052
+TE,Will Kacmarek,MIA,1.5,"",100,1.8,1.1,1.4,0.03,-0.22,0.0,0.0,"",0.0,,,,,,,00-0041524
+TE,Mark Redman,GB,1.5,"",100,1.8,1.5,1.5,-0.24,0.01,0.0,0.0,"",0.0,,,,,,,00-0040598
+WR,Xavier Gipson,NYG,3.9,"",100,4.4,6.9,6.9,-0.47,-0.0,0.0,0.0,"",0.0,,,,,,,00-0038496
+TE,Pharaoh Brown,IND,1.5,"",100,1.9,1.7,1.7,-0.26,-0.09,0.0,0.0,"",0.0,,,,,,,00-0033439
+WR,Elijah Moore,PHI,3.9,"",100,3.7,3.6,4.3,0.02,0.0,0.0,0.0,"",0.0,,,,,,,00-0036980
+TE,Jackson Hawes,BUF,1.4,"",100,1.8,0.5,0.6,-0.28,-0.11,0.0,0.0,"",0.0,,,,,,,00-0040194
+TE,Keleki Latu,BUF,1.4,"",100,1.8,1.4,1.3,-0.28,-0.11,0.0,0.0,"",0.0,,,,,,,00-0040363
+WR,CJ Daniels,LA,3.7,"",100,2.0,1.6,1.6,-0.07,-0.0,0.0,1.81,"",0.0,,,,,,,00-0041399
+TE,Eric Saubert,SEA,1.4,"",100,1.4,1.2,0.9,0.05,-0.0,0.0,0.0,"",0.0,,,,,,,00-0033576
+TE,Payne Durham,TB,1.3,"",100,1.3,0.4,0.5,0.09,-0.07,0.0,0.0,"",0.0,,,,,,,00-0039050
+TE,Will Mallory,IND,1.3,Questionable,54,2.8,2.0,2.0,-0.26,-0.09,0.0,0.0,"Questionable, est. return Dec 13 (questionable (ESPN))",0.0,,,,,,,00-0038394
+TE,Charlie Woerner,ATL,1.3,"",100,1.7,1.7,1.4,0.14,-0.43,0.0,-0.07,"",0.0,,,,,,,00-0036429
+WR,Dohnte Meyers,CIN,3.6,"",100,3.9,4.9,2.0,-0.18,-0.0,0.0,0.0,"",0.0,,,,,,,00-0040785
+TE,Jake Briningstool,KC,1.2,"",100,1.1,0.9,0.0,0.26,0.05,0.0,0.0,"",0.0,,,,,,,00-0040081
+WR,John Metchie III,CAR,3.6,"",100,3.6,4.0,2.4,0.02,0.0,0.0,0.0,"",0.0,,,,,,,00-0037614
+WR,Jalen McMillan,TB,3.5,"",100,3.6,0.0,0.0,-0.05,-0.0,0.0,0.0,"",0.0,,,,,,,00-0039855
+TE,Max Bredeson,MIN,1.2,"",100,1.6,0.0,0.0,-0.44,-0.03,0.0,0.0,"",0.0,,,,,,,00-0041081
+TE,John Bates,WAS,1.1,"",100,1.3,1.0,0.0,-0.11,-0.04,0.0,-0.01,"",0.0,,,,,,,00-0036628
+WR,Kevin Coleman Jr.,MIA,3.5,"",100,3.4,3.3,1.7,-0.08,-0.0,0.0,0.0,"",0.0,,,,,,,00-0041529
+TE,Carsen Ryan,CLE,1.1,"",100,1.0,0.0,0.0,-0.03,0.12,0.0,0.0,"",0.0,,,,,,,00-0041131
+WR,Jalen Tolbert,MIA,3.4,"",100,3.3,3.3,1.6,-0.08,-0.0,0.0,0.0,"",0.0,,,,,,,00-0037666
+TE,Carter Runyon,LV,1.0,"",100,0.8,0.0,0.0,-0.0,0.22,0.0,0.0,"",0.0,,,,,,,00-0040488
+RB,Raheim Sanders,CLE,3.7,"",100,3.2,3.4,1.2,0.34,0.12,0.0,0.0,"",0.0,,,,,,,00-0040466
+WR,Zachariah Branch,ATL,3.4,"",100,3.6,2.2,2.3,-0.04,-0.0,0.0,-0.14,"",0.0,,,,,,,00-0041044
+WR,Laquon Treadwell,IND,3.4,"",100,3.3,4.3,4.5,0.11,-0.0,0.0,0.0,"",0.0,,,,,,,00-0032951
+WR,Cyrus Allen,KC,3.4,"",100,3.4,3.6,4.2,0.1,0.0,0.0,0.0,"",0.0,,,,,,,00-0040890
+WR,Anthony Gould,IND,3.4,"",100,3.2,2.4,6.2,0.11,-0.0,0.0,0.0,"",0.0,,,,,,,00-0039816
+TE,Zaire Mitchell-Paden,CLE,1.0,"",100,1.0,0.0,0.0,-0.03,0.12,0.0,0.0,"",0.0,,,,,,,00-0037340
+WR,Marvin Mims Jr.,DEN,3.4,"",100,3.5,3.2,3.8,-0.18,-0.0,0.0,0.0,"",0.0,,,,,,,00-0038976
+TE,Ben Yurosek,MIN,1.0,"",100,1.5,1.9,1.3,-0.44,-0.03,0.0,0.0,"",0.0,,,,,,,00-0040509
+WR,Cody White,MIN,3.1,"",100,2.9,4.2,1.1,0.25,-0.0,0.0,0.0,"",0.0,,,,,,,00-0035891
+RB,Will Shipley,PHI,3.4,"",100,3.0,3.6,2.9,0.26,0.16,0.0,0.0,"",0.0,,,,,,,00-0039746
+RB,Chris Brooks,GB,3.3,"",100,3.3,3.6,4.2,0.01,0.01,0.0,0.0,"",0.0,,,,,,,00-0038685
+RB,Kaleb Johnson,GB,3.3,"",100,3.3,3.3,3.2,0.01,0.01,0.0,0.0,"",0.0,,,,,,,00-0040142
+RB,AJ Dillon,PHI,3.3,"",100,2.8,1.8,2.2,0.26,0.16,0.0,0.0,"",0.0,,,,,,,00-0036265
+WR,KeAndre Lambert-Smith,LAC,2.9,"",100,2.6,3.1,3.1,0.33,0.0,0.0,0.0,"",0.0,,,,,,,00-0040184
+WR,Ashton Dulin,IND,2.9,"",100,2.8,3.5,3.0,0.11,-0.0,0.0,0.0,"",0.0,,,,,,,00-0035021
+WR,Troy Franklin,DEN,2.8,"",100,3.0,2.1,1.2,-0.18,-0.0,0.0,0.0,"",0.0,,,,,,,00-0039868
+RB,Roschon Johnson,CHI,3.0,"",100,2.6,4.0,1.3,0.05,0.34,0.0,-0.04,"",0.0,,,,,,,00-0039021
+RB,Jonathon Brooks,CAR,2.9,"",100,2.4,4.0,4.0,0.21,0.24,0.0,0.0,"",0.0,,,,,,,00-0039344
+WR,Dyami Brown,WAS,2.5,"",100,2.3,2.6,2.0,0.02,-0.0,0.0,-0.01,"",0.0,,,,,,,00-0036626
+WR,Deion Burks,IND,2.5,"",100,2.4,1.7,0.9,0.11,-0.0,0.0,0.0,"",0.0,,,,,,,00-0041132
+WR,Tylan Wallace,CLE,2.4,"",100,2.3,2.2,3.4,0.17,0.0,0.0,0.0,"",0.0,,,,,,,00-0036630
+RB,Seth McGowan,IND,2.7,Questionable,72,3.8,4.4,8.9,0.04,-0.09,0.0,0.0,"Questionable, est. return Dec 13 (questionable (ESPN))",0.0,,,,,,,00-0041125
+RB,Emari Demercado,HOU,2.7,"",100,2.7,2.1,2.5,-0.05,0.0,0.0,0.0,"",0.0,,,,,,,00-0038705
+WR,Kyle Williams,NE,2.4,"",100,2.7,3.2,0.0,-0.33,-0.0,0.0,0.0,"",0.0,,,,,,,00-0040131
+RB,Salvon Ahmed,CHI,2.6,"",100,2.2,4.8,4.8,0.05,0.34,0.0,-0.03,"",0.0,,,,,,,00-0036020
+QB,Mason Rudolph,PIT,10.1,"",100,12.1,14.2,9.8,-0.04,-2.85,1.2,0.0,"",0.0,,,,,,,00-0034771
+WR,Tyrell Shavers,BUF,2.2,"",100,2.2,0.7,0.7,0.08,-0.0,0.0,0.0,"",0.0,,,,,,,00-0038679
+WR,Brennan Presley,LA,2.2,"",100,0.5,0.0,0.0,-0.07,-0.0,0.0,1.82,"",0.0,,,,,,,00-0040597
+RB,Jaylen Wright,MIA,2.5,"",100,2.6,1.2,1.5,0.09,-0.22,0.0,0.0,"",0.0,,,,,,,00-0039874
+RB,Ray Davis,BUF,2.4,"",100,2.4,1.3,0.8,0.14,-0.11,0.0,0.0,"",0.0,,,,,,,00-0039875
+WR,Ray-Ray McCloud,CHI,2.1,Sleeper: Questionable,100,2.2,,,-0.05,0.0,0.0,-0.05,Sleeper: Questionable,0.0,,,,,,,00-0034407
+WR,Isaiah Bond,CLE,2.1,"",100,2.0,1.7,0.0,0.17,0.0,0.0,0.0,"",0.0,,,,,,,00-0040782
+WR,Bo Melton,GB,2.1,"",100,2.2,1.8,4.3,-0.13,0.0,0.0,0.0,"",0.0,,,,,,,00-0037091
+RB,Tyler Badie,DEN,2.3,"",100,2.2,2.9,1.4,0.09,-0.01,0.0,0.0,"",0.0,,,,,,,00-0037085
+RB,Trevor Etienne,CAR,2.2,"",100,1.8,1.3,0.8,0.21,0.24,0.0,0.0,"",0.0,,,,,,,00-0040644
+RB,Corey Kiner,NE,2.2,"",100,2.9,3.2,2.3,-0.33,-0.35,0.0,0.0,"",0.0,,,,,,,00-0040556
+K,Matthew Wright,TEN,0.6,No games yet,15,3.5,,,0.0,0.67,0.0,0.0,"",0.0,,,,,,,00-0035189
+WR,Mitchell Tinsley,CIN,1.9,"",100,2.1,2.8,1.0,-0.18,-0.0,0.0,0.0,"",0.0,,,,,,,00-0038839
+WR,Tim Patrick,NYJ,1.9,"",100,2.0,2.2,1.3,-0.09,-0.0,0.0,0.0,"",0.0,,,,,,,00-0033375
+RB,DJ Giddens,IND,2.1,"",100,2.2,2.4,2.4,0.04,-0.09,0.0,0.0,"",0.0,,,,,,,00-0040179
+WR,Myles Price,MIN,1.7,Questionable,46,3.5,3.6,8.9,0.25,-0.0,0.0,0.0,"Questionable, est. return Dec 10 (Price (groin) did not participate in Monday's estimated practice. (ESPN))",0.0,,,,,,,00-0040506
+WR,Chris Blair,ATL,1.7,"",100,1.9,1.2,2.5,-0.04,-0.0,0.0,-0.07,"",0.0,,,,,,,00-0036463
+RB,Sean Tucker,TB,2.0,"",100,2.1,3.1,0.6,-0.11,-0.07,0.0,0.0,"",0.0,,,,,,,00-0038951
+QB,Tommy DeVito,NE,9.5,Fill-in starter,100,11.3,18.5,18.5,-0.2,-3.09,1.45,0.0,"Fill-in starter, until Drake Maye returns, est. return Dec 27",0.0,,,,,,,00-0038476
+WR,J. Michael Sturdivant,GB,1.6,"",100,1.7,1.6,3.2,-0.13,0.0,0.0,0.0,"",0.0,,,,,,,00-0040948
+K,Justin Tucker,KC,0.3,Practice squad,5,5.8,10.0,10.0,0.0,0.08,0.0,0.0,"",0.0,,,,,,,00-0029597
+WR,Andrew Armstrong,KC,1.5,"",100,1.5,1.9,0.0,0.1,0.0,0.0,0.0,"",0.0,,,,,,,00-0040298
+WR,Brycen Tremayne,CAR,1.5,"",100,1.5,1.8,0.5,0.02,0.0,0.0,0.0,"",0.0,,,,,,,00-0038840
+QB,Andy Dalton,ATL,9.3,Fill-in starter,100,10.8,14.4,6.7,-0.05,-4.02,1.65,1.2,"Fill-in starter, until Michael Penix Jr. returns, est. return Dec 20",0.0,,,,,,,00-0027973
+WR,Quez Watkins,IND,1.4,"",100,1.3,1.8,1.8,0.11,-0.0,0.0,0.0,"",0.0,,,,,,,00-0036271
+RB,LeQuint Allen Jr.,JAX,1.6,"",100,1.7,0.7,1.3,0.06,-0.13,0.0,0.0,"",0.0,,,,,,,00-0040238
+WR,Jahdae Walker,CHI,1.3,"",100,1.4,0.9,0.0,-0.05,0.0,0.0,-0.03,"",0.0,,,,,,,00-0040277
+WR,Bryce Lance,NO,1.3,"",100,1.3,1.9,-0.7,0.11,-0.0,0.0,-0.03,"",0.0,,,,,,,00-0041067
+K,Blake Grupe,LA,0.0,Out for season,0,8.6,4.0,4.0,0.0,-0.61,0.0,0.0,"Injured Reserve, est. return Feb 15 (Rams head coach Sean McVay announced Monday that Grupe will miss the remainder of the season after sustaining a torn ACL in Sunday's 18-16 loss to the (ESPN))",0.0,,,,,,,00-0038905
+K,Harrison Butker,KC,0.0,Sleeper: Out,0,8.6,7.9,7.0,0.0,0.08,0.0,0.0,Sleeper: Out,0.0,,,,,,,00-0033303
+K,Tyler Loop,BAL,0.0,Injured Reserve,0,8.9,8.6,5.0,0.0,-0.01,0.0,0.0,"Injured Reserve, est. return Dec 13 (Head coach Jesse Minter told reporters Monday that the Ravens will make a decision after the Week 13 bye on whether to activate Loop (groin) from inju (ESPN))",0.0,,,,,,,00-0040074
+WR,Josh Kelly,HOU,1.3,"",100,1.2,1.7,1.7,0.09,0.0,0.0,0.0,"",0.0,,,,,,,00-0040049
+WR,C.J. Williams,JAX,1.2,"",100,1.0,1.0,1.0,-0.19,-0.0,0.0,0.43,"",0.0,,,,,,,00-0041106
+WR,Jeshaun Jones,MIN,1.2,"",100,1.0,1.5,2.0,0.25,-0.0,0.0,0.0,"",0.0,,,,,,,00-0039710
+WR,Olamide Zaccheaus,ATL,1.2,"",100,1.3,1.1,1.2,-0.04,-0.0,0.0,-0.05,"",0.0,,,,,,,00-0035208
+RB,Khalil Herbert,ATL,1.4,"",100,1.9,2.4,1.9,0.02,-0.43,0.0,-0.05,"",0.0,,,,,,,00-0036906
+WR,Velus Jones Jr.,SEA,1.0,"",100,1.0,1.4,1.8,-0.08,-0.0,0.0,0.0,"",0.0,,,,,,,00-0037745
+RB,DJ Herman,MIA,1.2,"",100,1.4,1.7,1.8,0.09,-0.22,0.0,0.0,"",0.0,,,,,,,00-0041436
+RB,CJ Donaldson,NO,1.2,Questionable,60,1.7,2.1,2.9,0.41,-0.1,0.0,-0.02,"Questionable, est. return Dec 13 (Saints coach Kellen Moore said Monday that Donaldson's knee injury isn't believed to be a long-term issue, but he could miss some time, Katherine Terr (ESPN))",0.0,,,,,,,00-0041326
+RB,Ronnie Rivers,LA,1.2,"",100,1.6,2.9,2.7,-0.09,-0.35,0.0,-0.01,"",0.0,,,,,,,00-0037557
+RB,Isaiah Davis,NYJ,1.2,"",100,1.4,1.5,0.0,-0.18,-0.06,0.0,0.0,"",0.0,,,,,,,00-0039798
+RB,Davon Booth,IND,1.1,"",100,1.1,1.7,1.7,0.04,-0.09,0.0,0.0,"",0.0,,,,,,,00-0041277
+RB,Amar Johnson,LAC,1.1,"",100,0.9,0.0,0.0,0.19,0.01,0.0,0.0,"",0.0,,,,,,,00-0040039
+QB,Kyle McCord,MIA,8.6,"",100,10.1,10.8,10.2,0.02,-3.18,1.87,0.0,"",0.0,,,,,,,00-0040014
+RB,Nicholas Singleton,TEN,1.0,"",100,0.8,0.5,0.3,-0.11,0.39,0.0,0.0,"",0.0,,,,,,,00-0040886
+RB,Kaytron Allen,MIA,1.0,"",100,1.1,1.5,1.0,0.09,-0.22,0.0,0.0,"",0.0,,,,,,,00-0041096
+RB,Lan Larison,NE,1.0,"",100,1.6,2.3,3.4,-0.33,-0.35,0.0,0.0,"",0.0,,,,,,,00-0040568
+RB,Jaydn Ott,KC,1.0,"",100,1.0,0.8,1.0,-0.05,0.05,0.0,0.0,"",0.0,,,,,,,00-0040959
+QB,Ty Simpson,LA,3.3,Backup QB (depth chart),21,15.7,,,0.32,-0.0,0.0,0.0,"",0.0,,,,,,,00-0041568
+QB,Tyson Bagent,CHI,3.0,Backup QB (depth chart),28,10.0,6.5,5.1,-0.12,0.0,0.0,0.8,"",0.0,,,,,,,00-0038416
+QB,Marcus Mariota,WAS,1.8,Backup QB (depth chart),12,15.3,18.9,8.2,-0.04,-0.0,0.0,0.0,"",0.0,,,,,,,00-0032268
+QB,Brett Rypien,LV,0.5,Practice squad,5,3.8,,,0.04,1.47,4.02,0.0,"",0.0,,,,,,,00-0034955
+QB,Clayton Tune,BUF,0.4,Practice squad,5,3.2,,,-0.08,0.13,4.2,0.0,"",0.0,,,,,,,00-0038582
+QB,Daniel Jones,ATL,0.1,Practice squad,5,10.4,10.7,9.2,-0.05,-4.02,-4.28,0.0,"",0.0,,,,,,,00-0035710
+QB,Drake Maye,NE,0.0,Out,0,23.0,25.1,18.9,-0.2,-3.09,-8.56,0.0,"Out, est. return Dec 27 (out (ESPN))",0.0,,,,,,,00-0039851
+QB,Aidan O'Connell,LV,0.0,Backup QB (depth chart),0,11.4,,,0.49,0.0,0.0,0.17,"",0.0,,,,,,,00-0038579
+QB,Carson Wentz,MIN,0.0,Sleeper: Out,0,13.1,10.3,2.2,-0.06,-0.28,-5.19,0.0,Sleeper: Out,0.0,,,,,,,00-0032950
+QB,Joe Flacco,CIN,0.0,Backup QB (depth chart),0,16.0,,0.9,-0.76,-0.0,0.0,0.79,"",0.0,,,,,,,00-0026158
