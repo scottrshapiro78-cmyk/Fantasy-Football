@@ -3,7 +3,8 @@ PYTHONPATH=src python3 scripts/expert_scorecard.py <week>
 Set = players in the frozen weekly tracking snapshot who PLAYED (have a stat row) and whose pre-play projection >= 5.
 Each outside source is scored on the players it covers, with the model on that same set (head-to-head).
 Projections are compared before the play-chance discount (all sources project assuming he plays), i.e. proj/play.
-Appends to /mnt/project-files/ff-model/expert_scorecard.csv."""
+Appends to /mnt/project-files/ff-model/expert_scorecard.csv.
+Rank-only files (no points, e.g. RotoBaller wk13) are skipped with a note; rank_scorecard.py grades them."""
 import re, sys, glob
 import numpy as np, pandas as pd, polars as pl
 from ffmodel.config import DATA
@@ -25,7 +26,10 @@ for lg in ["burbs", "cbs"]:
         f = pd.concat(fbg); src["Footballguys"] = f.assign(k=f.Player.map(norm)).drop_duplicates("k").set_index("k").Points
     if lg == "burbs":
         for f in glob.glob(f"{EX}rotoballer_weekly_ppr_2026wk{WK}.csv"):
-            r = pd.read_csv(f); src["RotoBaller"] = r.assign(k=r.Player.map(norm)).drop_duplicates("k").set_index("k").PTS
+            r = pd.read_csv(f)
+            if "PTS" not in r:  # rank-only file (no point projections): graded by rank_scorecard.py, not here
+                print(f"skip RotoBaller {lg}: {f.split('/')[-1]} has ranks only, no PTS column"); continue
+            src["RotoBaller"] = r.assign(k=r.Player.map(norm)).drop_duplicates("k").set_index("k").PTS
         for f in glob.glob(f"{EX}yahoo_weekly_2026wk{WK}_burbs.csv"):
             y = pd.read_csv(f); y = y[y.yahoo_pts > 0]; src["Yahoo"] = y.assign(k=y.player.map(norm)).drop_duplicates("k").set_index("k").yahoo_pts
     base = dict(week=WK, league=lg)
