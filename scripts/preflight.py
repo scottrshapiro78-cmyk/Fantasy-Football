@@ -191,7 +191,9 @@ def run(league, names, week=None, today=None):
         age = (now.date() - _mtime(wf).date()).days
         cons = model["Consensus"].notna().mean() if "Consensus" in model else 0
         print(f"  {'Model':12s} {wf.name}  built {_mtime(wf):%a %b %d %H:%M} ET{'  STALE (%d days)' % age if age > MAX_AGE else ''}; "
-              f"FantasyPros consensus blended: {'yes' if cons > 0.3 else 'NO'}")
+              f"FantasyPros consensus blended: {'yes' if cons > 0.3 else 'NO'}"
+              + (f"; experts blended: {', '.join(c.replace(' (model scale)', '') for c in model.columns if c.endswith('(model scale)') and model[c].notna().any())}"
+                 if any(c.endswith("(model scale)") for c in model.columns) else ""))
         if age > MAX_AGE:
             say.append(f"the model's week {week} file was built {_mtime(wf):%b %d}; injury statuses in it are from then")
         if cons <= 0.3:
