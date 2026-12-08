@@ -88,6 +88,9 @@ def read_log() -> list[dict]:
 def log(task: str, week=None, league: str = "", status: str = "ok", outputs=(), fingerprint: str = "",
         note: str = "", render_state: bool = True) -> dict:
     """Append one finished run to run_log.csv and refresh STATE.md. Never raises (logging must not break a build)."""
+    uncopied = not_in_project_folder(outputs)
+    if uncopied:  # Dec 7: the wk13 weather build was logged but never copied, so its numbers were lost
+        note = f"{note} | NOT COPIED to project folder yet: {', '.join(uncopied)}".strip(" |")
     row = {"time_et": now_et().strftime("%Y-%m-%d %H:%M"), "task": task, "week": "" if week is None else str(week),
            "league": league, "status": status, "outputs": ";".join(str(Path(o).name) for o in outputs),
            "fingerprint": fingerprint, "branch": _git("rev-parse", "--abbrev-ref", "HEAD"),
@@ -106,6 +109,21 @@ def log(task: str, week=None, league: str = "", status: str = "ok", outputs=(), 
     except Exception as e:  # noqa: BLE001
         print(f"state log failed (run still counts): {e}")
     return row
+
+
+def not_in_project_folder(outputs=()) -> list[str]:
+    """Names of outputs built outside the project folder whose project-folder copy is missing or older than the build."""
+    if not mounted() or os.environ.get("FF_COPY_PENDING"):
+        return []
+    out = []
+    for o in outputs:
+        o = Path(o)
+        if not o.exists() or o.parent.resolve() == PF.resolve():
+            continue
+        c = PF / o.name
+        if not c.exists() or c.stat().st_mtime < o.stat().st_mtime - 1:
+            out.append(o.name)
+    return out
 
 
 def last(task: str, week=None, league: str | None = None, ok_only: bool = True) -> dict | None:

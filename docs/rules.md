@@ -7,9 +7,9 @@ Add a rule here AND in check_rules.py when Scott gives a new one.
 2. Never offer an injured player (Out / IR / Doubtful) in a trade.
 3. News that mentions "Scott" in `data/input/news_2026.tsv` outranks the injury feed until a newer official report; the rankings must show it.
 4. Add/drop advice must fit the Yahoo roster (15 spots + IR; 1 QB, 2 RB, 3 WR, 1 TE, 1 FLEX, 1 K, 1 DEF) and never leave a starting slot without a player. Check with `check_plan()` before advising.
-5. Model changes (e.g. adding snap share to TE projections): adopt only if the leave-one-season-out average miss drops by at least 2% on 2018-2025 (or every season the model backtest covers), measured against the model's own projections, not a simpler points-only baseline, report the numbers to Scott first, and log the result in `docs/technique_backlog.md`.
+5. Model changes (e.g. adding snap share to TE projections): adopt only if the leave-one-season-out average miss drops by at least 2% on 2018-2025 (or every season the model backtest covers), measured against the model's own projections, not a simpler points-only baseline, report the numbers to Scott first, and log the result in `docs/technique_backlog.md`. Exceptions Scott approved anyway are listed in `/mnt/project-files/ff-model/decisions/approvals_2026.csv` (Dec 6: Weather Adj in Wk Proj, merged; Lineup Out Adj in Wk Proj, PR 11, not merged as of Dec 7).
 6. Tell Scott when data is stale or missing; label guesses; the Wednesday injury report overrides unconfirmed news.
-7. Before ANY add/drop advice, run `PYTHONPATH=src python3 scripts/check_rules.py plan <week> "Add1,Add2" "Drop1"`. It checks this week and next with byes and injuries counted (a player on bye or Out does not fill a starting slot), the roster cap, the keep-list and K/DEF/QB/TE availability. If it prints a problem, do not give the advice. The roster used is `burbs_rosters_2026wk<N>.csv` plus `data/input/burbs_my_moves.csv` (moves Scott has confirmed).
+7. Before ANY add/drop advice, run `PYTHONPATH=src python3 scripts/check_rules.py plan <week> "Add1,Add2" "Drop1"`. It checks this week and next with byes and injuries counted (a player on bye or Out does not fill a starting slot), the roster cap, the keep-list and K/DEF/QB/TE availability. If it prints a problem, do not give the advice. The roster used is `burbs_rosters_2026wk<N>.csv` plus `data/input/burbs_my_moves.csv` and the `confirmed` Burbs rows of `/mnt/project-files/ff-model/decisions/moves_2026.csv` (moves Scott has confirmed; src/ffmodel/ledger.py).
 8. Waiver bids, add/drop and trade advice use only numbers the pipeline produced (ROS / weekly files, trade_finder, playoff_sim). A hand-applied adjustment (e.g. the Nov 17 "+2.5 Brissett bump" on Andrews) must be shown as a separate line: "untested adjustment: +X a game, based on N games", next to the pipeline number, and the bid must be sized off the pipeline number unless the adjustment has passed rule 5. (Added Nov 18 after Scott overpaid for Andrews on an untested bump.)
 9. Player teams come from this season's NFL rosters. A player on no 2026 roster with no 2026 games (released/unsigned, e.g. Tyreek Hill) is dropped from the rankings, never shown under his old team.
 10. Use data already on file before saying it is missing: league schedule (playoff_sim.py SCHED), standings and rosters in data/input, FAB history (Nov 16 transactions paste), league settings (config). Burbs playoff odds come from playoff_sim.py only.
@@ -37,6 +37,15 @@ Add a rule here AND in check_rules.py when Scott gives a new one.
    playoff_sim, trade_finder; `scripts/state.py log` for anything else), and each upload is recorded with
    `scripts/state.py file-upload` once saved. A new workaround goes in STATE.md's Workarounds list and in
    decision_workflow.md.
+18. Record every decision (Dec 7 2026, after a grading session guessed Scott's week 13 QB because the final call lived only
+   in chat; Scott: "audit any other processes that haven't been updated to avoid this"). A decision or fact that exists only
+   in a chat is written to a file in the same turn: every pasted roster, lineup, standings or free-agent list -> its file in the project folder
+   before answering (`<league>_rosters_2026wk<N>.csv`, `inputs/<league>_standings_2026wk<N>.csv`, `free_agents_<league>_2026wk<N>.csv`;
+   Dec 7, Scott: "these were both pasted yesterday"); final start/sit -> `decisions/lineups_2026.csv`; adds, drops, FAAB bids,
+   IR moves and trade offers with their outcomes -> `decisions/moves_2026.csv`; Scott's approvals of rules, model changes and
+   2% exceptions, with PR and merge status -> `decisions/approvals_2026.csv`; anything we still need from him -> STATE.md
+   "Open questions for Scott". A feature is live only once its PR is merged into main. A model number quoted in an answer
+   must be in a file in the project folder (the run log flags `NOT COPIED`). See decision_workflow.md "Record every decision".
 
 ## Data coverage (check before choosing a study window, rule 14)
 

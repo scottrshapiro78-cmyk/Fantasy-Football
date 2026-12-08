@@ -64,7 +64,7 @@ Model-wide study results (schedule strength, tough defenses, refits, techniques 
 ## Lineup / roster mechanics
 - Yahoo locks each player at his own kickoff; a bench player whose game started cannot replace a late scratch.
   A backup for a Sunday-late player must play later (Monday night). (Nov 21, Gesicki as Bowers' fallback.)
-- Roster moves go in data/input/burbs_my_moves.csv (add / drop / ir). IR slot does not count against 15.
+- Roster moves go in /mnt/project-files/ff-model/decisions/moves_2026.csv (add / drop / ir / activate / trade_in / trade_out / bid, with status; since Dec 7) or the older data/input/burbs_my_moves.csv. IR slot does not count against 15.
 
 ## Kickers
 - **ROS kicker rankings from offensive opportunities; does defense strength matter?** Nov 18, 2021-2025 games.
