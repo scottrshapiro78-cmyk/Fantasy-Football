@@ -16,7 +16,7 @@ import polars as pl
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill
 
-from ffmodel import data, expert, fillin, freshness, playchance, ros, state, weather
+from ffmodel import data, expert, fillin, freshness, lines, playchance, ros, state, weather
 from ffmodel.board import _tiers
 from ffmodel.config import DATA, load_leagues
 from ffmodel.guide import GUIDE, add_guide
@@ -64,6 +64,22 @@ TEAMS = {
 }
 
 sch = data.schedules([season]).filter(pl.col("game_type") == "REG")
+# Live betting lines (ffmodel.lines, Dec 6 2026): this week's spread and over/under from ESPN's scoreboard (sportsbook
+# partner, with fetch time), replacing the nflverse schedule line, which is only as fresh as nflverse's last update.
+# Falls back to the last logged pre-game line, then nflverse, per game; changed lines go to data/tracking/lines_log_<season>.csv.
+try:
+    LN = lines.fetch_week(season, week, sch)
+except Exception as e:  # noqa: BLE001 - fall back to the last snapshot, never guess
+    LN = lines.load_snapshot(season, week)
+    print(f"LINES: live fetch failed ({str(e)[:80]}); {'using snapshot' if LN else 'nflverse schedule lines'}")
+if LN:
+    sch = lines.apply(sch, LN, week)
+    print(f"LINES: {sum(r['source'].startswith('ESPN/') for r in LN)}/{len(LN)} games live from ESPN; sources: "
+          f"{sorted({r['source'].split(' (')[0] for r in LN})}")
+LNT = lines.by_team(LN or [])
+ln_tbl = pl.DataFrame({"team": list(LNT), "line_label": [lines.label(r, t) for t, r in LNT.items()],
+                       "line_move": [lines.team_view(r, t)["move_since_open"] for t, r in LNT.items()]},
+                      schema_overrides={"line_move": pl.Float64}) if LNT else None
 wk = sch.filter(pl.col("week") == week)
 side = lambda t, o, home, imp, oimp: wk.select(pl.col(t).alias("team"), pl.col(o).alias("opp"), pl.lit(home).alias("home"),
                                              "gameday", "gametime", imp.alias("imp"), oimp.alias("opp_imp"))
@@ -77,6 +93,8 @@ avg_oimp = pl.concat([sch.select("week", pl.col("home_team").alias("team"), ai.a
                       sch.select("week", pl.col("away_team").alias("team"), hi.alias("o"))]).filter(
     pl.col("week") <= week).group_by("team").agg(pl.col("o").mean().alias("avg_oimp"))
 games = games.join(avg_imp, on="team").join(avg_oimp, on="team")
+games = (games.join(ln_tbl, on="team", how="left") if ln_tbl is not None
+         else games.with_columns(pl.lit("no line").alias("line_label"), pl.lit(None, dtype=pl.Float64).alias("line_move")))
 byes = sorted(set(sch["home_team"]) - set(games["team"]))
 
 wks = ros._weekly(season).filter(pl.col("week") <= thru)
@@ -92,6 +110,8 @@ GUIDE.update({
     "Base PPG": "His rest-of-season points per game before this week's matchup: preseason projection blended with this season's results and recent role.",
     "Matchup Adj": "Points added (+) or taken away (-) by this opponent: how that defense has done this season against his position (run D for RBs, pass D for QB/WR/TE). For a team defense: how many points that offense gives up to defenses.",
     "Team Implied Pts": "Points Vegas expects his team to score this week (from the over/under and spread). For a team defense: points the opponent is expected to score.",
+    "Line": "This week's betting line from his team's side: spread (- = favoured), over/under, the opening line, then [source, fetch time]. Live from ESPN's scoreboard feed (its sportsbook partner, DraftKings in 2026) when the file was built; after kickoff the last logged pre-game line; nflverse schedule line only if neither is available (the note says why).",
+    "Implied Move": "Change in his team's implied points from the opening line to the line used here (+ = the market expects more scoring). Blank for defenses and when no opening line is given. Every line change seen at a fetch is logged in data/tracking/lines_log_2026.csv.",
     "Vegas Adj": "Points added or taken away because his team's implied total is higher or lower than its usual this season (RB, TE, K, defenses). QBs: 0.45 per point above his team's usual plus 0.21 per point above the league average (Nov 26 2026 refit; the old fit gave QBs none).",
     "Play Chance": "Chance he plays this week: 0% if Out / Doubtful / IR. If Questionable, a fitted chance from what happened to 7,628 listed players 2009-2025: his last practice (full / limited / none), body part (hamstrings and concussions sit more, backs less), position (QBs sit more, WRs less), games he missed in the last 8 weeks and his team's record. Low for practice-squad or players with no games yet.",
     "Teammate Out Adj": "Points added because a teammate may sit this week (weighted by the chance he sits). Backup QB / RB / TE when the starter at his position may sit, and the other WRs when the top WR may sit: his own record in games the starter missed (this season and past seasons), shrunk toward the league average (QB +8.9, RB +5.6, TE +2.0, WR +1.8). The top TE also gets +0.9 when the top WR may sit. If the starting QB may sit, his RBs / WRs / TEs lose a little for the backup (about 0.7% of their PPG per point of QB quality, 2019-2025).",
@@ -298,6 +318,8 @@ for lg in ("burbs", "cbs"):
         r1("base").alias("Base PPG"), pl.col("match_adj").round(2).alias("Matchup Adj"),
         pl.when(pl.col("position") == "DEF").then(pl.col("opp_imp")).otherwise(pl.col("imp")).round(1).alias("Team Implied Pts"),
         pl.col("vegas_adj").round(2).alias("Vegas Adj"),
+        pl.col("line_label").fill_null("no line").alias("Line"),
+        pl.when(pl.col("position") == "DEF").then(None).otherwise(pl.col("line_move")).round(1).alias("Implied Move"),
         pl.col("cal_adj").round(2).alias("Calibration Adj"),
         pl.col("absence_adj").round(2).alias("Teammate Out Adj"),
         pl.col("expert_adj").round(2).alias("Expert Adj"),

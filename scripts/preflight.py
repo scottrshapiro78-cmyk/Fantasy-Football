@@ -15,6 +15,9 @@ What it prints (docs/decision_workflow.md, step 0):
   5. Game-day weather for each player's game (ffmodel.weather, fetched live: conditions, temperature, wind / gusts,
      chance of precipitation, with source and fetch time) and the tested Weather Adj in points. Bad weather goes in the
      reply with its source; gusts 15+ with no sustained-wind figure is a warning to check a forecast by hand.
+  6. Betting line for each player's game (ffmodel.lines, live from ESPN's scoreboard: spread, over/under, opening line,
+     source and fetch time), and how far his team's implied total has moved since the model's weekly file was built.
+     A move of 1.5+ implied points means the file's Vegas Adj is stale: rebuild or say so in the reply.
 It cannot read the web beyond those feeds: the live injury / game-status check (step 0.4) is still done by hand.
 """
 import datetime as dt
@@ -25,7 +28,7 @@ from zoneinfo import ZoneInfo
 
 import pandas as pd
 
-from ffmodel import data, state, weather
+from ffmodel import data, lines, state, weather
 from ffmodel.config import DATA
 from ffmodel.schedule_check import current_week, week_games
 
@@ -207,6 +210,12 @@ def run(league, names, week=None, today=None):
         wx = weather.load_snapshot(SEASON, week)
         warn.append(f"weather: live fetch failed ({str(e)[:60]}); {'using the saved snapshot' if wx else 'no forecast on file'}")
     wxt = weather.by_team(wx or [])
+    try:
+        ln = lines.fetch_week(SEASON, week, data.schedules([SEASON]), now=dt.datetime.now(ET))
+    except Exception as e:  # noqa: BLE001
+        ln = lines.load_snapshot(SEASON, week)
+        warn.append(f"betting lines: live fetch failed ({str(e)[:60]}); {'using the saved snapshot' if ln else 'no line on file'}")
+    lnt = lines.by_team(ln or [])
 
     print("\n== Players ==")
     mine = model[model["My Team"].notna()] if model is not None and "My Team" in model else pd.DataFrame(columns=["Player", "Team", "Pos"])
@@ -251,6 +260,24 @@ def run(league, names, week=None, today=None):
             if w is not None and not w["indoor"] and w["wind_mph"] is None and (w["gust_mph"] or 0) >= weather.WIND_FLAG:
                 warn.append(f"{r.Player}: gusts {w['gust_mph']:.0f} mph but no sustained-wind forecast; check one "
                             "(web) and add it to data/input/weather_manual_2026.csv with source and time")
+        if g:
+            lr = lnt.get(t)
+            v = lines.team_view(lr, t)
+            print(f"     LINE: {lines.label(lr, t)}")
+            if lr is None or v.get("implied") is None:
+                warn.append(f"{r.Player}: no betting line for his game; check one by hand (ESPN / a sportsbook) before answering")
+            elif lr["source"] == "nflverse schedule" and not played:
+                warn.append(f"{r.Player}: live line unavailable ({lr['note']}); using the nflverse schedule line")
+            fi = r.get("Team Implied Pts")  # for a defense: the opponent's implied points
+            if r.Pos == "DEF":
+                v = lines.team_view(lr, g["opp"])
+            if not played and v.get("implied") is not None and fi is not None and pd.notna(fi):
+                mv = v["implied"] - float(fi)
+                print(f"     implied {v['implied']:.1f} now vs {float(fi):.1f} in the model file ({mv:+.1f})")
+                if abs(mv) >= lines.MOVE_FLAG:
+                    say.append(f"{r.Player}: {t}'s implied total moved {mv:+.1f} since the model file was built "
+                               f"({float(fi):.1f} -> {v['implied']:.1f}, {lr['source']} {lr['fetched']}); its Vegas Adj is stale, "
+                               "rebuild the weekly file (scripts/build_weekly.py) before quoting Wk Proj")
         if played:
             warn.append(f"{r.Player}'s game has kicked off: he can't be started, benched or added for this week")
 
@@ -259,6 +286,8 @@ def run(league, names, week=None, today=None):
           "and the starter ahead of them. Quote the source and its time.")
     print("  - Weather: quote the WEATHER line (source + fetch time) for any outdoor game in the answer; if the wind is "
           "unknown or the forecast is more than 12 hours old, check a current forecast on the web.")
+    print("  - Lines: quote the LINE (spread, total, source + fetch time) in the per-source table; if SAY IN REPLY shows a "
+          "line move of 1.5+ implied points, run scripts/refresh_lines.py --rebuild before quoting Wk Proj.")
     print("  - Use Scott's pasted roster / free-agent list as the truth for his league; pick only from his free-agent list.")
     print("  - Compare numbers only on the same scale (see the source table rule); show the per-source table.")
     for w in warn:

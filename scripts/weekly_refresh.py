@@ -4,7 +4,8 @@ PYTHONPATH=src python3 scripts/weekly_refresh.py [--copy-to /mnt/project-files/f
 
 Refreshes 2026 data, finds the last completed week W, builds features/dst tables, ROS (W) and weekly (W+1),
 scorecard (W), expert scorecard (W, Yahoo / Footballguys / RotoBaller / FantasyPros vs the model, appended to
-/mnt/project-files/ff-model/expert_scorecard.csv), and prints a short summary plus the DATA CHECK lines. Does NOT do the web news sweep;
+/mnt/project-files/ff-model/expert_scorecard.csv), and prints a short summary plus the DATA CHECK and LINES lines
+(build_weekly fetches the live ESPN betting lines; on game day use scripts/refresh_lines.py for a quick line-move check). Does NOT do the web news sweep;
 that stays manual and optional.
 
 Reuse (Dec 6 2026, Scott: don't rerun what was already run and saved): after the cheap data download, the inputs are
@@ -106,7 +107,7 @@ def main():
                                          else "FAILED - " + ex.stderr.strip()[-300:]))
     for l in logs:
         for line in l.splitlines():
-            if line.startswith("DATA CHECK"):
+            if line.startswith(("DATA CHECK", "LINES")):
                 print(line)
     chk = subprocess.run([sys.executable, "scripts/check_rules.py", str(w + 1)], cwd=ROOT, capture_output=True, text=True,
                          env={**__import__("os").environ, "PYTHONPATH": str(ROOT / "src")})
