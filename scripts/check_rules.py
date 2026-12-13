@@ -7,6 +7,8 @@ Rules (add new ones here and in docs/rules.md; weekly_refresh.py and trade_finde
  3. Every player Scott gave news on (a note containing "Scott" in data/input/news_2026.tsv) carries that status
     in the rankings (his word outranks the feed until a newer official report).
  6. Add/drop plans are tested week by week with byes and injuries: `check_rules.py plan <week> "adds" "drops"`.
+ 7. Add/drop guard (Dec 12): `check_rules.py waiver <league> <week> "adds" "drops"`: keep a backup at every position,
+    the add must start or beat the drop rest of season, one-week rentals flagged, Scott's keep positions (backup QB, RBs).
  5. No stale injury news (return date long past).
  4. Add/drop plans (check_plan) must fit the Yahoo roster: 1 QB 2 RB 3 WR 1 TE 1 FLEX 1 K 1 DEF + 5 BN (+1 IR),
     never leave the lineup without a K, DEF, TE or QB, and never drop a keep-list player.
@@ -183,6 +185,26 @@ if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "preflight":
 
 if __name__ == "__main__" and len(sys.argv) > 2 and sys.argv[1] == "facts":
     facts(sys.argv[2]); sys.exit(0)
+
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "waiver":
+    # Add/drop guard (Dec 12 2026): python scripts/check_rules.py waiver <burbs|cbs> <week> "Add1" "Drop1" [roster csv]
+    # Roster: Scott's team from my_rosters_current.csv (project folder). See src/ffmodel/waivers.py for the rules.
+    from pathlib import Path
+    from ffmodel.waivers import check_move
+    lg, wk = sys.argv[2], int(sys.argv[3])
+    adds = [x for x in sys.argv[4].split(",") if x]; drops = [x for x in sys.argv[5].split(",") if x]
+    rf = Path(sys.argv[6]) if len(sys.argv) > 6 else Path("/mnt/project-files/ff-model/my_rosters_current.csv")
+    r = pd.read_csv(rf); r = r[r.league == lg]
+    w = pd.read_excel(DATA / "output" / f"weekly_2026_wk{wk}_{lg}.xlsx", sheet_name="Overall")
+    o = pd.read_excel(DATA / "output" / f"ros_2026_wk{wk}_{lg}.xlsx", sheet_name="Overall")
+    pos = dict(zip(r.player, r.pos)) | {a: w.set_index("Player").Pos.get(a) for a in adds}
+    bad, notes = check_move(list(r.player), adds, drops, pos, dict(zip(w.Player, w["Wk Proj"])), dict(zip(o.Player, o["ROS PPG"])), lg)
+    for n in notes:
+        print("NOTE:", n)
+    for b in bad:
+        print("MOVE PROBLEM:", b)
+    print("move ok" if not bad else f"{len(bad)} problem(s): recommend NO move")
+    sys.exit(1 if bad else 0)
 
 if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "plan":
     # python scripts/check_rules.py plan <week> "Add1,Add2" "Drop1,Drop2"
