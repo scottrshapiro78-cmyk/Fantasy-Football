@@ -44,10 +44,16 @@ SOURCES = {  # source -> filename prefixes of its weekly files
     # fantasypros_ecr_ppr_: the Friday consensus saved from the dynastyprocess copy (build_weekly writes it, Dec 6 2026)
     "FantasyPros": ("fantasypros_weekly_", "fantasypros_ecr_ppr_"), "Yahoo": ("yahoo_weekly_",),
     "Footballguys": ("fbg_weekly_",), "RotoBaller": ("rotoballer_weekly_",),
+    # Sleeper (Dec 14 2026): free api.sleeper.app projections, pulled by build_weekly and refreshed here; shown, NOT in Wk Proj
+    "Sleeper": ("sleeper_weekly_",),
 }
 MAX_AGE = 2  # days (project instruction 4)
 ET = ZoneInfo("America/New_York")
 TEAM_FIX = {"JAC": "JAX", "LA": "LA", "LAR": "LA", "WSH": "WAS", "ARZ": "ARI"}
+
+
+def _norm(s):
+    return re.sub(r"[^a-z]", "", re.sub(r"\b(jr|sr|ii|iii|iv|v)\b\.?", "", str(s).lower()))
 
 
 def _wk(f):
@@ -135,6 +141,15 @@ def run(league, names, week=None, today=None):
     on_bye = sorted(t for t in bye if t not in games)
     print(f"  on bye: {', '.join(on_bye) or 'none'}")
 
+    sl_note = ""
+    try:  # refresh Sleeper's projections (free, allowed host) when this week's file is missing or 6+ hours old
+        from ffmodel import sleeper
+        slf = PF / "inputs" / "expert" / f"sleeper_weekly_{SEASON}wk{week}.csv"
+        if not slf.exists() or (now - _mtime(slf)).total_seconds() > 6 * 3600:
+            sleeper.save_week(week, str(PF / "inputs" / "expert"), SEASON)
+    except Exception as e:  # noqa: BLE001
+        sl_note = f"Sleeper refresh failed ({str(e)[:60]}); using the saved file if any"
+        warn.append(sl_note)
     print("\n== Sources ==")
     newest_saved = None
     for src, pres in SOURCES.items():
@@ -228,6 +243,16 @@ def run(league, names, week=None, today=None):
         lu, lu_src, lu_at = None, "", None
         warn.append(f"teammates-out check failed ({str(e)[:60]}); check the team's injury report (OL included) by hand")
 
+    sl = None
+    try:
+        slf = PF / "inputs" / "expert" / f"sleeper_weekly_{SEASON}wk{week}.csv"
+        if slf.exists():
+            sl = pd.read_csv(slf)
+            sl["k"] = sl.player.map(_norm)
+            sl = sl.sort_values(f"pts_{league}", ascending=False).drop_duplicates("k").set_index("k")
+            sl["prk"] = sl.groupby("pos")[f"pts_{league}"].rank(ascending=False, method="min")
+    except Exception as e:  # noqa: BLE001
+        warn.append(f"Sleeper file unreadable ({str(e)[:60]})")
     print("\n== Players ==")
     mine = model[model["My Team"].notna()] if model is not None and "My Team" in model else pd.DataFrame(columns=["Player", "Team", "Pos"])
     for n in [x.strip() for x in names.split(",") if x.strip()]:
@@ -250,6 +275,11 @@ def run(league, names, week=None, today=None):
               f", kickoff {k:%a %H:%M} ET{' ALREADY PLAYED/LOCKED' if played else ''}" if k else f"  {r.Player} ({r.Pos}, {t}) BYE")
         print(f"     model {r['Wk Proj']} (status in file: {r.Status if pd.notna(r.Status) else 'none'}); bye week {bye.get(t)}"
               f"; on Scott's roster: {'yes' if r.Player in set(mine.Player) else 'no'}")
+        if sl is not None:
+            q = sl.loc[_norm(r.Player)] if _norm(r.Player) in sl.index else None
+            print(f"     SLEEPER: " + (f"{q[f'pts_{league}']:.1f} pts in {league} scoring ({q.pos}{int(q.prk)}), pulled {q.pulled_utc} UTC; "
+                                       "own points, comparable to Footballguys/Yahoo points, not to Wk Proj; NOT in Wk Proj"
+                                       if q is not None else "no projection for him"))
         if stack:
             print(f"     STACK: Scott also has {len(stack)} {t} player(s): {', '.join(stack)}")
         if not ahead.empty:

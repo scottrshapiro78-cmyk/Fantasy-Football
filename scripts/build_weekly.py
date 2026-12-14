@@ -157,6 +157,11 @@ _sun = max(_dt.date.fromisoformat(g) for g in games["gameday"].unique().to_list(
 ecr_wk, ecr_note = expert.latest("weekly", week_sunday=_sun)
 print("EXPERT:", ecr_note)
 print("EXPERT FILE:", expert.save_week_snapshot(week, _sun, season))
+try:  # Sleeper projections (fifth source, Dec 14 2026): saved for grading and preflight only, NOT blended into Wk Proj
+    from ffmodel import sleeper as _sleeper
+    print("SLEEPER FILE:", _sleeper.save_week(week, "/mnt/project-files/ff-model/inputs/expert", season))
+except Exception as _e:  # noqa: BLE001
+    print(f"SLEEPER FILE: not saved ({str(_e)[:80]})")
 expert_notes = {}
 for lg in ("burbs", "cbs"):
     col = f"pred_ppg_{lg}"
