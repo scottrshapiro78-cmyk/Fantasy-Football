@@ -28,6 +28,7 @@ OUT = sys.argv[1]
 WEEKS = [int(x) for x in sys.argv[2:]] or [11, 12, 13, 14]
 POS = ["QB", "RB", "WR", "TE"]
 
+SLEEPER = "/mnt/project-files/ff-model/inputs/expert/sleeper_weekly_2026wk{wk}.csv"
 # Footballguys writes "Ken Walker III"; the model has "Kenneth Walker III" (known name bug, STATE.md Dec 12)
 _raw = sme.raw_sources
 
@@ -36,6 +37,12 @@ def raw_sources(wk):
     out = _raw(wk)
     if "FBG" in out and "kenwalker" in out["FBG"].index and "kennethwalker" not in out["FBG"].index:
         out["FBG"] = pd.concat([out["FBG"], pd.Series({"kennethwalker": out["FBG"]["kenwalker"]})])
+    try:  # Sleeper (fifth source, Dec 14): own Burbs points; load() also puts it on the model's scale (blend test only)
+        sl = pd.read_csv(SLEEPER.format(wk=wk))
+        sl = sl[sl.pos.isin(POS)].assign(k=sl.player.map(sme.norm)).sort_values("pts_burbs", ascending=False).drop_duplicates("k")
+        out["SL"] = sl.set_index("k").pts_burbs.astype(float)
+    except FileNotFoundError:
+        pass
     return out
 
 
@@ -47,12 +54,17 @@ for wk in WEEKS:
     E = sme.expert_avg(d, {p: dict.fromkeys(sme.SRC, 1.0) for p in POS})
     d["blend4"] = sme.combine(d, E, dict.fromkeys(POS, 1.0), dict.fromkeys(POS, 0.75))
     d["exp_avg"] = E
+    if "SL_raw" not in d:
+        d["SL_raw"] = d["SL"] = np.nan
+    E5 = d[["FP", "FBG", "Yahoo", "RB_", "SL"]].mean(axis=1)
+    d["blend5"] = sme.combine(d, E5, dict.fromkeys(POS, 1.0), dict.fromkeys(POS, 0.75))
     frames.append(d)
 d = pd.concat(frames, ignore_index=True)
 
 LAB = {"model": "Model only", "live": "Live blend (that week)", "blend4": "4-expert blend rule",
        "FBG_raw": "Footballguys (own pts)", "Yahoo_raw": "Yahoo (own pts)",
-       "FP": "FantasyPros (rank, model scale)", "RB_": "RotoBaller (rank, model scale)", "exp_avg": "Expert average (model scale)"}
+       "FP": "FantasyPros (rank, model scale)", "RB_": "RotoBaller (rank, model scale)", "exp_avg": "Expert average (model scale)",
+       "SL_raw": "Sleeper (own pts)", "blend5": "5-expert blend (test only, not live)"}
 rows = []
 
 
@@ -73,15 +85,15 @@ def add(kind, setname, wk, pos, g, cols):
         rows.append(r)
 
 
-PTS = ["model", "live", "blend4", "FP", "FBG_raw", "RB_"]
-RNK = ["model", "live", "blend4", "FP", "FBG_raw", "RB_"]
+PTS = ["model", "live", "blend4", "blend5", "FP", "FBG_raw", "RB_", "SL_raw"]
+RNK = PTS
 for wk in WEEKS + ["all"]:
     w = d if wk == "all" else d[d.week == wk]
     for pos in POS + ["ALL"]:
         g = w if pos == "ALL" else w[w.pos == pos]
-        c = g.dropna(subset=["FP", "FBG_raw", "RB_"])
-        add("points", "FP+FBG+RB cover", wk, pos, c, PTS)
-        add("ranks", "FP+FBG+RB cover", wk, pos, c, RNK)
+        c = g.dropna(subset=["FP", "FBG_raw", "RB_", "SL_raw"])
+        add("points", "FP+FBG+RB+SL cover", wk, pos, c, PTS)
+        add("ranks", "FP+FBG+RB+SL cover", wk, pos, c, RNK)
         cy = c.dropna(subset=["Yahoo_raw"])
         add("points", "Yahoo subset", wk, pos, cy, PTS + ["Yahoo_raw"])
         add("ranks", "Yahoo subset", wk, pos, cy, RNK + ["Yahoo_raw"])
@@ -98,7 +110,7 @@ s.to_csv(f"{OUT}_summary.csv", index=False)
 d.to_csv(f"{OUT}_players.csv", index=False)
 pd.set_option("display.width", 250)
 for kind, val in [("points", "mae"), ("ranks", "pair_pct")]:
-    for st in ["FP+FBG+RB cover", "Yahoo subset"]:
+    for st in ["FP+FBG+RB+SL cover", "Yahoo subset"]:
         x = s[(s.kind == kind) & (s.set == st)]
         print(f"\n== {kind} / {st} ==")
         print(x.pivot_table(index=["week", "pos", "n"], columns="source", values=val, sort=False).round(2).to_string())
