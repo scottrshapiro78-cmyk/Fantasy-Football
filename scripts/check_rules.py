@@ -193,8 +193,20 @@ if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "waiver":
     from ffmodel.waivers import check_move
     lg, wk = sys.argv[2], int(sys.argv[3])
     adds = [x for x in sys.argv[4].split(",") if x]; drops = [x for x in sys.argv[5].split(",") if x]
-    rf = Path(sys.argv[6]) if len(sys.argv) > 6 else Path("/mnt/project-files/ff-model/my_rosters_current.csv")
-    r = pd.read_csv(rf); r = r[r.league == lg]
+    rf = Path(sys.argv[6]) if len(sys.argv) > 6 and not sys.argv[6].startswith("--") else Path("/mnt/project-files/ff-model/my_rosters_current.csv")
+    if len(sys.argv) > 6 and not sys.argv[6].startswith("--"):
+        r = pd.read_csv(rf); r = r[r.league == lg]
+    else:
+        # Roster freshness gate (Dec 15): a roster not confirmed this NFL week blocks any add/drop answer
+        from ffmodel.roster_check import current
+        r, stale, rnotes = current(lg, wk)
+        for n in rnotes:
+            print("ROSTER:", n)
+        for b in stale:
+            print("BLOCKER:", b)
+        if stale and "--roster-ok" not in sys.argv:
+            print("blocked: get Scott's current roster before suggesting any add or drop")
+            sys.exit(2)
     w = pd.read_excel(DATA / "output" / f"weekly_2026_wk{wk}_{lg}.xlsx", sheet_name="Overall")
     o = pd.read_excel(DATA / "output" / f"ros_2026_wk{wk}_{lg}.xlsx", sheet_name="Overall")
     pos = dict(zip(r.player, r.pos)) | {a: w.set_index("Player").Pos.get(a) for a in adds}

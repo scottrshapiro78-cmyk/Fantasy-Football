@@ -214,6 +214,15 @@ def run(league, names, week=None, today=None):
         if cons <= 0.3:
             say.append("the model file has no FantasyPros consensus blend yet (Friday snapshot loads on the Saturday run)")
 
+    # Roster freshness gate (Dec 15): Scott's roster must be confirmed after the previous NFL week's last game
+    try:
+        from ffmodel.roster_check import current
+        _, rblock, rnotes = current(league, week)
+        block.extend(rblock)
+        for n in rnotes:
+            print("  ROSTER:", n)
+    except Exception as e:  # noqa: BLE001
+        block.append(f"roster freshness check failed ({str(e)[:80]}); ask Scott for his current {league} roster")
     rf = newest(INPUT_DIRS, f"{league}_rosters_{SEASON}wk*.csv")
     print(f"\n== Rosters ({league}) ==")
     if rf is None:
