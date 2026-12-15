@@ -50,6 +50,14 @@ Do these in order. Each one is a correction Scott has had to make.
 5. Floor vs ceiling: say which one the matchup needs if Scott gives the matchup or his win odds.
 
 ### Waivers and stashes
+
+**Add/drop guard (Dec 12 2026, after the declined CBS Sampson-for-Lemon call).** Before suggesting any add/drop, run
+`PYTHONPATH=src python3 scripts/check_rules.py waiver <burbs|cbs> <week> "Add" "Drop"` (rules in src/ffmodel/waivers.py).
+It refuses a move that (1) drops the last backup at QB/RB/WR (starters + 1 kept; RB+WR+TE keep starters + FLEX + 1),
+(2) adds a player who would not start this week and doesn't beat the dropped player's rest-of-season PPG,
+(3) adds a one-week rental (ROS under 75% of this week) who would not start, or (4) drops a keep position
+(data/input/waiver_keep.json: Scott's backup QB and RBs). Any problem = say "no move". Name the dropped player's role
+(only backup WR, handcuff) in the answer.
 1. Free-agent pool = Scott's paste. Confirm every name in the answer is on it.
 2. Need: open slots, byes in the next 2 weeks and the playoff weeks, injuries on his roster, positions he can't fill.
 3. Two values: this week (only if the player is still unlocked) and rest of season / playoff weeks (15-17).
@@ -176,6 +184,8 @@ Newest first. One row per correction Scott had to make. "Step" is the workflow s
 
 | Date | What went wrong | What Scott had to tell us | Step | Fix |
 |---|---|---|---|---|
+| Dec 12 | Suggested CBS add Sampson / drop Lemon: Lemon was the only backup WR and Sampson would not start (one-week rental) | "if i drop lemon who are my back up wr ... why suggest?" | waivers (guard) | `check_rules.py waiver`: depth, must-start-or-beat-ROS, rental flag, keep positions |
+| Dec 12 | Called Meyers a possible Burbs free agent because a page-by-page paste skipped him | "i own meyers and am starting him in burbs" | 0.2 (roster memory) | my_rosters_current.csv; never infer a drop from a paste gap; ask for a fresh roster |
 | Dec 7 | Scott's uploaded Footballguys / Yahoo / RotoBaller files were only graded, never used in Wk Proj (only FantasyPros was blended) | "how many more weeks until you figure out how to use these rankings" | 0.3 | Weekly build blends every expert file for the week (expert.multi_blend; rules.md rule 11). Save uploads with the standard file names, then rebuild the week (`scripts/build_weekly.py 2026 <wk>`) so Wk Proj includes them; the per-source columns are the like-for-like table for step 0.6 |
 | Dec 7 | Both league rosters pasted Dec 6 were used in chat but never saved; the next day the newest roster files were still Nov 25 | "these were both pasted yesterday" | 0.1 | Every roster, lineup, standings or free-agent paste is saved to its file before answering, not only expert files (rule 18); Dec 7 rosters saved as <league>_rosters_2026wk13.csv |
 | Dec 7 | Full history sweep: the Nov 28 CBS and Dec 3 Burbs free-agent lists, both Oct 31 league settings pastes (with the Nov 28 trade deadline), the wk8-10 FAAB columns, 29 moves (Nov 4-28), 12 approvals and wk9-12 lineups were never filed | "ensure all historical elements are saved, you keep finding new bugs" | 0.1, Record every decision | Recovered into files (STATE.md "Pastes and history"); raw pastes in inputs/pastes_raw/; trade deadline noted in Trades |
