@@ -231,6 +231,13 @@ def load_week_files(week: int, league: str, opp_of: dict | None = None, season: 
     if rb:
         out["rotoballer"] = pd.concat(rb).drop_duplicates(["k", "pos"])
         notes.append(f"RotoBaller: {len(out['rotoballer'])} players")
+    # Pasted FantasyPros PPR weekly page (Dec 16 2026): used as the FantasyPros source when the Friday ECR feed is not out
+    # yet (build_weekly drops it once the feed has the week). Points, PPR only: standard-scoring pastes are saved under
+    # another name (fantasypros_weekly_std_*) and never read here.
+    for x in _glob.glob(f"{P}fantasypros_weekly_ppr_{season}wk{week}.csv"):
+        r = pd.read_csv(x)
+        out["fp"] = pd.DataFrame({"k": r.player.map(norm_name), "pos": r.pos, "val": r.fp_pts.astype(float)})
+        notes.append(f"FantasyPros (pasted PPR page): {len(r)} players")
     for s in out:
         out[s] = out[s][out[s].pos.isin(["QB", "RB", "WR", "TE"])].drop_duplicates(["k", "pos"])
     return out, notes

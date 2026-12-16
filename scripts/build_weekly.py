@@ -285,6 +285,8 @@ for lg in ("burbs", "cbs"):
     # equal weights on the model's scale; the model counts 25% only when below the expert average (ffmodel.expert.multi_blend)
     _opp_of = {t: o for t, o in d.select("team", "opp").drop_nulls().unique("team").iter_rows()}
     _files, _fnotes = expert.load_week_files(week, lg, _opp_of, season)
+    if ecr_wk is not None and "fp" in _files:  # the Friday ECR feed wins over a pasted FantasyPros page
+        _files.pop("fp"); _fnotes.append("pasted FantasyPros page ignored (ECR feed has this week)")
     d, _mnote = expert.multi_blend(d.with_columns(pl.col("raw").alias("pre_expert")), "raw", ecr_wk, _files,
                                    eligible=(pl.col("play") >= 0.85) & (pl.col("status") != "backup"))
     print(f"EXPERT BLEND {lg}: {_mnote}; files: {'; '.join(_fnotes) or 'none for this week'}")
